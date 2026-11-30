@@ -1,0 +1,11 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://wayanphantom.vercel.app";
+
+export const SITE_NAME = "Wayan Phantom";
+export const SITE_TITLE = "Wayan Phantom | AI Automation Specialist";
+export const SITE_DESCRIPTION =
+  "AI Automation Specialist for founders in Bali (GMT+8). n8n Verified Creator building lead-to-CRM, meeting follow-up, and reporting workflows with Make, Zapier, and AI agents.";
+
+export const DEFAULT_OG =
+  "https://res.cloudinary.com/dwsapeq3m/image/upload/f_auto,q_auto,w_1200/v1782827206/PHANTOM_1_i65isx.png";

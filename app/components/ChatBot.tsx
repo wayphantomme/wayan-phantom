@@ -13,22 +13,18 @@ interface Message {
 // ─── Suggested starter questions ─────────────────────────────────────────────
 
 const SUGGESTION_POOL = [
-  "What tech stack does Wayan use?",
+  "What services does Wayan offer?",
   "What automation workflows has he built?",
-  "Tell me about his blockchain projects",
   "What AI tools does he work with?",
-  "Has he worked with real clients?",
-  "What is Laby Finance?",
   "How does his meeting automation work?",
   "What is his experience with n8n?",
-  "Tell me about Bulldex Finance",
   "Is he available for freelance work?",
-  "What industries has he worked in?",
   "How can I hire Wayan?",
-  "What payment systems has he built?",
-  "Tell me about Neko Singa AI",
-  "What is his approach to problem solving?",
   "How does he work with clients?",
+  "Can he work with US or UK teams?",
+  "What is Lead-to-CRM Autopilot?",
+  "Where can I see his public templates?",
+  "What is not a fit for him?",
 ];
 
 // ─── Detect image generation intent ──────────────────────────────────────────
@@ -63,22 +59,79 @@ function detectImageIntent(text: string): string | null {
 // Matches: mailto:..., https://..., http://...
 const URL_REGEX = /(mailto:[^\s,)]+|https?:\/\/[^\s,)"]+)/g;
 
+type ChatCta = {
+  href: string;
+  label: string;
+  kind: "primary" | "secondary";
+};
+
+function classifyCta(url: string): ChatCta | null {
+  const href = url.trim().replace(/[.,;:!?)\]}]+$/, "");
+  const lower = href.toLowerCase();
+  if (lower.includes("calendly.com")) {
+    return { href, label: "Book a call", kind: "primary" };
+  }
+  if (lower.includes("wa.me") || lower.includes("whatsapp.com")) {
+    return { href, label: "WhatsApp", kind: "secondary" };
+  }
+  if (lower.startsWith("mailto:")) {
+    return { href, label: "Email Wayan", kind: "secondary" };
+  }
+  if (lower.includes("upwork.com")) {
+    return { href, label: "Upwork", kind: "secondary" };
+  }
+  if (lower.includes("linkedin.com")) {
+    return { href, label: "LinkedIn", kind: "secondary" };
+  }
+  if (lower.includes("n8n.io/creators")) {
+    return { href, label: "n8n templates", kind: "secondary" };
+  }
+  return null;
+}
+
+function extractCtas(text: string): { clean: string; ctas: ChatCta[] } {
+  const found: ChatCta[] = [];
+  const seen = new Set<string>();
+
+  const clean = text
+    .replace(URL_REGEX, (raw) => {
+      const cta = classifyCta(raw);
+      if (cta && !seen.has(cta.href)) {
+        seen.add(cta.href);
+        found.push(cta);
+        return "";
+      }
+      return raw;
+    })
+    // tidy leftover CTA filler lines
+    .replace(/[ \t]+/g, " ")
+    .replace(/[ \t]*\n[ \t]*/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]+([.,!?])/g, "$1")
+    .replace(/\(\s*\)/g, "")
+    .replace(/\bat\s*\./gi, ".")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+  // Prefer calendly first, then keep max 3
+  found.sort((a, b) => Number(b.kind === "primary") - Number(a.kind === "primary"));
+  return { clean, ctas: found.slice(0, 3) };
+}
+
 function linkifySegment(text: string, keyPrefix: string) {
   const segments = text.split(URL_REGEX);
   return segments.map((seg, i) => {
     if (URL_REGEX.test(seg)) {
-      URL_REGEX.lastIndex = 0; // reset after .test()
-      const isMail = seg.startsWith("mailto:");
-      const isWa = seg.includes("wa.me");
+      URL_REGEX.lastIndex = 0;
+      const href = seg.replace(/[.,;:!?)\]}]+$/, "");
+      const isMail = href.startsWith("mailto:");
       const label = isMail
-        ? seg.replace("mailto:", "")
-        : isWa
-        ? "WhatsApp"
-        : seg.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        ? href.replace("mailto:", "")
+        : href.replace(/^https?:\/\//, "").replace(/\/$/, "");
       return (
         <a
           key={`${keyPrefix}-${i}`}
-          href={seg}
+          href={href}
           target={isMail ? undefined : "_blank"}
           rel="noopener noreferrer"
           className="chatbot-link"
@@ -92,8 +145,6 @@ function linkifySegment(text: string, keyPrefix: string) {
   });
 }
 
-// ─── Render plain prose text ──────────────────────────────────────────────────
-
 function renderText(text: string) {
   return text.split("\n").map((line, i) => {
     if (line.trim() === "") return <br key={i} />;
@@ -105,38 +156,92 @@ function renderText(text: string) {
   });
 }
 
-// ─── Animated eyes avatar (Kiro-style: white bg, big black eyes) ─────────────
+function CtaButtons({ ctas }: { ctas: ChatCta[] }) {
+  if (!ctas.length) return null;
+  const stacked = ctas.length === 1;
+  return (
+    <div className={`chatbot-ctas ${stacked ? "chatbot-ctas-stack" : "chatbot-ctas-row"}`}>
+      {ctas.map((cta) => (
+        <a
+          key={cta.href}
+          href={cta.href}
+          target={cta.href.startsWith("mailto:") ? undefined : "_blank"}
+          rel="noopener noreferrer"
+          className={`chatbot-cta-btn ${
+            cta.kind === "primary" ? "chatbot-cta-primary" : "chatbot-cta-secondary"
+          }`}
+        >
+          {cta.label}
+        </a>
+      ))}
+    </div>
+  );
+}
 
-function EyesAvatar({ size = "sm" }: { size?: "sm" | "md" | "lg" }) {
-  const dim = size === "lg" ? 48 : size === "md" ? 32 : 26;
+// ─── Grok-style mark: black orb + white pill eyes ────────────────────────────
+
+function EyesAvatar({
+  size = "sm",
+  motion = "idle",
+}: {
+  size?: "sm" | "md" | "lg" | "fab";
+  /** idle = static · blink = soft blink only · live = FAB look + blink */
+  motion?: "idle" | "blink" | "live";
+}) {
+  const dim = size === "fab" ? 40 : size === "lg" ? 40 : size === "md" ? 30 : 22;
 
   return (
-    <svg
-      width={dim}
-      height={dim}
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ flexShrink: 0, display: "block" }}
-      aria-hidden="true"
-    >
-      {/* White face */}
-      <circle cx="20" cy="20" r="19" fill="white" stroke="#e2e8f0" strokeWidth="1" />
-
-      {/* Left eye */}
-      <circle cx="13" cy="20" r="5.5" fill="#111111" />
-      {/* Left pupil shine */}
-      <circle cx="14.8" cy="18.2" r="1.6" fill="white" />
-      {/* Left eyelid blink */}
-      <ellipse cx="13" cy="20" rx="5.6" ry="5.6" fill="white" className="chatbot-eye-lid chatbot-eye-lid-left" />
-
-      {/* Right eye */}
-      <circle cx="27" cy="20" r="5.5" fill="#111111" />
-      {/* Right pupil shine */}
-      <circle cx="28.8" cy="18.2" r="1.6" fill="white" />
-      {/* Right eyelid blink */}
-      <ellipse cx="27" cy="20" rx="5.6" ry="5.6" fill="white" className="chatbot-eye-lid chatbot-eye-lid-right" />
-    </svg>
+    <span className={`chatbot-bot chatbot-bot-${motion}`} aria-hidden="true">
+      <svg
+        width={dim}
+        height={dim}
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="chatbot-bot-svg"
+      >
+        <circle cx="20" cy="20" r="18" fill="#111111" />
+        {/* Eyes sit upper-right, tilted like Grok */}
+        <g className="chatbot-eyes" transform="rotate(18 22.5 15.5)">
+          <rect
+            className="chatbot-eye"
+            x="17.4"
+            y="10.2"
+            width="3.4"
+            height="8.2"
+            rx="1.7"
+            fill="#FAFAFA"
+          />
+          <rect
+            className="chatbot-eye-lid chatbot-eye-lid-left"
+            x="17.4"
+            y="10.2"
+            width="3.4"
+            height="8.2"
+            rx="1.7"
+            fill="#111111"
+          />
+          <rect
+            className="chatbot-eye"
+            x="23.2"
+            y="11"
+            width="3"
+            height="7.2"
+            rx="1.5"
+            fill="#FAFAFA"
+          />
+          <rect
+            className="chatbot-eye-lid chatbot-eye-lid-right"
+            x="23.2"
+            y="11"
+            width="3"
+            height="7.2"
+            rx="1.5"
+            fill="#111111"
+          />
+        </g>
+      </svg>
+    </span>
   );
 }
 
@@ -154,19 +259,27 @@ function TypingDots() {
 
 function Bubble({ msg }: { msg: Message }) {
   const isUser = msg.role === "user";
+  const parsed =
+    !isUser && !msg.image ? extractCtas(msg.content) : { clean: msg.content, ctas: [] as ChatCta[] };
+
   return (
     <div className={`chatbot-bubble-row ${isUser ? "chatbot-bubble-row-user" : "chatbot-bubble-row-bot"}`}>
-      {!isUser && <EyesAvatar size="sm" />}
-      <div className={`chatbot-bubble ${isUser ? "chatbot-bubble-user" : "chatbot-bubble-bot"}`}>
-        {msg.image ? (
-          <img
-            src={`data:image/jpeg;base64,${msg.image}`}
-            alt={msg.content || "Generated image"}
-            className="chatbot-generated-img"
-          />
-        ) : (
-          renderText(msg.content)
-        )}
+      {!isUser && <EyesAvatar size="sm" motion="idle" />}
+      <div className="chatbot-bubble-col">
+        <div className={`chatbot-bubble ${isUser ? "chatbot-bubble-user" : "chatbot-bubble-bot"}`}>
+          {msg.image ? (
+            // Base64 from Workers AI — next/image does not help here
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={`data:image/jpeg;base64,${msg.image}`}
+              alt={msg.content || "Generated image"}
+              className="chatbot-generated-img"
+            />
+          ) : (
+            renderText(parsed.clean)
+          )}
+        </div>
+        {!isUser ? <CtaButtons ctas={parsed.ctas} /> : null}
       </div>
     </div>
   );
@@ -271,49 +384,16 @@ export default function ChatBot() {
           throw new Error(data.error ?? "Something went wrong");
         }
 
-        const reader = res.body?.getReader();
-        if (!reader) throw new Error("No response body");
-
-        const decoder = new TextDecoder();
-        let buffer = "";
-        let accumulated = "";
-
-        setMessages((prev) => [...prev, { role: "model", content: "" }]);
-        setLoading(false);
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-          const lines = buffer.split("\n");
-          buffer = lines.pop() ?? "";
-
-          for (const line of lines) {
-            if (!line.startsWith("data: ")) continue;
-            const payload = line.slice(6).trim();
-            if (payload === "[DONE]") break;
-
-            try {
-              const parsed = JSON.parse(payload);
-              if (parsed.model) setUsedModel(parsed.model);
-              if (parsed.token) {
-                accumulated += parsed.token;
-                const snap = accumulated;
-                setMessages((prev) => {
-                  const updated = [...prev];
-                  updated[updated.length - 1] = { role: "model", content: snap };
-                  return updated;
-                });
-              }
-            } catch {
-              // malformed chunk, skip
-            }
-          }
-        }
+        const data = (await res.json()) as { text?: string; model?: string };
+        if (data.model) setUsedModel(data.model);
+        setMessages((prev) => [
+          ...prev,
+          { role: "model", content: data.text ?? "No response." },
+        ]);
       } catch (err) {
-        setLoading(false);
         setError(err instanceof Error ? err.message : "Failed to get response");
+      } finally {
+        setLoading(false);
       }
     },
     [messages, loading]
@@ -340,7 +420,7 @@ export default function ChatBot() {
         {/* Header */}
         <div className="chatbot-header">
           <div className="chatbot-header-info">
-            <EyesAvatar size="md" />
+            <EyesAvatar size="md" motion="idle" />
             <div>
               <p className="chatbot-header-name">Wayan Phantom Bot</p>
               <p className="chatbot-header-sub">Ask me anything about Wayan</p>
@@ -362,8 +442,8 @@ export default function ChatBot() {
           {/* Welcome */}
           {messages.length === 0 && (
             <div className="chatbot-welcome">
-              <EyesAvatar size="lg" />
-              <p className="chatbot-welcome-title">Hi! I&apos;m Wayan Phantom Bot 👋</p>
+              <EyesAvatar size="lg" motion="blink" />
+              <p className="chatbot-welcome-title">Hi! I&apos;m Wayan Phantom Bot</p>
               <p className="chatbot-welcome-sub">
                 Ask me anything about Wayan&apos;s skills, experience, projects, or availability.
               </p>
@@ -394,7 +474,7 @@ export default function ChatBot() {
           {/* Typing indicator */}
           {loading && (
             <div className="chatbot-bubble-row chatbot-bubble-row-bot">
-              <EyesAvatar size="sm" />
+              <EyesAvatar size="sm" motion="idle" />
               <div className="chatbot-bubble chatbot-bubble-bot">
                 <TypingDots />
               </div>
@@ -483,13 +563,11 @@ export default function ChatBot() {
           aria-expanded={open}
         >
           {open ? (
-            <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
-            </svg>
+            <EyesAvatar size="fab" motion="live" />
           )}
         </button>
       </div>

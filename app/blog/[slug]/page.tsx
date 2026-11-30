@@ -1,0 +1,197 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import SiteHeader from "../../components/SiteHeader";
+import SiteFooter from "../../components/SiteFooter";
+import JsonLd from "../../components/JsonLd";
+import { getAllPosts, getPost } from "../../data/posts";
+import { SITE_URL, SITE_NAME, DEFAULT_OG } from "../../lib/seo";
+import { links, site } from "../../data/site";
+import { brandAssets } from "../../data/assets";
+
+type Props = { params: Promise<{ slug: string }> };
+
+function headingId(heading: string, index: number) {
+  return `section-${index}-${heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "")}`;
+}
+
+export function generateStaticParams() {
+  return getAllPosts().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) return {};
+
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  return {
+    title: post.title,
+    description: post.description,
+    keywords: post.tags,
+    alternates: { canonical: url },
+    openGraph: {
+      title: post.title,
+      description: post.description,
+      url,
+      type: "article",
+      publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
+      authors: [SITE_NAME],
+      images: [{ url: DEFAULT_OG }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [DEFAULT_OG],
+    },
+  };
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug);
+  if (!post) notFound();
+
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  const toc = post.content
+    .map((block, i) =>
+      block.heading
+        ? { id: headingId(block.heading, i), label: block.heading }
+        : null
+    )
+    .filter(Boolean) as { id: string; label: string }[];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    author: {
+      "@type": "Person",
+      name: "Wayan Phantom Megaditha",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Person",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    mainEntityOfPage: url,
+    keywords: post.tags.join(", "),
+    image: DEFAULT_OG,
+  };
+
+  const dateLabel = new Date(post.date).toLocaleDateString("en-GB", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  return (
+    <div className="lp">
+      <JsonLd data={jsonLd} />
+      <SiteHeader />
+      <main className="blog-post">
+        <section className="blog-hero" aria-labelledby="blog-title">
+          <div className="blog-hero-inner">
+            <p className="blog-crumb">
+              <Link href="/blog">Blog</Link>
+              <span aria-hidden> / </span>
+              <span>{post.tags[0] ?? "Note"}</span>
+            </p>
+            <h1 id="blog-title">{post.title}</h1>
+            <p className="blog-lede">{post.description}</p>
+            <div className="blog-meta">
+              <time dateTime={post.date}>{dateLabel}</time>
+              <ul className="blog-tags">
+                {post.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <div className="blog-body">
+          <article className="blog-prose">
+            {post.content.map((block, i) => {
+              const isLead = i === 0 && !block.heading;
+              return (
+                <section
+                  key={i}
+                  id={block.heading ? headingId(block.heading, i) : undefined}
+                >
+                  {block.heading ? <h2>{block.heading}</h2> : null}
+                  <p className={isLead ? "blog-dropcap" : undefined}>{block.body}</p>
+                </section>
+              );
+            })}
+
+            <div className="blog-inline-cta">
+              <p>Need this built for your stack?</p>
+              <a
+                className="lp-btn"
+                href={links.calendly}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a call
+              </a>
+            </div>
+          </article>
+
+          <aside className="blog-aside" aria-label="Article sidebar">
+            {toc.length > 0 ? (
+              <nav className="blog-toc" aria-label="On this page">
+                <p className="blog-aside-label">On this page</p>
+                <ol>
+                  {toc.map((item) => (
+                    <li key={item.id}>
+                      <a href={`#${item.id}`}>{item.label}</a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+
+            <div className="blog-author">
+              <Image
+                src={brandAssets.portrait}
+                alt={site.name}
+                width={56}
+                height={56}
+                className="blog-author-img"
+              />
+              <div>
+                <p className="blog-author-name">{site.shortName}</p>
+                <p className="blog-author-role">{site.role}</p>
+              </div>
+            </div>
+
+            <div className="blog-aside-card">
+              <p className="blog-aside-label">Next step</p>
+              <p>Map the painful weekly work in a short call, then decide what to automate first.</p>
+              <a
+                className="blog-aside-btn"
+                href={links.calendly}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a call
+              </a>
+            </div>
+          </aside>
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

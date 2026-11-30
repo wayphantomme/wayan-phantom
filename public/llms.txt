@@ -1,0 +1,35 @@
+# Wayan Phantom Megaditha
+
+> AI Automation Specialist for founders. Based in Bali, Indonesia (GMT+8).
+> n8n Verified Creator. Builds reliable workflows with n8n, Make, Zapier, and AI agents.
+
+## Primary offer
+- Lead-to-CRM automation (forms / webhooks / Lead Ads → AI score → HubSpot or GoHighLevel → Slack)
+- Meeting transcripts → tasks (Fireflies → Gemini → Monday.com)
+- Founder daily briefing from CRM + project tools
+- Content automation engines
+- RAG assistants on business docs
+- Automation Care retainers (monitoring, fixes, small changes)
+
+## Public proof
+- n8n creator: https://n8n.io/creators/wayphantomme/
+- Lead scoring template: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/
+- Meeting-to-task template: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
+- Daily briefing template: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
+
+## Site
+- Home: https://wayanphantom.vercel.app/
+- Work / portfolio: https://wayanphantom.vercel.app/work
+- Certificates: https://wayanphantom.vercel.app/certificates
+- Blog: https://wayanphantom.vercel.app/blog
+- Book a call: https://calendly.com/wayanphantomme
+- LinkedIn: https://www.linkedin.com/in/wayphantomme/
+
+## Out of scope
+- Meta Ads management / ad scaling strategy (Lead Ads → CRM is in scope)
+- Microsoft Power Automate
+- Shopify builds from scratch unless part of a broader automation project
+
+## Contact
+- Email: wayanphantomme@gmail.com
+- WhatsApp: https://wa.me/6289688072039
