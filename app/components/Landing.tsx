@@ -9,7 +9,6 @@ import {
   services,
   outOfScope,
   howIWork,
-  workItems,
   stack,
   certifications,
   badges,
@@ -25,10 +24,8 @@ import {
   brandAssets,
   certificateImages,
   badgeImages,
-  scenarioShots,
   communityGallery,
 } from "../data/assets";
-import { getAllPosts } from "../data/posts";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 
@@ -43,7 +40,6 @@ const fade = (reduce: boolean | null) =>
 
 export default function Landing() {
   const reduce = useReducedMotion();
-  const posts = getAllPosts().slice(0, 3);
 
   return (
     <div className="lp">
@@ -158,140 +154,6 @@ export default function Landing() {
                 ))}
               </ul>
             </div>
-          </div>
-        </section>
-
-        <section id="work" className="lp-section">
-          <div className="lp-section-head">
-            <h2>Work</h2>
-            <p>
-              Public templates first.{" "}
-              <Link href="/work">Full portfolio</Link>
-              {" · "}
-              <Link href="/certificates">Certificates</Link>
-              {" · "}
-              <a href={links.n8n} target="_blank" rel="noopener noreferrer">
-                n8n creator
-              </a>
-            </p>
-          </div>
-          <div className="lp-work-list">
-            {workItems.slice(0, 3).map((w) => (
-              <a
-                key={w.id}
-                className="lp-work-row"
-                href={w.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.problem}</p>
-                  <span className="lp-tools">{w.tools}</span>
-                </div>
-                <span className="lp-open" aria-hidden>
-                  →
-                </span>
-              </a>
-            ))}
-          </div>
-          <div className="lp-shots-head">
-            <h3>Template proof</h3>
-          </div>
-          <div className="lp-shots" aria-label="Template screenshots">
-            {scenarioShots.slice(0, 3).map((shot) => (
-              <figure key={shot.id} className="lp-shot">
-                <Image
-                  src={shot.src}
-                  alt={`${shot.platform}: ${shot.title}`}
-                  width={640}
-                  height={400}
-                  className="lp-shot-img"
-                />
-                <figcaption>
-                  <span>{shot.platform}</span>
-                  {shot.title}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <p className="lp-more">
-            <Link href="/work">Browse all work →</Link>
-          </p>
-        </section>
-
-        <section id="blog" className="lp-section">
-          <div className="lp-section-head">
-            <h2 className="blog-serif-title">Our Blog</h2>
-            <p>
-              Notes founders (and AI search) can cite.{" "}
-              <Link href="/blog">All posts</Link>
-            </p>
-          </div>
-          {posts[0] ? (
-            <article className="blog-featured blog-featured-home">
-              <div className="blog-featured-copy">
-                <p className="blog-date">
-                  <time dateTime={posts[0].date}>
-                    {new Date(posts[0].date).toLocaleDateString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
-                  </time>
-                </p>
-                <h3>
-                  <Link href={`/blog/${posts[0].slug}`}>{posts[0].title}</Link>
-                </h3>
-                <p className="blog-featured-excerpt">{posts[0].description}</p>
-                <Link href={`/blog/${posts[0].slug}`} className="blog-read-more">
-                  Read More
-                </Link>
-              </div>
-              <Link
-                href={`/blog/${posts[0].slug}`}
-                className="blog-featured-media"
-                aria-label={posts[0].title}
-              >
-                <Image
-                  src={posts[0].cover}
-                  alt=""
-                  width={720}
-                  height={520}
-                  className="blog-featured-img"
-                />
-              </Link>
-            </article>
-          ) : null}
-          <div className="blog-latest blog-latest-home">
-            <h3 className="blog-latest-title">Latest Posts</h3>
-            <ul className="blog-latest-grid">
-              {posts.slice(1).map((post) => (
-                <li key={post.slug}>
-                  <Link href={`/blog/${post.slug}`} className="blog-mini-card">
-                    <div className="blog-mini-media">
-                      <Image
-                        src={post.cover}
-                        alt=""
-                        width={400}
-                        height={260}
-                        className="blog-mini-img"
-                      />
-                    </div>
-                    <h4>{post.title}</h4>
-                    <p className="blog-date">
-                      <time dateTime={post.date}>
-                        {new Date(post.date).toLocaleDateString("en-GB", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                        })}
-                      </time>
-                    </p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -424,15 +286,15 @@ export default function Landing() {
           </div>
           <div className="lp-shots lp-shots-community">
             {communityGallery.map((item) => (
-              <div key={item.id} className="lp-shot">
+              <figure key={item.id} className="lp-shot lp-shot-community">
                 <Image
                   src={item.src}
                   alt={item.alt}
-                  width={480}
-                  height={360}
-                  className="lp-shot-img"
+                  width={900}
+                  height={720}
+                  className="lp-shot-img lp-shot-img-community"
                 />
-              </div>
+              </figure>
             ))}
           </div>
         </section>

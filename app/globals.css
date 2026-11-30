@@ -641,6 +641,34 @@ summary:focus-visible {
   }
 }
 
+/* Community photos: keep faces in frame, no ceiling crop */
+.lp-shots-community {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .lp-shots-community {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .lp-shots-community {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lp-shot-img-community {
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center center;
+  border-bottom: 0;
+}
+
+.lp-shot-community {
+  background: #f3f3f1;
+}
+
 .lp-about-grid {
   display: grid;
   gap: 1.5rem;

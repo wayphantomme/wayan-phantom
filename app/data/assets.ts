@@ -156,6 +156,13 @@ export const scenarioShots = [
 /** @deprecated use scenarioShots */
 export const workflowScreens = scenarioShots.map((s) => s.src);
 
+/** Face-aware crop so people are not clipped to ceiling/floor */
+const communityShot = (path: string, extra = "") =>
+  cld(
+    path,
+    `f_jpg,q_auto,c_fill,g_auto:face,w_900,h_720${extra ? `,${extra}` : ""}`
+  );
+
 /**
  * Curated unique community shots only.
  * Excluded: Digifest trio banner (IMG_7049/7050), near-dupes IMG_7042≈7036,
@@ -165,27 +172,27 @@ export const communityGallery = [
   {
     id: "digifest-stage",
     alt: "Bali Digifest stage certificate moment",
-    src: cld("v1796044642/IMG_6883_ylgywn.jpg"),
+    src: communityShot("v1796044642/IMG_6883_ylgywn.jpg"),
   },
   {
     id: "blockdev-workshop",
     alt: "Leading a BlockDev builders workshop",
-    src: cld("v1796044639/IMG_7022_csnrep.jpg"),
+    src: communityShot("v1796044639/IMG_7022_csnrep.jpg"),
   },
   {
     id: "stikom-class",
     alt: "Campus workshop group at STIKOM Bali",
-    src: cld("v1796044639/IMG_7035_trv5nw.jpg"),
+    src: communityShot("v1796044639/IMG_7035_trv5nw.jpg"),
   },
   {
     id: "infinity-cert",
     alt: "Infinity event certificate recognition",
-    src: cld("v1796044646/IMG_6663_q4emtk.heic", "f_jpg,q_auto"),
+    src: communityShot("v1796044646/IMG_6663_q4emtk.heic"),
   },
   {
     id: "stikom-talk",
     alt: "Speaking on stage at a campus tech event",
-    src: cld("v1796044638/IMG_6644_g2nkju.heic", "f_jpg,q_auto"),
+    src: communityShot("v1796044638/IMG_6644_g2nkju.heic"),
   },
 ];
 
