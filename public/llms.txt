@@ -16,6 +16,7 @@
 - Lead scoring template: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/
 - Meeting-to-task template: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
 - Daily briefing template: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
+- Upwork profile: https://www.upwork.com/freelancers/~01b7d131bb4307adce
 
 ## Site
 - Home: https://wayanphantom.vercel.app/

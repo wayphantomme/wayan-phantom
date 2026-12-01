@@ -39,6 +39,57 @@ export default function Home() {
       "Gemini",
       "Claude",
     ],
+    hasCredential: [
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "n8n Level 1",
+        url: "https://n8n.io/creators/wayphantomme/",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Make AI Agent Builder",
+        url: "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92/linked_in_profile",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Zapier Jumpstart",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Chat — Turn AI conversations into action",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Delegate — Let AI take action for you",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Automate — Put repetitive work on autopilot",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Engineer — Build AI systems",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "Admin Essentials — Govern AI as an admin",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        name: "AI Transformation Leaders",
+        url: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
+      },
+    ],
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: "ITB STIKOM Bali",
+    },
   };
 
   const serviceLd = {

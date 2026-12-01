@@ -102,7 +102,7 @@ export default function Landing() {
               <li key={tool.name} className="lp-tool">
                 {"colored" in tool && tool.colored ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={tool.src} alt="" width={26} height={26} loading="lazy" />
+                  <img src={tool.src} alt={`${tool.name} logo`} width={26} height={26} loading="lazy" />
                 ) : (
                   <span
                     className="lp-tool-icon"

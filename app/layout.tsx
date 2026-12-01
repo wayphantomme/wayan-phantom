@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  verification: {
+    google: "v_hcogwAiOAUiNeZjCPJvy5JGGU38WsAUJ4gOFc70ZI",
+  },
   keywords: [
     "AI automation specialist",
     "n8n expert",

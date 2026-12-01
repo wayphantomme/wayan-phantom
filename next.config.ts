@@ -18,11 +18,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/works", destination: "/work", permanent: true },
-      { source: "/portfolio", destination: "/work", permanent: true },
-      { source: "/portfolio/:slug", destination: "/work", permanent: true },
-      { source: "/gallery", destination: "/#community", permanent: true },
-      { source: "/contact", destination: "/#contact", permanent: true },
+      { source: "/works", destination: "https://wayanphantom.vercel.app/work", statusCode: 301 },
+      { source: "/portfolio", destination: "https://wayanphantom.vercel.app/work", statusCode: 301 },
+      { source: "/portfolio/:slug", destination: "https://wayanphantom.vercel.app/work", statusCode: 301 },
+      { source: "/gallery", destination: "https://wayanphantom.vercel.app/#community", statusCode: 301 },
+      { source: "/contact", destination: "https://wayanphantom.vercel.app/#contact", statusCode: 301 },
     ];
   },
   async headers() {

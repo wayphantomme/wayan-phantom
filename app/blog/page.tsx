@@ -71,7 +71,7 @@ export default function BlogIndexPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main className="blog-index">
-        <h1 className="blog-index-title">Our Blog</h1>
+        <h1 className="blog-index-title">AI automation notes for founders</h1>
 
         {featured ? (
           <article className="blog-featured">
@@ -95,7 +95,7 @@ export default function BlogIndexPage() {
             >
               <Image
                 src={featured.cover}
-                alt=""
+                alt={featured.title}
                 width={720}
                 height={520}
                 className="blog-featured-img"
@@ -116,7 +116,7 @@ export default function BlogIndexPage() {
                   <div className="blog-mini-media">
                     <Image
                       src={post.cover}
-                      alt=""
+                      alt={post.title}
                       width={400}
                       height={260}
                       className="blog-mini-img"

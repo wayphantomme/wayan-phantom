@@ -8,4 +8,4 @@ export const SITE_DESCRIPTION =
   "AI Automation Specialist for founders in Bali (GMT+8). n8n Verified Creator building lead-to-CRM, meeting follow-up, and reporting workflows with Make, Zapier, and AI agents.";
 
 export const DEFAULT_OG =
-  "https://res.cloudinary.com/dwsapeq3m/image/upload/f_auto,q_auto,w_1200/v1782827206/PHANTOM_1_i65isx.png";
+  "https://res.cloudinary.com/dwsapeq3m/image/upload/c_fill,w_1200,h_630,g_auto,f_auto,q_auto/v1782827206/PHANTOM_1_i65isx.png";
