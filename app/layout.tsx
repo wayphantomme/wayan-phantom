@@ -100,6 +100,9 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
+  verification: {
+    google: "_ugRNuSIwJu-p1D7yJ939dFlMRuxyzFCVAdfrf5kje8",
+  },
 };
 
 export const viewport: Viewport = {
