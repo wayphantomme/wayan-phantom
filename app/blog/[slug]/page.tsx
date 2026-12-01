@@ -130,7 +130,10 @@ export default async function BlogPostPage({ params }: Props) {
                   id={block.heading ? headingId(block.heading, i) : undefined}
                 >
                   {block.heading ? <h2>{block.heading}</h2> : null}
-                  <p className={isLead ? "blog-dropcap" : undefined}>{block.body}</p>
+                  <p
+                    className={isLead ? "blog-dropcap" : undefined}
+                    dangerouslySetInnerHTML={{ __html: block.body }}
+                  />
                 </section>
               );
             })}
