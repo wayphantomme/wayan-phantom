@@ -241,6 +241,21 @@ export default function Landing() {
           </div>
         </section>
 
+        <section className="lp-section lp-split" aria-labelledby="speaking-heading">
+          <div>
+            <p className="lp-eyebrow">Speaking</p>
+            <h2 id="speaking-heading">Build Next AI Workflows with MCP</h2>
+          </div>
+          <div>
+            <p className="lp-body">
+              Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Ubud. A hands-on workshop on n8n and Claude.
+            </p>
+            <p className="lp-more lp-more-tight">
+              <Link href="/blog/build-next-ai-workflows-with-mcp-sembari-ubud">Read the announcement</Link>
+            </p>
+          </div>
+        </section>
+
         <section id="contact" className="lp-section lp-contact">
           <div className="lp-section-head">
             <h2>Contact</h2>
