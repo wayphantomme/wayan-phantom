@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import { services, howIWork, outOfScope, toolIcons, site } from "../data/site";
+import { services, howIWork, outOfScope, site } from "../data/site";
+import ServiceIcon from "../components/ServiceIcon";
+import ToolStrip from "../components/ToolStrip";
 import { SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = {
@@ -36,15 +38,18 @@ export default function ServicesPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="content" className="lp-page">
-        <header className="lp-page-head">
-          <p className="lp-role">{site.role}</p>
-          <h1>Services</h1>
+        <header className="lp-page-head lp-split">
+          <div>
+            <p className="lp-role">{site.role}</p>
+            <h1>Services</h1>
+          </div>
           <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
         </header>
 
         <div className="lp-services">
           {services.map((s) => (
             <article key={s.id} className="lp-service">
+              <ServiceIcon id={s.id} />
               <h2>{s.title}</h2>
               <ul>
                 {s.includes.map((line) => (
@@ -79,27 +84,7 @@ export default function ServicesPage() {
             <h2>Tools I work with</h2>
             <p>Automation platforms, AI models, and the apps your team already uses.</p>
           </div>
-          <ul className="lp-tools-grid">
-            {toolIcons.map((tool) => (
-              <li key={tool.name} className="lp-tool">
-                {"colored" in tool && tool.colored ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={tool.src} alt="" width={26} height={26} />
-                ) : (
-                  <span
-                    className="lp-tool-icon"
-                    style={{
-                      backgroundColor: tool.color,
-                      WebkitMaskImage: `url(${tool.src})`,
-                      maskImage: `url(${tool.src})`,
-                    }}
-                    aria-hidden
-                  />
-                )}
-                <span>{tool.name}</span>
-              </li>
-            ))}
-          </ul>
+          <ToolStrip />
         </section>
       </main>
       <SiteFooter />
