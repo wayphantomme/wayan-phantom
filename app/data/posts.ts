@@ -29,6 +29,45 @@ const portraitCover = (path: string) =>
 
 export const posts: BlogPost[] = [
   {
+    slug: "infinity-2026-stikom-bali-future-in-harmony",
+    title: "Speaking at INFINITY 2026: Future in Harmony",
+    description:
+      "A recap of speaking at INFINITY 2026, the annual event by UKM PROGRESS at ITB STIKOM Bali, on 25 October 2026 in the Aula at Renon, Denpasar.",
+    date: "2026-12-03",
+    tags: ["Speaking", "Event", "Community"],
+    cover: portraitCover("v1782827200/PHANTOM_3_rri0bv.png"),
+    event: {
+      name: "INFINITY 2026: Future in Harmony",
+      startDate: "2026-10-25",
+      endDate: "2026-10-25",
+      locationName: "Aula ITB STIKOM Bali",
+      addressLocality: "Denpasar",
+      addressRegion: "Bali",
+      url: "https://www.stikom-bali.ac.id/id/future-in-harmony-infinity-2026-hubungkan-inovasi-digital-kemanusiaan-dan-keberlanjutan/",
+    },
+    content: [
+      {
+        body: "I spoke at the seminar during INFINITY 2026, on 25 October 2026, in the Aula at ITB STIKOM Bali in Renon, Denpasar. INFINITY is Infinite Creativity on IT, the annual event run by UKM PROGRESS, the student programming club at ITB STIKOM Bali. The theme was Future in Harmony: a digital future that also cares about humanity and environmental sustainability. The campus wrote it up <a href='https://www.stikom-bali.ac.id/id/future-in-harmony-infinity-2026-hubungkan-inovasi-digital-kemanusiaan-dan-keberlanjutan/'>here</a>.",
+      },
+      {
+        heading: "The day",
+        body: "The main day was 25 October 2026. The Director of Student Affairs, Career and Alumni of ITB STIKOM Bali opened it. The seminar and expo that day were held with Apple Developer Academy Bali. In another session, Handy Tanuhardja, a mentor at Apple Developer Academy Bali, spoke on “Designing Technology for Positive Impact.” I was a speaker in the seminar, as an AI Automation Specialist.",
+      },
+      {
+        heading: "Why the theme stayed with me",
+        body: "The room was a campus aula, and the people in it were students. Future in Harmony asks for technology that still accounts for people and for the environment. That lines up with the automations I build: a repeated weekly task should run on its own, and a person should still decide what matters. Speaking there put that theme next to the work, in the place where those students study.",
+      },
+      {
+        heading: "The expo as a meeting place",
+        body: "The expo was also a networking session. Students, student clubs, and tech communities were in the same room: UKM RADE Robotics, Kelompok Studi Linux, and UKM Multimedia among them. For a campus event, that mix matters as much as the seminar. People see each other’s work and leave with someone to follow up with.",
+      },
+      {
+        heading: "Source",
+        body: "ITB STIKOM Bali published the account of the day: <a href='https://www.stikom-bali.ac.id/id/future-in-harmony-infinity-2026-hubungkan-inovasi-digital-kemanusiaan-dan-keberlanjutan/'>Future in Harmony: INFINITY 2026</a>.",
+      },
+    ],
+  },
+  {
     slug: "build-next-ai-workflows-with-mcp-sembari-ubud",
     title: "Speaking in Ubud: Build Next AI Workflows with MCP",
     description:

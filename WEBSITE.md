@@ -81,6 +81,7 @@ Home is a short overview, in this order: hero, services, three featured public w
 - `/certificates` — credentials
 - `/blog` + `/blog/[slug]` — posts in `app/data/posts.ts`
 - Speaking post: Build Next AI Workflows with MCP, Saturday 19 December 2026, 11:00–13:00 WITA, Sembari Coworking & Coliving, Ubud. Presented by Learnly Society with the Miro Community and n8n. RSVP: https://luma.com/0q10civ3
+- Speaking recap: INFINITY 2026, 25 October 2026, Aula ITB STIKOM Bali, Renon, Denpasar. Source: https://www.stikom-bali.ac.id/id/future-in-harmony-infinity-2026-hubungkan-inovasi-digital-kemanusiaan-dan-keberlanjutan/
 
 ## Design tokens
 
