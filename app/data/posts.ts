@@ -32,7 +32,7 @@ export const posts: BlogPost[] = [
     slug: "build-next-ai-workflows-with-mcp-sembari-ubud",
     title: "Speaking in Ubud: Build Next AI Workflows with MCP",
     description:
-      "Wayan Phantom Megaditha speaks at a hands-on workshop on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Ubud. Attendees build AI workflows with an n8n Cloud trial and Claude.",
+      "Wayan Phantom Megaditha, AI Automation Specialist and n8n Verified Creator, speaks at Build Next AI Workflows with MCP on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud.",
     date: "2026-12-03",
     tags: ["Speaking", "Event", "n8n", "MCP"],
     cover: portraitCover("v1782827206/PHANTOM_1_i65isx.png"),
@@ -40,14 +40,14 @@ export const posts: BlogPost[] = [
       name: "Build Next AI Workflows with MCP",
       startDate: "2026-12-19T11:00:00+08:00",
       endDate: "2026-12-19T13:00:00+08:00",
-      locationName: "Sembari Ubud",
+      locationName: "Sembari Coworking & Coliving",
       addressLocality: "Ubud",
       addressRegion: "Bali",
       url: "https://luma.com/0q10civ3",
     },
     content: [
       {
-        body: "I am speaking at <strong>Build Next AI Workflows with MCP</strong> on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking &amp; Coliving in Ubud, Bali. It is a practical session: you map an idea, then build and automate a workflow. Register on the <a href='https://luma.com/0q10civ3'>Luma event page</a>.",
+        body: "I am the speaker at <strong>Build Next AI Workflows with MCP</strong>. The poster line is “Map It. Build It. Automate It.” — Miro × n8n. Learnly Society (<a href='https://www.instagram.com/learnlysociety/'>@learnlysociety</a>) presents it, in a community collaboration with the Miro Community and n8n. It runs Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking &amp; Coliving in Ubud. Register on the <a href='https://luma.com/0q10civ3'>Luma event page</a>.",
       },
       {
         heading: "What MCP means here",
@@ -59,23 +59,23 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "What you will do",
-        body: "The session is hands-on. The event page lists four parts: map a workflow or a challenge in Miro, look at how AI and MCP can support automation, build and discuss workflow ideas in n8n, and meet other builders in Bali. You will use an n8n Cloud trial and Claude, with Claude connected to that n8n instance through n8n's MCP server. No advanced automation experience is required. Bring a process, a repetitive task, or an idea you want to improve. The event page also says food and drinks are part of the session.",
+        body: "The session runs 11:00–13:00 WITA. No other session times are published. What to expect: map a workflow in Miro, explore how AI and MCP support automation, build and discuss workflow ideas with n8n, and connect with Bali’s maker and automation community. You will use an n8n Cloud trial and Claude, with Claude connected to that n8n instance through n8n’s MCP server. No advanced automation experience is required. The event page also says food and drinks are there while people connect.",
       },
       {
         heading: "Who should come",
-        body: "Come if you want to try this with your own work: a professional who wants less repetitive work, a student looking at how these tools fit together, or someone in Bali who builds or is curious about automation. You do not need a finished plan before you arrive.",
+        body: "Come if you want to try this on your own work. The event page welcomes professionals who want less repetitive work, students curious about the tools, and people in Bali who build or want to learn automation. I am speaking as Wayan Phantom Megaditha, AI Automation Specialist and n8n Verified Creator. You do not need a finished plan before you arrive.",
       },
       {
         heading: "What to prepare",
-        body: "Bring a laptop. Set up an n8n Cloud trial account and a Claude account before you arrive, so the workshop time goes to building. Also bring one process, repetitive task, or idea you want to work on.",
+        body: "Bring a laptop. Before you arrive, have a Miro account, an n8n Cloud trial, and a Claude account, so the session goes to building. Also bring one process, repetitive task, or idea you want to map.",
       },
       {
         heading: "When and where",
-        body: "Saturday 19 December 2026, 11:00–13:00 WITA (11:00–13:00, UTC+8). Sembari Coworking &amp; Coliving, Jl. Titi Batu, Kumbuh, Mas, Kecamatan Ubud, Gianyar, Bali. The Luma page has registration and directions.",
+        body: "Saturday 19 December 2026, 11:00–13:00 WITA (UTC+8). Sembari Coworking &amp; Coliving, Jl. Titi Batu, Kumbuh, Mas, Ubud, Gianyar, Bali. The Luma page has registration and directions.",
       },
       {
         heading: "Register",
-        body: "I will be there as a speaker. The place to sign up is the event page: <a href='https://luma.com/0q10civ3'>https://luma.com/0q10civ3</a>.",
+        body: "Sign up on the event page: <a href='https://luma.com/0q10civ3'>https://luma.com/0q10civ3</a>.",
       },
     ],
   },

@@ -248,7 +248,7 @@ export default function Landing() {
           </div>
           <div>
             <p className="lp-body">
-              Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Ubud. A hands-on workshop on n8n and Claude.
+              Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud. Map It. Build It. Automate It.
             </p>
             <p className="lp-more lp-more-tight">
               <Link href="/blog/build-next-ai-workflows-with-mcp-sembari-ubud">Read the announcement</Link>
