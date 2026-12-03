@@ -71,6 +71,26 @@ No blockchain, Solana, Ethereum, Web3, Bulldex, Neko Singa, hackathon grants, Su
 
 ## Content hubs
 
-- `/work` — portfolio
+Home is a short overview, in this order: hero, services, three featured public workflows, the latest note, a short speaking/community strip, contact. Each of those sections links to its page.
+
+- `/` — overview
+- `/services` — full service list, how he works, out of scope, tools
+- `/work` — portfolio (no per-workflow pages yet)
+- `/about` — bio, proof, experience, stack, certificate summary, education, full community gallery, FAQ
 - `/certificates` — credentials
 - `/blog` + `/blog/[slug]` — posts in `app/data/posts.ts`
+
+## Design tokens
+
+Match `brand.md` and `app/globals.css`. Do not reintroduce the beige border `#DDDCD6`, the gray card fill `#F7F7F5`, or a second typeface.
+
+| Token | Value |
+|-------|-------|
+| Page | `#FFFFFF` |
+| Text | `#1D1D1F` |
+| Muted | `#6E6E73` |
+| Border | `#E5E5E5` |
+| Link accent | `#0F766E` |
+| Type | Plus Jakarta Sans only |
+| Content width | 1200px |
+| Radius | 18px |

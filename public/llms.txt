@@ -20,7 +20,9 @@
 
 ## Site
 - Home: https://wayanphantom.vercel.app/
+- Services: https://wayanphantom.vercel.app/services
 - Work / portfolio: https://wayanphantom.vercel.app/work
+- About: https://wayanphantom.vercel.app/about
 - Certificates: https://wayanphantom.vercel.app/certificates
 - Blog: https://wayanphantom.vercel.app/blog
 - Book a call: https://calendly.com/wayanphantomme

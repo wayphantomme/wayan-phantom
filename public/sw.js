@@ -1,4 +1,4 @@
-const CACHE = "phantom-auto-v2";
+const CACHE = "wayan-phantom-v3";
 const PRECACHE = ["/icon-192.png", "/icon-512.png", "/logo-icon.jpg"];
 
 self.addEventListener("install", (event) => {

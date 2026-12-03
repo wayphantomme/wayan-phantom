@@ -1,6 +1,6 @@
 import Landing from "./components/Landing";
 import JsonLd from "./components/JsonLd";
-import { faq, site, shortBio, links, services } from "./data/site";
+import { site, shortBio, links, services } from "./data/site";
 import { brandAssets } from "./data/assets";
 import { SITE_URL, SITE_DESCRIPTION, DEFAULT_OG } from "./lib/seo";
 
@@ -95,42 +95,38 @@ export default function Home() {
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: `${site.shortName} — AI Automation`,
+    name: site.name,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     image: DEFAULT_OG,
     areaServed: ["Worldwide", "Southeast Asia", "Australia", "United States", "Europe"],
-    provider: { "@type": "Person", name: site.name, url: SITE_URL },
+    provider: {
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.role,
+      url: SITE_URL,
+    },
     serviceType: services.map((s) => s.title),
     availableLanguage: ["English", "Indonesian"],
-  };
-
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
   };
 
   const websiteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: site.shortName,
+    name: site.name,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    publisher: { "@type": "Person", name: site.name },
+    publisher: {
+      "@type": "Person",
+      name: site.name,
+      jobTitle: site.role,
+    },
     inLanguage: "en",
   };
 
   return (
     <>
-      <JsonLd data={[websiteLd, personLd, serviceLd, faqLd]} />
+      <JsonLd data={[websiteLd, personLd, serviceLd]} />
       <Landing />
     </>
   );

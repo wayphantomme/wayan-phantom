@@ -1,55 +1,35 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  site,
-  proofPoints,
-  services,
-  outOfScope,
-  howIWork,
-  stack,
-  certifications,
-  badges,
-  shortBio,
-  longBio,
-  experience,
-  education,
-  faq,
-  links,
-  toolIcons,
-} from "../data/site";
-import {
-  brandAssets,
-  certificateImages,
-  badgeImages,
-  communityGallery,
-} from "../data/assets";
+import { site, services, workItems, links } from "../data/site";
+import { brandAssets, communityGallery } from "../data/assets";
+import { getAllPosts } from "../data/posts";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 
-const fade = (reduce: boolean | null) =>
-  reduce
-    ? {}
-    : {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
-      };
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
 
 export default function Landing() {
-  const reduce = useReducedMotion();
+  const latest = getAllPosts()[0];
+  const photos = communityGallery.slice(0, 3);
 
   return (
     <div className="lp">
       <SiteHeader />
 
-      <main id="top">
+      <main id="content">
         <section className="lp-hero">
-          <motion.div className="lp-hero-grid" {...fade(reduce)}>
+          <div className="lp-hero-grid">
             <div className="lp-hero-copy">
-              <p className="lp-eyebrow">{site.role}</p>
+              <p className="lp-identity">
+                <span className="lp-name">{site.name}</span>
+                <span className="lp-role">{site.role}</span>
+              </p>
               <h1 className="lp-h1">{site.headline}</h1>
               <p className="lp-lead">{site.subhead}</p>
               <div className="lp-cta-row">
@@ -71,244 +51,126 @@ export default function Landing() {
               <Image
                 src={brandAssets.portrait}
                 alt={site.name}
-                width={640}
-                height={800}
+                width={800}
+                height={1000}
+                sizes="(max-width: 859px) 320px, 420px"
                 className="lp-hero-portrait"
                 priority
               />
             </div>
-          </motion.div>
-        </section>
-
-        <section className="lp-section lp-proof" aria-label="Proof">
-          <ul className="lp-proof-grid">
-            {proofPoints.map((p) => (
-              <li key={p.label}>
-                <span className="lp-dot" aria-hidden />
-                <strong>{p.label}</strong>
-                <span>{p.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="lp-section lp-tools-strip" aria-label="Tools">
-          <div className="lp-section-head">
-            <h2>Tools I work with</h2>
-            <p>Automation platforms, AI models, and the apps your team already uses.</p>
           </div>
-          <ul className="lp-tools-grid">
-            {toolIcons.map((tool) => (
-              <li key={tool.name} className="lp-tool">
-                {"colored" in tool && tool.colored ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={tool.src} alt={`${tool.name} logo`} width={26} height={26} loading="lazy" />
-                ) : (
-                  <span
-                    className="lp-tool-icon"
-                    style={{
-                      backgroundColor: tool.color,
-                      WebkitMaskImage: `url(${tool.src})`,
-                      maskImage: `url(${tool.src})`,
-                    }}
-                    aria-hidden
-                  />
-                )}
-                <span>{tool.name}</span>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="services" className="lp-section">
-          <div className="lp-section-head">
-            <h2>Services</h2>
-            <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>Services</h2>
+              <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
+            </div>
+            <Link className="lp-view-all" href="/services">
+              View all
+            </Link>
           </div>
           <div className="lp-services">
             {services.map((s) => (
               <article key={s.id} className="lp-service">
                 <h3>{s.title}</h3>
-                <ul>
-                  {s.includes.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                <p>{s.includes.join(" · ")}</p>
               </article>
             ))}
           </div>
-          <div className="lp-how-grid">
-            <div className="lp-how-card">
-              <h3>How I work</h3>
-              <ol>
-                {howIWork.map((step) => (
-                  <li key={step}>{step}</li>
-                ))}
-              </ol>
+        </section>
+
+        <section id="work" className="lp-section">
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>Work</h2>
+              <p>Public templates first.</p>
             </div>
-            <div className="lp-how-card">
-              <h3>Out of scope</h3>
-              <ul className="lp-muted-list">
-                {outOfScope.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            <Link className="lp-view-all" href="/work">
+              View all
+            </Link>
+          </div>
+          <div className="lp-work-list">
+            {workItems.slice(0, 3).map((w) => (
+              <a
+                key={w.id}
+                className="lp-work-row"
+                href={w.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div>
+                  <h3>{w.title}</h3>
+                  <p>{w.problem}</p>
+                  <span className="lp-tools">{w.tools}</span>
+                </div>
+                <span className="lp-open" aria-hidden>
+                  →
+                </span>
+              </a>
+            ))}
           </div>
         </section>
 
-        <section id="about" className="lp-section">
-          <div className="lp-section-head">
-            <h2>About</h2>
-            <p>{site.location}</p>
-          </div>
-          <div className="lp-about-grid">
-            <div className="lp-about-col">
-              <p className="lp-short-bio">{shortBio}</p>
-              {longBio.split("\n\n").map((para) => (
-                <p key={para.slice(0, 24)} className="lp-body">
-                  {para}
-                </p>
-              ))}
-
-              <div className="lp-about-block">
-                <h3>Experience</h3>
-                {experience.map((e) => (
-                  <div key={e.company} className="lp-exp-item">
-                    <div className="lp-exp-meta">
-                      <strong>
-                        {e.role} — {e.company}
-                      </strong>
-                      <span>
-                        {e.period} · {e.place}
-                      </span>
-                    </div>
-                    <ul>
-                      {e.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+        {latest ? (
+          <section id="blog" className="lp-section">
+            <div className="lp-section-head lp-section-head-row">
+              <div>
+                <h2>Notes</h2>
+                <p>Practical notes on n8n, Make, Zapier, CRM automation, and AI agents.</p>
               </div>
+              <Link className="lp-view-all" href="/blog">
+                View all
+              </Link>
             </div>
-
-            <aside className="lp-about-col lp-aside">
-              <div className="lp-about-block">
-                <h3>Stack</h3>
-                <p>
-                  <strong>Automation</strong> {stack.automation.join(" · ")}
-                </p>
-                <p>
-                  <strong>AI</strong> {stack.ai.join(" · ")}
-                </p>
-                <p>
-                  <strong>CRM & apps</strong> {stack.crmApps.join(" · ")}
-                </p>
+            <article className="lp-feature">
+              <Link href={`/blog/${latest.slug}`} className="lp-feature-media">
+                <Image
+                  src={latest.cover}
+                  alt={latest.title}
+                  width={960}
+                  height={640}
+                  sizes="(max-width: 859px) 100vw, 560px"
+                  className="lp-feature-img"
+                />
+              </Link>
+              <div className="lp-feature-copy">
+                <time dateTime={latest.date}>{formatDate(latest.date)}</time>
+                <h3>
+                  <Link href={`/blog/${latest.slug}`}>{latest.title}</Link>
+                </h3>
+                <p>{latest.description}</p>
+                <Link className="lp-view-all" href={`/blog/${latest.slug}`}>
+                  Read
+                </Link>
               </div>
-
-              <div className="lp-about-block">
-                <h3>Certificates</h3>
-                <p className="lp-aside-note">
-                  {certifications.length} certificates · {badges.length} badge
-                  {badges.length === 1 ? "" : "s"}
-                </p>
-                <ul className="lp-cert-links">
-                  {certifications.slice(0, 4).map((c) => (
-                    <li key={c.id}>
-                      <a href={c.href} target="_blank" rel="noopener noreferrer">
-                        {c.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <div className="lp-cert-imgs lp-cert-imgs-compact">
-                  {certificateImages.slice(0, 3).map((c) => (
-                    <Image
-                      key={c.id}
-                      src={c.src}
-                      alt={`${c.title} certificate`}
-                      width={200}
-                      height={140}
-                      className="lp-cert-img"
-                    />
-                  ))}
-                </div>
-                <p className="lp-more lp-more-tight">
-                  <Link href="/certificates">All certificates & badges →</Link>
-                </p>
-              </div>
-
-              <div className="lp-about-block">
-                <h3>Badges</h3>
-                <div className="lp-badge-row">
-                  {badgeImages.map((b) => (
-                    <a
-                      key={b.id}
-                      href={b.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="lp-badge-thumb"
-                    >
-                      <Image
-                        src={b.src}
-                        alt={`${b.title} badge`}
-                        width={72}
-                        height={72}
-                      />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lp-about-block">
-                <h3>Education</h3>
-                {education.map((ed) => (
-                  <div key={ed.school} className="lp-exp-item">
-                    <div className="lp-exp-meta">
-                      <strong>
-                        {ed.degree} — {ed.school}
-                      </strong>
-                      <span>{ed.period}</span>
-                    </div>
-                    <p className="lp-body">{ed.notes}</p>
-                  </div>
-                ))}
-              </div>
-            </aside>
-          </div>
-        </section>
+            </article>
+          </section>
+        ) : null}
 
         <section id="community" className="lp-section">
-          <div className="lp-section-head">
-            <h2>Community</h2>
-            <p>BlockDev Bali · Digifest · STIKOM</p>
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>Speaking & community</h2>
+              <p>BlockDev Bali · Digifest · STIKOM</p>
+            </div>
+            <Link className="lp-view-all" href="/about#community">
+              View all
+            </Link>
           </div>
-          <div className="lp-shots lp-shots-community">
-            {communityGallery.map((item) => (
+          <div className="lp-shots lp-shots-strip">
+            {photos.map((item) => (
               <figure key={item.id} className="lp-shot lp-shot-community">
                 <Image
                   src={item.src}
                   alt={item.alt}
                   width={900}
                   height={720}
+                  sizes="(max-width: 640px) 100vw, 360px"
                   className="lp-shot-img lp-shot-img-community"
                 />
               </figure>
-            ))}
-          </div>
-        </section>
-
-        <section id="faq" className="lp-section">
-          <div className="lp-section-head">
-            <h2>FAQ</h2>
-          </div>
-          <div className="lp-faq">
-            {faq.map((item) => (
-              <details key={item.q} className="lp-faq-item">
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
             ))}
           </div>
         </section>

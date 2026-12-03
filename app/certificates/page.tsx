@@ -59,7 +59,7 @@ export default function CertificatesPage() {
     <div className="lp">
       <JsonLd data={jsonLd} />
       <SiteHeader />
-      <main className="lp-page">
+      <main id="content" className="lp-page">
         <header className="lp-page-head">
           <p className="lp-eyebrow">Credentials</p>
           <h1>Certificates</h1>

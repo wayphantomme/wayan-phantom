@@ -41,7 +41,7 @@ export default function WorkPage() {
     <div className="lp">
       <JsonLd data={jsonLd} />
       <SiteHeader />
-      <main className="lp-page">
+      <main id="content" className="lp-page">
         <header className="lp-page-head">
           <p className="lp-eyebrow">Portfolio</p>
           <h1>Work</h1>

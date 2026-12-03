@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: Props) {
     <div className="lp">
       <JsonLd data={jsonLd} />
       <SiteHeader />
-      <main className="blog-post">
+      <main id="content" className="blog-post">
         <section className="blog-hero" aria-labelledby="blog-title">
           <div className="blog-hero-inner">
             <p className="blog-crumb">
@@ -167,14 +167,14 @@ export default async function BlogPostPage({ params }: Props) {
 
             <div className="blog-author">
               <Image
-                src={brandAssets.portrait}
+                src={brandAssets.portraitAvatar}
                 alt={site.name}
-                width={56}
-                height={56}
+                width={104}
+                height={104}
                 className="blog-author-img"
               />
               <div>
-                <p className="blog-author-name">{site.shortName}</p>
+                <p className="blog-author-name">{site.name}</p>
                 <p className="blog-author-role">{site.role}</p>
               </div>
             </div>

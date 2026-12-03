@@ -1,6 +1,6 @@
 /** Cloudinary assets from folder `ai-automation` (dwsapeq3m). */
 
-const cld = (path: string, transform = "f_auto,q_auto") =>
+const cld = (path: string, transform = "c_limit,w_1400,f_auto,q_auto") =>
   `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
 
 export const brandAssets = {
@@ -9,11 +9,27 @@ export const brandAssets = {
   logoWordmark: "/logo-wordmark.jpg",
   logoHero: "/logo-wordmark.jpg",
   logoOriginal: "/auto-wayphantomme-logo.png",
-  logoCloudinary: cld("v1796045131/auto-wayphantomme-logo_ualae9.png"),
-  /** Cloudinary folder `profile` — primary hero portrait */
-  portrait: cld("v1782827206/PHANTOM_1_i65isx.png"),
-  portraitAlt: cld("v1782827209/PHANTOM_2_xhg3ef.png"),
-  profile: cld("v1782827137/Phantom_Profile_PNG_tj3wpz.png"),
+  logoCloudinary: cld(
+    "v1796045131/auto-wayphantomme-logo_ualae9.png",
+    "c_limit,w_800,f_auto,q_auto"
+  ),
+  /** Cloudinary folder `profile` — primary hero portrait, width-capped */
+  portrait: cld(
+    "v1782827206/PHANTOM_1_i65isx.png",
+    "c_limit,w_960,f_auto,q_auto"
+  ),
+  portraitAvatar: cld(
+    "v1782827206/PHANTOM_1_i65isx.png",
+    "c_fill,g_face,w_160,h_160,f_auto,q_auto"
+  ),
+  portraitAlt: cld(
+    "v1782827209/PHANTOM_2_xhg3ef.png",
+    "c_limit,w_960,f_auto,q_auto"
+  ),
+  profile: cld(
+    "v1782827137/Phantom_Profile_PNG_tj3wpz.png",
+    "c_limit,w_960,f_auto,q_auto"
+  ),
 };
 
 /** PDF page → JPG preview (Cloudinary) */
@@ -29,13 +45,16 @@ export const certificateImages = [
     id: "n8n-level1",
     title: "n8n Level 1",
     issuer: "n8n",
-    src: cld("v1785467733/n8n_gr6o33.jpg"),
+    src: cld("v1785467733/n8n_gr6o33.jpg", "c_limit,w_1200,f_auto,q_auto"),
   },
   {
     id: "make-ai-agent-cert",
     title: "Make AI Agent Builder",
     issuer: "Make Academy",
-    src: cld("v1796043787/5ac5a476-aa29-4ce9-a30c-da10600f26f9.png"),
+    src: cld(
+      "v1796043787/5ac5a476-aa29-4ce9-a30c-da10600f26f9.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
   },
   {
     id: "zapier-jumpstart",
@@ -102,13 +121,16 @@ export const badgeImages = [
     title: "Make AI Agent Builder",
     issuer: "Make · Credly",
     href: "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92/linked_in_profile",
-    src: cld("v1796044024/ai-agent-builder.1_kw9pml.png"),
+    src: cld(
+      "v1796044024/ai-agent-builder.1_kw9pml.png",
+      "c_limit,w_320,f_auto,q_auto"
+    ),
   },
 ];
 
 /** Crop to the visual preview — avoid tiny unreadable page chrome */
 const shot = (path: string) =>
-  cld(path, "f_auto,q_auto,c_fill,g_east,w_960,h_640");
+  cld(path, "c_fill,g_east,w_960,h_640,f_auto,q_auto");
 
 /**
  * Labeled public-template screenshots (visual crop only).
@@ -160,7 +182,7 @@ export const workflowScreens = scenarioShots.map((s) => s.src);
 const communityShot = (path: string, extra = "") =>
   cld(
     path,
-    `f_jpg,q_auto,c_fill,g_auto:face,w_900,h_720${extra ? `,${extra}` : ""}`
+    `c_fill,g_auto:face,w_900,h_720,f_jpg,q_auto${extra ? `,${extra}` : ""}`
   );
 
 /**
@@ -195,4 +217,3 @@ export const communityGallery = [
     src: communityShot("v1796044638/IMG_6644_g2nkju.heic"),
   },
 ];
-

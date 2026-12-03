@@ -1,41 +1,129 @@
 "use client";
 
 import Link from "next/link";
-import { links } from "../data/site";
+import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { links, site } from "../data/site";
 
 const NAV = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Certificates", href: "/certificates" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },
 ];
 
-export default function SiteHeader() {
+function MenuIcon() {
   return (
-    <header className="lp-header">
-      <Link href="/" className="lp-brand">
-        <span className="lp-brand-text">
-          <strong>Wayan Phantom</strong>
-          <span>AI Automation</span>
-        </span>
-      </Link>
-      <nav className="lp-nav" aria-label="Primary">
-        {NAV.map((item) => (
-          <Link key={item.href} href={item.href}>
-            {item.label}
-          </Link>
-        ))}
-      </nav>
-      <a
-        className="lp-btn lp-btn-sm"
-        href={links.calendly}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Book a call
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export default function SiteHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [openPath, setOpenPath] = useState(pathname);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  if (openPath !== pathname) {
+    setOpenPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const first = panelRef.current?.querySelector<HTMLElement>("a");
+    first?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 860px)");
+    const onChange = () => {
+      if (mq.matches) setOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#content">
+        Skip to content
       </a>
-    </header>
+      <header className="lp-header">
+        <div className="lp-header-bar">
+          <Link href="/" className="lp-brand">
+            <span className="lp-brand-text">
+              <strong>{site.shortName}</strong>
+              <span>{site.role}</span>
+            </span>
+          </Link>
+          <nav className="lp-nav" aria-label="Primary">
+            {NAV.map((item) => (
+              <Link key={item.href} href={item.href}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <a
+            className="lp-btn lp-btn-sm lp-header-cta"
+            href={links.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a call
+          </a>
+          <button
+            ref={buttonRef}
+            type="button"
+            className="lp-menu-btn"
+            aria-expanded={open}
+            aria-controls={menuId}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
+        <div id={menuId} ref={panelRef} className="lp-mobile-nav" hidden={!open}>
+          <nav aria-label="Mobile">
+            {NAV.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+              </Link>
+            ))}
+            <a
+              className="lp-btn"
+              href={links.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book a call
+            </a>
+          </nav>
+        </div>
+      </header>
+    </>
   );
 }

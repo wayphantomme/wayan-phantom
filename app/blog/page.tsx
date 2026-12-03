@@ -70,7 +70,7 @@ export default function BlogIndexPage() {
     <div className="lp">
       <JsonLd data={jsonLd} />
       <SiteHeader />
-      <main className="blog-index">
+      <main id="content" className="blog-index">
         <h1 className="blog-index-title">AI automation notes for founders</h1>
 
         {featured ? (
