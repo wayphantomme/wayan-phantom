@@ -6,7 +6,7 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import JsonLd from "../../components/JsonLd";
 import { getAllPosts, getPost } from "../../data/posts";
-import { SITE_URL, SITE_NAME, DEFAULT_OG } from "../../lib/seo";
+import { SITE_URL, SITE_NAME } from "../../lib/seo";
 import { links, site } from "../../data/site";
 import { brandAssets } from "../../data/assets";
 
@@ -42,13 +42,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [SITE_NAME],
-      images: [{ url: DEFAULT_OG }],
+      images: [
+        {
+          url: post.cover,
+          width: 1200,
+          height: 675,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [DEFAULT_OG],
+      images: [post.cover],
     },
   };
 }
@@ -86,8 +93,39 @@ export default async function BlogPostPage({ params }: Props) {
     },
     mainEntityOfPage: url,
     keywords: post.tags.join(", "),
-    image: DEFAULT_OG,
+    image: post.cover,
   };
+
+  const eventLd = post.event
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: post.event.name,
+        startDate: post.event.startDate,
+        endDate: post.event.endDate,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        url: post.event.url,
+        image: post.cover,
+        description: post.description,
+        location: {
+          "@type": "Place",
+          name: post.event.locationName,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: post.event.addressLocality,
+            addressRegion: post.event.addressRegion,
+            addressCountry: "ID",
+          },
+        },
+        performer: {
+          "@type": "Person",
+          name: site.name,
+          jobTitle: site.role,
+          url: SITE_URL,
+        },
+      }
+    : null;
 
   const dateLabel = new Date(post.date).toLocaleDateString("en-GB", {
     year: "numeric",
@@ -97,7 +135,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <div className="lp">
-      <JsonLd data={jsonLd} />
+      <JsonLd data={eventLd ? [jsonLd, eventLd] : jsonLd} />
       <SiteHeader />
       <main id="content" className="blog-post">
         <section className="blog-hero" aria-labelledby="blog-title">

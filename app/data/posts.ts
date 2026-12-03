@@ -5,16 +5,80 @@ export type BlogPost = {
   date: string; // ISO date
   updated?: string;
   tags: string[];
-  /** Cover image for blog index / featured card */
+  /** Cover image for blog index, hero, and social cards */
   cover: string;
   /** Plain sections for SEO + GEO (clear answers AI can cite) */
   content: { heading?: string; body: string }[];
+  /** Set when the post announces an event Wayan is speaking at */
+  event?: {
+    name: string;
+    startDate: string;
+    endDate: string;
+    locationName: string;
+    addressLocality: string;
+    addressRegion: string;
+    url: string;
+  };
 };
 
-const cld = (path: string) =>
-  `https://res.cloudinary.com/dwsapeq3m/image/upload/c_limit,w_1200,f_auto,q_auto/${path}`;
+const cld = (path: string, transform = "c_limit,w_1200,f_auto,q_auto") =>
+  `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
+
+const portraitCover = (path: string) =>
+  cld(path, "c_fill,g_face,w_1200,h_675,f_auto,q_auto");
 
 export const posts: BlogPost[] = [
+  {
+    slug: "build-next-ai-workflows-with-mcp-sembari-ubud",
+    title: "Speaking in Ubud: Build Next AI Workflows with MCP",
+    description:
+      "Wayan Phantom Megaditha, AI Automation Specialist and n8n Verified Creator, speaks at Build Next AI Workflows with MCP on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud.",
+    date: "2026-12-03",
+    tags: ["Speaking", "Event", "n8n", "MCP"],
+    cover: portraitCover("v1782827206/PHANTOM_1_i65isx.png"),
+    event: {
+      name: "Build Next AI Workflows with MCP",
+      startDate: "2026-12-19T11:00:00+08:00",
+      endDate: "2026-12-19T13:00:00+08:00",
+      locationName: "Sembari Coworking & Coliving",
+      addressLocality: "Ubud",
+      addressRegion: "Bali",
+      url: "https://luma.com/0q10civ3",
+    },
+    content: [
+      {
+        body: "I am the speaker at <strong>Build Next AI Workflows with MCP</strong>. The poster line is “Map It. Build It. Automate It.” — Miro × n8n. Learnly Society (<a href='https://www.instagram.com/learnlysociety/'>@learnlysociety</a>) presents it, in a community collaboration with the Miro Community and n8n. It runs Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking &amp; Coliving in Ubud. Register on the <a href='https://luma.com/0q10civ3'>Luma event page</a>.",
+      },
+      {
+        heading: "What MCP means here",
+        body: "MCP is the Model Context Protocol. In plain words, it is a way for an AI assistant to use a tool, not only answer from a chat window. In this workshop that tool is n8n. You connect Claude to n8n's MCP server on an n8n Cloud trial, at the instance level, and use that connection while you build an AI workflow.",
+      },
+      {
+        heading: "Why it matters if you build automations",
+        body: "A workflow usually waits for a trigger, then moves data between apps. An assistant that can reach the workflow tool can help you shape that path while you are still in the builder: what the trigger is, which step comes next, and where a person should still approve. MCP is the connection that makes that possible with Claude and n8n, instead of copying prompts into a separate chat.",
+      },
+      {
+        heading: "What you will do",
+        body: "The session runs 11:00–13:00 WITA. No other session times are published. What to expect: map a workflow in Miro, explore how AI and MCP support automation, build and discuss workflow ideas with n8n, and connect with Bali’s maker and automation community. You will use an n8n Cloud trial and Claude, with Claude connected to that n8n instance through n8n’s MCP server. No advanced automation experience is required. The event page also says food and drinks are there while people connect.",
+      },
+      {
+        heading: "Who should come",
+        body: "Come if you want to try this on your own work. The event page welcomes professionals who want less repetitive work, students curious about the tools, and people in Bali who build or want to learn automation. I am speaking as Wayan Phantom Megaditha, AI Automation Specialist and n8n Verified Creator. You do not need a finished plan before you arrive.",
+      },
+      {
+        heading: "What to prepare",
+        body: "Bring a laptop. Before you arrive, have a Miro account, an n8n Cloud trial, and a Claude account, so the session goes to building. Also bring one process, repetitive task, or idea you want to map.",
+      },
+      {
+        heading: "When and where",
+        body: "Saturday 19 December 2026, 11:00–13:00 WITA (UTC+8). Sembari Coworking &amp; Coliving, Jl. Titi Batu, Kumbuh, Mas, Ubud, Gianyar, Bali. The Luma page has registration and directions.",
+      },
+      {
+        heading: "Register",
+        body: "Sign up on the event page: <a href='https://luma.com/0q10civ3'>https://luma.com/0q10civ3</a>.",
+      },
+    ],
+  },
   {
     slug: "what-an-ai-automation-specialist-does",
     title: "What an AI automation specialist actually builds for founders",
@@ -23,7 +87,7 @@ export const posts: BlogPost[] = [
     date: "2026-11-20",
     updated: "2026-12-01",
     tags: ["AI automation", "services", "n8n", "Make", "Zapier"],
-    cover: cld("v1796043941/44942a9c-011c-488f-ba86-af448ca668c5.png"),
+    cover: portraitCover("v1782827209/PHANTOM_2_xhg3ef.png"),
     content: [
       {
         body: "An <a href='/#services'>AI automation specialist</a> helps founders remove repetitive weekly work — the kind of work that is predictable, manual, and takes the same steps every time, but still requires a human today because it involves reading, deciding, or writing something. Typical builds include lead capture and scoring into a CRM, meeting transcripts turned into tasks, daily reporting briefs pulled from multiple tools, content publishing pipelines that research and draft posts on a schedule, and ongoing care for those systems so they keep running when APIs change or credentials expire. This is different from a generic chatbot project. The goal is not to build an AI that answers questions; the goal is to automate a specific weekly process end-to-end so a founder or their team never touches it again unless something breaks.",
