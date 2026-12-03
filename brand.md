@@ -1,36 +1,49 @@
-# Brand — Wayan Phantom (AI Automation)
+# Brand — Wayan Phantom Megaditha
 
 _Status: active_
 
 ## Direction
 
-Light, white, simple company profile. Hero leads with portrait (`profile/PHANTOM_1`), not logo marks.
+Light, white, simple personal site. One sans family. Hairline borders, white surfaces, generous section spacing. Hero leads with the portrait and the name, not logo marks.
+
+Identity:
+
+- Name: **Wayan Phantom Megaditha**
+- Title: **AI Automation Specialist**
+- Short form **Wayan Phantom** only where space is tight (wordmark, PWA `short_name`, Apple web app title)
 
 ## Palette
 
 | Token | Value | Use |
 |-------|-------|-----|
 | Background | `#FFFFFF` | Page |
-| Elevated | `#F7F7F5` | Panels |
-| Foreground | `#111111` | Primary text |
-| Muted | `#525252` | Secondary |
-| Subtle | `#737373` | Meta |
-| Border | `#E8E8E4` | Dividers |
-| Accent | `#0F766E` | Links / CTA hover |
+| Wash | `#FAFAF9` | Footer, image wells |
+| Elevated | `#FFFFFF` | Cards |
+| Foreground | `#1D1D1F` | Primary text |
+| Muted | `#6E6E73` | Secondary text |
+| Subtle | `#86868B` | Meta |
+| Border | `#E5E5E5` | Hairline dividers and cards |
+| Accent | `#0F766E` | Text links only |
+
+Buttons are black (`#1D1D1F`) or a white ghost with a hairline border. Accent is not used on buttons.
 
 ## Typography
 
-- Display: Space Grotesk (`--font-display`)
-- Body / UI: Plus Jakarta Sans (`--font-plus-jakarta`)
+- One family: Plus Jakarta Sans (`--font-plus-jakarta`)
+- Display: `clamp(2rem, 4.6vw, 3.5rem)` — about 32px on a phone, up to 56px
+- Body: 17px / 1.5
+- Nav: 14px
 
 ## Spacing & cards
 
-- Gutter: `--gutter` (1.25rem)
-- Section vertical: `--section-y` (3.25rem)
-- Card padding: `--card-pad` (1.25rem)
-- Card gap: `--card-gap` (1rem)
-- Radius: `--radius` (14px)
-- Surfaces: border + `--bg-elevated` for all cards (proof, services, work, blog, FAQ, certs)
+- Content width: `--max` (1200px)
+- Gutter: `--gutter` (1.25rem, 1.5rem from 860px)
+- Section vertical: `--section-y` (`clamp(5rem, 8vw, 7rem)`, about 80–112px)
+- Card padding: `--card-pad` (1.5rem)
+- Card gap: `--card-gap` (1.25rem)
+- Radius: `--radius` (18px)
+- Cards: white, 1px `#E5E5E5` border, shadow `0 1px 2px rgba(0, 0, 0, 0.04)` at most
+- Lists such as work and FAQ use hairline dividers instead of filled boxes
 
 ## Voice
 

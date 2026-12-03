@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk, Newsreader } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ChatBot from "./components/ChatBot";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
@@ -13,18 +13,6 @@ import {
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
 });
@@ -53,7 +41,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Wayan Phantom Megaditha", url: SITE_URL }],
   creator: "Wayan Phantom Megaditha",
   publisher: SITE_NAME,
-  applicationName: "Phantom Auto",
+  applicationName: "Wayan Phantom Megaditha",
   category: "technology",
   alternates: {
     canonical: SITE_URL,
@@ -72,7 +60,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Phantom Auto",
+    title: "Wayan Phantom",
   },
   openGraph: {
     title: SITE_TITLE,
@@ -86,7 +74,7 @@ export const metadata: Metadata = {
         url: DEFAULT_OG,
         width: 1200,
         height: 630,
-        alt: "Wayan Phantom — AI Automation Specialist",
+        alt: "Wayan Phantom Megaditha — AI Automation Specialist",
       },
     ],
   },
@@ -120,9 +108,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${spaceGrotesk.variable} ${newsreader.variable} antialiased`}
+      className={`${plusJakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-white text-[#111111]">
+      <body className="min-h-screen">
         {children}
         <ChatBot />
         <ServiceWorkerRegister />

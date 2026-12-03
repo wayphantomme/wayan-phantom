@@ -52,7 +52,9 @@ Lead scoring: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-w
 Meeting to Monday: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
 Daily briefing: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
 Creator: https://n8n.io/creators/wayphantomme/
+Services: https://wayanphantom.vercel.app/services
 Work: https://wayanphantom.vercel.app/work
+About: https://wayanphantom.vercel.app/about
 Certificates: https://wayanphantom.vercel.app/certificates
 Blog: https://wayanphantom.vercel.app/blog
 

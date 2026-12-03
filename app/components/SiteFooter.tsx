@@ -1,15 +1,12 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { site, links } from "../data/site";
 
 const footerLinks = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "Certificates", href: "/certificates" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -75,48 +72,10 @@ function SocialIcon({ type }: { type: (typeof socials)[number]["icon"] }) {
 }
 
 export default function SiteFooter() {
-  const reduce = useReducedMotion();
-  const reveal = reduce
-    ? {}
-    : {
-        initial: { opacity: 0, y: 28 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: 0.25 },
-        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] as const },
-      };
-
-  const stagger = reduce
-    ? {}
-    : {
-        initial: "hidden",
-        whileInView: "show",
-        viewport: { once: true, amount: 0.2 },
-        variants: {
-          hidden: {},
-          show: { transition: { staggerChildren: 0.08 } },
-        },
-      };
-
-  const item = reduce
-    ? {}
-    : {
-        variants: {
-          hidden: { opacity: 0, y: 16 },
-          show: {
-            opacity: 1,
-            y: 0,
-            transition: {
-              duration: 0.45,
-              ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
-            },
-          },
-        },
-      };
-
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <motion.div className="site-footer-cta" {...reveal}>
+        <div className="site-footer-cta">
           <div>
             <h2>Ready to cut the manual work?</h2>
             <p>Book a short scoping call — map the process, then build what actually saves your week.</p>
@@ -129,23 +88,26 @@ export default function SiteFooter() {
           >
             Book a call
           </a>
-        </motion.div>
+        </div>
 
-        <motion.div className="site-footer-main" {...stagger}>
-          <motion.div className="site-footer-brand" {...item}>
+        <div className="site-footer-main">
+          <div className="site-footer-brand">
             <Link href="/" className="site-footer-logo">
               <span className="site-footer-mark" aria-hidden>
                 WP
               </span>
-              <span>{site.shortName}</span>
+              <span className="site-footer-id">
+                <strong>{site.name}</strong>
+                <span>{site.role}</span>
+              </span>
             </Link>
             <p>
               AI Automation Specialist for founders. n8n, Make, Zapier and AI agents —
               lead intake, meeting follow-up, and reporting that runs on its own.
             </p>
-          </motion.div>
+          </div>
 
-          <motion.nav className="site-footer-cols" aria-label="Footer" {...item}>
+          <nav className="site-footer-cols" aria-label="Footer">
             <div>
               <p className="site-footer-label">Explore</p>
               <ul>
@@ -177,12 +139,12 @@ export default function SiteFooter() {
                 </li>
               </ul>
             </div>
-          </motion.nav>
-        </motion.div>
+          </nav>
+        </div>
 
-        <motion.div className="site-footer-bottom" {...reveal}>
+        <div className="site-footer-bottom">
           <p>
-            © {new Date().getFullYear()} {site.shortName} · Bali (GMT+8)
+            © {new Date().getFullYear()} {site.name} · Bali (GMT+8)
           </p>
           <ul className="site-footer-socials">
             {socials.map((s) => (
@@ -199,7 +161,7 @@ export default function SiteFooter() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </div>
       </div>
     </footer>
   );

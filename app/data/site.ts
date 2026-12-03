@@ -147,22 +147,22 @@ export const stack = {
   delivery: ["Loom", "Docs", "Error alerts"],
 };
 
-/** Tool logos — jsDelivr Simple Icons (cdn.simpleicons.org 404s some brands) */
+/** Tool logos — self-hosted Simple Icons (CC0) plus the local Monday mark */
 export const toolIcons = [
-  { name: "n8n", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/n8n.svg", color: "#EA4B71" },
-  { name: "Make", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/make.svg", color: "#6D00CC" },
-  { name: "Zapier", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/zapier.svg", color: "#FF4A00" },
-  { name: "OpenAI", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/openai.svg", color: "#412991" },
-  { name: "Claude", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/anthropic.svg", color: "#D97757" },
-  { name: "Gemini", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/googlegemini.svg", color: "#8E75B2" },
-  { name: "Airtable", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/airtable.svg", color: "#18BFFF" },
-  { name: "Notion", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/notion.svg", color: "#111111" },
-  { name: "Slack", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/slack.svg", color: "#4A154B" },
-  { name: "HubSpot", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/hubspot.svg", color: "#FF7A59" },
+  { name: "n8n", src: "/tools/n8n.svg", color: "#EA4B71" },
+  { name: "Make", src: "/tools/make.svg", color: "#6D00CC" },
+  { name: "Zapier", src: "/tools/zapier.svg", color: "#FF4A00" },
+  { name: "OpenAI", src: "/tools/openai.svg", color: "#412991" },
+  { name: "Claude", src: "/tools/anthropic.svg", color: "#D97757" },
+  { name: "Gemini", src: "/tools/googlegemini.svg", color: "#8E75B2" },
+  { name: "Airtable", src: "/tools/airtable.svg", color: "#18BFFF" },
+  { name: "Notion", src: "/tools/notion.svg", color: "#111111" },
+  { name: "Slack", src: "/tools/slack.svg", color: "#4A154B" },
+  { name: "HubSpot", src: "/tools/hubspot.svg", color: "#FF7A59" },
   { name: "Monday.com", src: "/tools/monday.svg", color: "#FF3D57", colored: true },
-  { name: "Google", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/google.svg", color: "#4285F4" },
-  { name: "Gmail", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/gmail.svg", color: "#EA4335" },
-  { name: "Sheets", src: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/googlesheets.svg", color: "#34A853" },
+  { name: "Google", src: "/tools/google.svg", color: "#4285F4" },
+  { name: "Gmail", src: "/tools/gmail.svg", color: "#EA4335" },
+  { name: "Sheets", src: "/tools/googlesheets.svg", color: "#34A853" },
 ];
 
 /** Named credentials for lists / JSON-LD (images live in assets.ts) */

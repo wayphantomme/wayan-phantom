@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Wayan Phantom — AI Automation",
-    short_name: "Phantom Auto",
+    name: "Wayan Phantom Megaditha",
+    short_name: "Wayan Phantom",
     description:
       "AI Automation Specialist for founders. n8n, Make, Zapier and AI agents.",
     start_url: "/",

@@ -12,7 +12,7 @@ export type BlogPost = {
 };
 
 const cld = (path: string) =>
-  `https://res.cloudinary.com/dwsapeq3m/image/upload/f_auto,q_auto,w_1200/${path}`;
+  `https://res.cloudinary.com/dwsapeq3m/image/upload/c_limit,w_1200,f_auto,q_auto/${path}`;
 
 export const posts: BlogPost[] = [
   {
