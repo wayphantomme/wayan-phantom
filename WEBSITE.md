@@ -75,7 +75,8 @@ Home is a short overview, in this order: hero, services, three featured public w
 
 - `/` — overview
 - `/services` — full service list, how he works, out of scope, tools
-- `/work` — portfolio (no per-workflow pages yet)
+- `/work` — portfolio list, six items per page
+- `/work/[slug]` — one workflow: problem, explanation, screenshot, and a public link only when the URL is a safe n8n or Make address. Zapier templates are case studies on this site, with no outbound share link.
 - `/about` — bio, proof, experience, stack, certificate summary, education, full community gallery, FAQ
 - `/certificates` — credentials
 - `/blog` + `/blog/[slug]` — posts in `app/data/posts.ts`

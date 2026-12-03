@@ -4,6 +4,7 @@ import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
+import FaqList from "../components/FaqList";
 import {
   site,
   shortBio,
@@ -61,18 +62,21 @@ export default function AboutPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="content" className="lp-page">
-        <header className="lp-page-head">
-          <p className="lp-role">{site.role}</p>
-          <h1>{site.name}</h1>
-          <p>{site.location}</p>
+        <header className="lp-page-head lp-split">
+          <div>
+            <p className="lp-role">{site.role}</p>
+            <h1>{site.name}</h1>
+            <p>{site.location}</p>
+          </div>
+          <div>
+            <p className="lp-short-bio">{shortBio}</p>
+            {longBio.split("\n\n").map((para) => (
+              <p key={para.slice(0, 24)} className="lp-body lp-about-para">
+                {para}
+              </p>
+            ))}
+          </div>
         </header>
-
-        <p className="lp-short-bio">{shortBio}</p>
-        {longBio.split("\n\n").map((para) => (
-          <p key={para.slice(0, 24)} className="lp-body lp-about-para">
-            {para}
-          </p>
-        ))}
 
         <section className="lp-about-block" aria-label="Proof">
           <h2>Proof</h2>
@@ -86,8 +90,10 @@ export default function AboutPage() {
           </ul>
         </section>
 
+        <div className="lp-split">
         <section className="lp-about-block">
           <h2>Experience</h2>
+          <div className="lp-exp-grid">
           {experience.map((e) => (
             <div key={e.company} className="lp-exp-item">
               <div className="lp-exp-meta">
@@ -105,6 +111,7 @@ export default function AboutPage() {
               </ul>
             </div>
           ))}
+          </div>
         </section>
 
         <section className="lp-about-block">
@@ -121,7 +128,9 @@ export default function AboutPage() {
             </p>
           </div>
         </section>
+        </div>
 
+        <div className="lp-split">
         <section className="lp-about-block">
           <div className="lp-section-head lp-section-head-row">
             <div>
@@ -186,6 +195,7 @@ export default function AboutPage() {
             </div>
           ))}
         </section>
+        </div>
 
         <section id="community" className="lp-about-block">
           <h2>Speaking & community</h2>
@@ -208,14 +218,7 @@ export default function AboutPage() {
 
         <section id="faq" className="lp-about-block">
           <h2>FAQ</h2>
-          <div className="lp-faq">
-            {faq.map((item) => (
-              <details key={item.q} className="lp-faq-item">
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList items={faq} />
         </section>
       </main>
       <SiteFooter />

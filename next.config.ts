@@ -18,6 +18,16 @@ const nextConfig: NextConfig = {
       { source: "/portfolio/:slug", destination: "/work", statusCode: 301 },
       { source: "/gallery", destination: "/#community", statusCode: 301 },
       { source: "/contact", destination: "/#contact", statusCode: 301 },
+      {
+        source: "/blog/lead-scoring-n8n-gohighlevel",
+        destination: "/work/ai-lead-scoring-and-routing",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/founder-daily-briefing-automation",
+        destination: "/work/daily-founder-briefing",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

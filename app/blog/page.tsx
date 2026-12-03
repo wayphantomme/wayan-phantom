@@ -1,53 +1,50 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import { getAllPosts } from "../data/posts";
+import CatalogCard from "../components/CatalogCard";
+import IndexPager from "../components/IndexPager";
+import { getAllPosts, getPostPage } from "../data/posts";
 import { SITE_URL, SITE_NAME } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog — AI Automation for founders",
-  description:
-    "Practical notes on n8n, Make, Zapier, CRM automation, and AI agents from Wayan Phantom, AI Automation Specialist in Bali.",
-  alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: {
-    title: "Blog — Wayan Phantom",
-    description:
-      "Practical notes on n8n, CRM automation, and AI agents for founders.",
-    url: `${SITE_URL}/blog`,
-    type: "website",
-  },
-};
+type Props = { searchParams: Promise<{ page?: string }> };
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+function pageHref(page: number) {
+  return page <= 1 ? "/blog" : `/blog?page=${page}`;
 }
 
-function ClockIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M12 7.5V12l3 2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page: raw } = await searchParams;
+  const requested = raw ? Number(raw) : 1;
+  const result = getPostPage(requested);
+  const page = result?.page ?? 1;
+  const title = page > 1 ? `Blog — page ${page}` : "Blog — AI Automation for founders";
+  const description =
+    "Practical notes on n8n, Make, Zapier, CRM automation, and AI agents from Wayan Phantom Megaditha, AI Automation Specialist in Bali.";
+  const url = `${SITE_URL}${pageHref(page)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${title} — ${SITE_NAME}`,
+      description,
+      url,
+      type: "website",
+    },
+  };
 }
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage({ searchParams }: Props) {
+  const { page: raw } = await searchParams;
+  const requested = raw ? Number(raw) : 1;
+  if (raw && !Number.isFinite(requested)) notFound();
+  const result = getPostPage(requested);
+  if (!result) notFound();
+
   const posts = getAllPosts();
-  const featured = posts[0];
-  const latest = posts.slice(1);
+  const noun = result.total === 1 ? "article" : "articles";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -71,67 +68,29 @@ export default function BlogIndexPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="content" className="blog-index">
-        <h1 className="blog-index-title">AI automation notes for founders</h1>
+        <header className="catalog-head">
+          <h1 className="blog-index-title">Blog</h1>
+          <p className="catalog-count">
+            {result.total} {noun} · Page {result.page} of {result.totalPages}
+          </p>
+        </header>
 
-        {featured ? (
-          <article className="blog-featured">
-            <div className="blog-featured-copy">
-              <p className="blog-date">
-                <ClockIcon />
-                <time dateTime={featured.date}>{formatDate(featured.date)}</time>
-              </p>
-              <h2>
-                <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
-              </h2>
-              <p className="blog-featured-excerpt">{featured.description}</p>
-              <Link href={`/blog/${featured.slug}`} className="blog-read-more">
-                Read More
-              </Link>
-            </div>
-            <Link
-              href={`/blog/${featured.slug}`}
-              className="blog-featured-media"
-              aria-label={featured.title}
-            >
-              <Image
-                src={featured.cover}
-                alt={featured.title}
-                width={720}
-                height={520}
-                className="blog-featured-img"
-                priority
+        <ul className={`catalog-grid${result.items.length < 3 ? " catalog-grid-center" : ""}`}>
+          {result.items.map((post) => (
+            <li key={post.slug}>
+              <CatalogCard
+                href={`/blog/${post.slug}`}
+                title={post.title}
+                excerpt={post.description}
+                badge={post.tags[0] ?? "Note"}
+                date={post.date}
+                image={{ src: post.cover, alt: post.title }}
               />
-            </Link>
-          </article>
-        ) : null}
+            </li>
+          ))}
+        </ul>
 
-        <section className="blog-latest" aria-labelledby="latest-posts">
-          <h2 id="latest-posts" className="blog-latest-title">
-            Latest Posts
-          </h2>
-          <ul className="blog-latest-grid">
-            {(latest.length ? latest : posts).map((post) => (
-              <li key={post.slug}>
-                <Link href={`/blog/${post.slug}`} className="blog-mini-card">
-                  <div className="blog-mini-media">
-                    <Image
-                      src={post.cover}
-                      alt={post.title}
-                      width={400}
-                      height={260}
-                      className="blog-mini-img"
-                    />
-                  </div>
-                  <h3>{post.title}</h3>
-                  <p className="blog-date">
-                    <ClockIcon />
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <IndexPager page={result.page} totalPages={result.totalPages} hrefFor={pageHref} />
       </main>
       <SiteFooter />
     </div>

@@ -95,44 +95,6 @@ export const howIWork = [
   "Handover with documentation and a Loom walkthrough",
 ];
 
-export const workItems = [
-  {
-    id: "lead-scoring",
-    title: "AI Lead Scoring and Routing",
-    tools: "n8n · Gemini · GoHighLevel · Slack · Monday",
-    problem: "New leads sit unsorted and deals slip.",
-    href: "https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/",
-  },
-  {
-    id: "meeting-tasks",
-    title: "Meeting Action Items to Monday",
-    tools: "n8n · Fireflies · Gemini · Slack",
-    problem: "Action items from meetings get forgotten.",
-    href: "https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/",
-  },
-  {
-    id: "daily-briefing",
-    title: "Daily Founder Briefing",
-    tools: "n8n · Monday · GoHighLevel · PandaDoc · Gemini",
-    problem: "Founders open five tools every morning for status.",
-    href: "https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/",
-  },
-  {
-    id: "make-lead",
-    title: "Lead Capture to Airtable and Slack",
-    tools: "Make · Airtable · Slack",
-    problem: "Form leads land in different places.",
-    href: "https://eu1.make.com/public/shared-scenario/FOa36sBTqRf/lead-capture-webhook-to-airtable-slac",
-  },
-  {
-    id: "make-store",
-    title: "Incoming Webhook Lead Store",
-    tools: "Make · Data Store",
-    problem: "Website leads get lost between tools.",
-    href: "https://eu1.make.com/public/shared-scenario/ovDX5mSJibs/webhook-to-data-store-lead-capture",
-  },
-];
-
 export const stack = {
   automation: ["n8n", "Make", "Zapier"],
   ai: ["Gemini", "Claude", "OpenAI"],

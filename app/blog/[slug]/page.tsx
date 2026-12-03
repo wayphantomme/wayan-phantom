@@ -101,22 +101,32 @@ export default async function BlogPostPage({ params }: Props) {
       <SiteHeader />
       <main id="content" className="blog-post">
         <section className="blog-hero" aria-labelledby="blog-title">
-          <div className="blog-hero-inner">
-            <p className="blog-crumb">
-              <Link href="/blog">Blog</Link>
-              <span aria-hidden> / </span>
-              <span>{post.tags[0] ?? "Note"}</span>
-            </p>
-            <h1 id="blog-title">{post.title}</h1>
-            <p className="blog-lede">{post.description}</p>
-            <div className="blog-meta">
-              <time dateTime={post.date}>{dateLabel}</time>
-              <ul className="blog-tags">
-                {post.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
+          <div className="blog-hero-inner lp-split">
+            <div>
+              <p className="blog-crumb">
+                <Link href="/blog">Blog</Link>
+                <span aria-hidden> / </span>
+                <span>{post.tags[0] ?? "Note"}</span>
+              </p>
+              <h1 id="blog-title">{post.title}</h1>
+              <p className="blog-lede">{post.description}</p>
+              <div className="blog-meta">
+                <time dateTime={post.date}>{dateLabel}</time>
+                <ul className="blog-tags">
+                  {post.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
+            <Image
+              src={post.cover}
+              alt={post.title}
+              width={960}
+              height={540}
+              className="blog-hero-cover"
+              priority
+            />
           </div>
         </section>
 

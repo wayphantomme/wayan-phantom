@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, services, workItems, links } from "../data/site";
-import { brandAssets, communityGallery } from "../data/assets";
+import { site, services, links } from "../data/site";
+import { getAllWork } from "../data/work";
+import { badgeImages, brandAssets, communityGallery } from "../data/assets";
+import ServiceIcon from "./ServiceIcon";
+import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
@@ -17,6 +20,7 @@ function formatDate(iso: string) {
 export default function Landing() {
   const latest = getAllPosts()[0];
   const photos = communityGallery.slice(0, 3);
+  const featuredWork = getAllWork().slice(0, 3);
 
   return (
     <div className="lp">
@@ -61,6 +65,71 @@ export default function Landing() {
           </div>
         </section>
 
+        <section className="lp-section" aria-label="Platforms">
+          <ul className="proof-marks">
+            <li>
+              <a href={links.n8n} target="_blank" rel="noopener noreferrer">
+                <span
+                  className="proof-mark-icon"
+                  style={{
+                    WebkitMaskImage: "url(/tools/n8n.svg)",
+                    maskImage: "url(/tools/n8n.svg)",
+                  }}
+                  aria-hidden
+                />
+                n8n
+              </a>
+            </li>
+            <li>
+              <a href="/certificates">
+                <span
+                  className="proof-mark-icon"
+                  style={{
+                    WebkitMaskImage: "url(/tools/make.svg)",
+                    maskImage: "url(/tools/make.svg)",
+                  }}
+                  aria-hidden
+                />
+                Make
+              </a>
+            </li>
+            <li>
+              <a href="/certificates">
+                <span
+                  className="proof-mark-icon"
+                  style={{
+                    WebkitMaskImage: "url(/tools/zapier.svg)",
+                    maskImage: "url(/tools/zapier.svg)",
+                  }}
+                  aria-hidden
+                />
+                Zapier
+              </a>
+            </li>
+            {badgeImages[0] ? (
+              <li>
+                <a href={badgeImages[0].href} target="_blank" rel="noopener noreferrer">
+                  <Image src={badgeImages[0].src} alt="" width={36} height={36} />
+                  Credly
+                </a>
+              </li>
+            ) : null}
+          </ul>
+        </section>
+
+        <section className="lp-section" aria-label="Tools">
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>Tools I work with</h2>
+              <p>Automation platforms, AI models, and the apps your team already uses.</p>
+            </div>
+            <Link className="lp-view-all" href="/services">
+              View all
+            </Link>
+          </div>
+          <ToolStrip />
+        </section>
+
         <section id="services" className="lp-section">
           <div className="lp-section-head lp-section-head-row">
             <div>
@@ -74,6 +143,7 @@ export default function Landing() {
           <div className="lp-services">
             {services.map((s) => (
               <article key={s.id} className="lp-service">
+                <ServiceIcon id={s.id} />
                 <h3>{s.title}</h3>
                 <p>{s.includes.join(" · ")}</p>
               </article>
@@ -92,23 +162,19 @@ export default function Landing() {
             </Link>
           </div>
           <div className="lp-work-list">
-            {workItems.slice(0, 3).map((w) => (
-              <a
-                key={w.id}
-                className="lp-work-row"
-                href={w.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            {featuredWork.map((w) => (
+              <Link key={w.slug} className="lp-work-row" href={`/work/${w.slug}`}>
                 <div>
                   <h3>{w.title}</h3>
                   <p>{w.problem}</p>
-                  <span className="lp-tools">{w.tools}</span>
+                  <span className="lp-tools">
+                    {w.platform} · {w.tools.join(" · ")}
+                  </span>
                 </div>
                 <span className="lp-open" aria-hidden>
                   →
                 </span>
-              </a>
+              </Link>
             ))}
           </div>
         </section>

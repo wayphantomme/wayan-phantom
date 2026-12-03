@@ -60,9 +60,11 @@ export default function CertificatesPage() {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="content" className="lp-page">
-        <header className="lp-page-head">
-          <p className="lp-eyebrow">Credentials</p>
-          <h1>Certificates</h1>
+        <header className="lp-page-head lp-split">
+          <div>
+            <p className="lp-eyebrow">Credentials</p>
+            <h1>Certificates</h1>
+          </div>
           <p>
             {certifications.length} certificate documents · {badges.length} badge
             {badges.length === 1 ? "" : "s"}.{" "}
