@@ -33,7 +33,7 @@ SCOPE:
 ABOUT:
 Wayan Phantom Megaditha — AI Automation Specialist for founders. Bali (GMT+8). Overlaps Singapore and Perth; async with US, UK, EU.
 n8n Verified Creator with 3 official templates. Also Make and Zapier templates.
-Certificates: n8n Level 1; Make AI Agent Builder (full certificate + separate Credly badge); 7 Zapier Academy certificates (Jumpstart, Chat, Delegate, Automate, Engineer, Admin Essentials, AI Transformation Leaders).
+Certificates: n8n Level 1; 5 n8n Academy certificates (QS101 n8n Quickstart, N8N101 Essentials, N8N102 Integrations, N8N103 In Practice, AI201 Introduction to Agents); Make AI Agent Builder (full certificate + separate Credly badge); 7 Zapier Academy certificates (Jumpstart, Chat, Delegate, Automate, Engineer, Admin Essentials, AI Transformation Leaders). Do not mention certificate scores.
 
 SKILLS BEYOND TOOLS:
 - Sales / discovery: listens on scoping calls, maps the painful weekly work, proposes a clear package instead of a vague build.

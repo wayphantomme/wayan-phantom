@@ -4,14 +4,14 @@ import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import { certifications, badges } from "../data/site";
+import { certifications, badges, site } from "../data/site";
 import { certificateImages, badgeImages } from "../data/assets";
 import { SITE_URL, DEFAULT_OG } from "../lib/seo";
 
 export const metadata: Metadata = {
   title: "Certificates — n8n, Make, Zapier",
   description:
-    "9 certificates (n8n Level 1, Make AI Agent Builder, 7 Zapier Academy) plus Credly badges for Wayan Phantom.",
+    "14 certificates (n8n Level 1, 5 n8n Academy, Make AI Agent Builder, 7 Zapier Academy) plus Credly badges for Wayan Phantom.",
   alternates: { canonical: `${SITE_URL}/certificates` },
   openGraph: {
     title: "Certificates — Wayan Phantom",
@@ -25,7 +25,9 @@ const issuerStats = [
   {
     id: "n8n",
     label: "n8n",
-    count: certifications.filter((c) => c.issuer === "n8n").length,
+    count: certifications.filter(
+      (c) => c.issuer === "n8n" || c.issuer === "n8n Academy"
+    ).length,
   },
   {
     id: "make",
@@ -93,7 +95,7 @@ export default function CertificatesPage() {
               <figure key={c.id} className="lp-cert-figure">
                 <Image
                   src={c.src}
-                  alt={`${c.title} certificate`}
+                  alt={`${c.title} certificate from ${c.issuer} — ${site.name}`}
                   width={640}
                   height={450}
                   className="lp-cert-img"

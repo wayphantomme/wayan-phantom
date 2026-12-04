@@ -158,7 +158,7 @@ export default function AboutPage() {
               <Image
                 key={c.id}
                 src={c.src}
-                alt={`${c.title} certificate`}
+                alt={`${c.title} certificate from ${c.issuer} — ${site.name}`}
                 width={320}
                 height={220}
                 sizes="(max-width: 640px) 30vw, 240px"
