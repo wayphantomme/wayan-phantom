@@ -18,7 +18,9 @@ export default function MobileStickyCta() {
   }, []);
 
   useEffect(() => {
-    const nodes = document.querySelectorAll("#contact, .lp-contact, .site-footer-cta");
+    const nodes = document.querySelectorAll(
+      "#contact, .lp-contact, .site-footer-cta, .lp-hero .lp-cta-row"
+    );
     if (!nodes.length) return;
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(
