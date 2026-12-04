@@ -8,6 +8,7 @@ import JsonLd from "../../components/JsonLd";
 import { getAllPosts, getPost, postsInCategory, readingMinutes } from "../../data/posts";
 import { POST_CATEGORIES, findCategory, tagSlug } from "../../data/taxonomy";
 import CatalogCard, { formatCatalogDate } from "../../components/CatalogCard";
+import MobileBackBar from "../../components/MobileBackBar";
 import TitleCover from "../../components/TitleCover";
 import { postSocialImage } from "../../lib/blogCover";
 import { SITE_URL, SITE_NAME } from "../../lib/seo";
@@ -147,6 +148,11 @@ export default async function BlogPostPage({ params }: Props) {
       <JsonLd data={eventLd ? [jsonLd, eventLd] : jsonLd} />
       <SiteHeader />
       <main id="content" className="blog-post">
+        <MobileBackBar
+          href={`/blog?category=${post.category}`}
+          label="Back to Blog"
+          toc
+        />
         <section className="blog-hero" aria-labelledby="blog-title">
           <div className="blog-hero-inner lp-split">
             <div>
@@ -226,7 +232,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           <aside className="blog-aside" aria-label="Article sidebar">
             {toc.length > 0 ? (
-              <nav className="blog-toc" aria-label="On this page">
+              <nav id="on-this-page" className="blog-toc" aria-label="On this page">
                 <p className="blog-aside-label">On this page</p>
                 <ol>
                   {toc.map((item) => (

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ChatBot from "./components/ChatBot";
+import MobileStickyCta from "./components/MobileStickyCta";
 import ServiceWorkerRegister from "./components/ServiceWorkerRegister";
 import {
   SITE_URL,
@@ -98,6 +99,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -112,6 +114,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen">
         {children}
+        <MobileStickyCta />
         <ChatBot />
         <ServiceWorkerRegister />
       </body>

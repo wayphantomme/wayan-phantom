@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteHeader from "../../components/SiteHeader";
+import MobileBackBar from "../../components/MobileBackBar";
 import SiteFooter from "../../components/SiteFooter";
 import JsonLd from "../../components/JsonLd";
 import { getAllWork, getWork, publicHref, workNeighbors } from "../../data/work";
@@ -88,6 +89,7 @@ export default async function WorkDetailPage({ params }: Props) {
       <JsonLd data={jsonLd} />
       <SiteHeader />
       <main id="content" className="lp-page">
+        <MobileBackBar href={`/work?category=${item.category}`} label="Back to Work" />
         <div className="balanced-article">
         <article className="work-detail">
           <p className="blog-crumb">

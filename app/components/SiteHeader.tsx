@@ -47,14 +47,38 @@ export default function SiteHeader() {
     if (!open) return;
     const first = panelRef.current?.querySelector<HTMLElement>("a");
     first?.focus();
+    const mq = window.matchMedia("(max-width: 767px)");
+    const lock = () => document.body.classList.toggle("nav-open", mq.matches);
+    lock();
+    mq.addEventListener("change", lock);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !mq.matches || !panelRef.current) return;
+      const items = [
+        buttonRef.current,
+        ...panelRef.current.querySelectorAll<HTMLElement>("a"),
+      ].filter((item): item is HTMLElement => Boolean(item));
+      if (items.length < 2) return;
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
       }
     };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.classList.remove("nav-open");
+      mq.removeEventListener("change", lock);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   useEffect(() => {

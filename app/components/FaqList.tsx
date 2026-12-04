@@ -2,9 +2,15 @@
 
 import { useId, useState } from "react";
 
-export default function FaqList({ items }: { items: { q: string; a: string }[] }) {
+export default function FaqList({
+  items,
+  initial = 0,
+}: {
+  items: { q: string; a: string }[];
+  initial?: number | null;
+}) {
   const baseId = useId();
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(initial);
 
   return (
     <div className="lp-faq">

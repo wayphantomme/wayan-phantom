@@ -127,16 +127,33 @@ export default async function WorkPage({ searchParams }: Props) {
           hrefFor={(slug) => listHref({ category: query.category, tag: query.tag, platform: slug })}
         />
         {facets.tags.length > 0 ? (
-          <FilterChips
-            label="Filter by tag"
-            allHref={listHref({ category: query.category, platform: query.platform })}
-            allCount={facets.total}
-            chips={facets.tags}
-            active={query.tag}
-            hrefFor={(slug) =>
-              listHref({ category: query.category, platform: query.platform, tag: slug })
-            }
-          />
+          <>
+            <div className="chip-row-desktop">
+              <FilterChips
+                label="Filter by tag"
+                allHref={listHref({ category: query.category, platform: query.platform })}
+                allCount={facets.total}
+                chips={facets.tags}
+                active={query.tag}
+                hrefFor={(slug) =>
+                  listHref({ category: query.category, platform: query.platform, tag: slug })
+                }
+              />
+            </div>
+            <details className="more-filters">
+              <summary>More filters</summary>
+              <FilterChips
+                label="Filter by tag"
+                allHref={listHref({ category: query.category, platform: query.platform })}
+                allCount={facets.total}
+                chips={facets.tags}
+                active={query.tag}
+                hrefFor={(slug) =>
+                  listHref({ category: query.category, platform: query.platform, tag: slug })
+                }
+              />
+            </details>
+          </>
         ) : null}
 
         <ul className="catalog-grid">
