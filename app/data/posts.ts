@@ -1,9 +1,12 @@
+import { POST_CATEGORIES, tagSlug } from "./taxonomy";
+
 export type BlogPost = {
   slug: string;
   title: string;
   description: string;
   date: string; // ISO date
   updated?: string;
+  category: "speaking" | "guides";
   tags: string[];
   /** Cover image for blog index, hero, and social cards */
   cover: string;
@@ -34,7 +37,8 @@ export const posts: BlogPost[] = [
     description:
       "A recap of speaking at INFINITY 2026, the annual event by UKM PROGRESS at ITB STIKOM Bali, on 25 October 2026 in the Aula at Renon, Denpasar.",
     date: "2026-12-03",
-    tags: ["Speaking", "Event", "Community"],
+    category: "speaking",
+    tags: ["Event", "Community"],
     cover: portraitCover("v1782827200/PHANTOM_3_rri0bv.png"),
     event: {
       name: "INFINITY 2026: Future in Harmony",
@@ -73,7 +77,8 @@ export const posts: BlogPost[] = [
     description:
       "Wayan Phantom Megaditha, AI Automation Specialist and n8n Verified Creator, speaks at Build Next AI Workflows with MCP on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud.",
     date: "2026-12-03",
-    tags: ["Speaking", "Event", "n8n", "MCP"],
+    category: "speaking",
+    tags: ["Event", "n8n", "MCP"],
     cover: portraitCover("v1782827206/PHANTOM_1_i65isx.png"),
     event: {
       name: "Build Next AI Workflows with MCP",
@@ -125,7 +130,8 @@ export const posts: BlogPost[] = [
       "Clear definition of AI automation work: process mapping, n8n/Make/Zapier systems, CRM routing, reporting, and retainers — not generic chatbots.",
     date: "2026-11-20",
     updated: "2026-12-01",
-    tags: ["AI automation", "services", "n8n", "Make", "Zapier"],
+    category: "guides",
+    tags: ["n8n", "Make", "Zapier", "Services"],
     cover: portraitCover("v1782827209/PHANTOM_2_xhg3ef.png"),
     content: [
       {
@@ -155,18 +161,34 @@ export const posts: BlogPost[] = [
   },
 ];
 
-export const POST_PAGE_SIZE = 9;
+export const POST_PAGE_SIZE = 12;
 
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
 }
 
 export function getAllPosts() {
-  return [...posts].sort((a, b) => (a.date < b.date ? 1 : -1));
+  return [...posts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 
-export function getPostPage(page: number) {
-  const all = getAllPosts();
+export function readingMinutes(post: BlogPost) {
+  const words = post.content
+    .map((block) => `${block.heading ?? ""} ${block.body.replace(/<[^>]+>/g, " ")}`)
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+export function postsInCategory(slug: string, except?: string) {
+  return getAllPosts().filter((post) => post.category === slug && post.slug !== except);
+}
+
+export function getPostPage(page: number, filters: { category?: string; tag?: string } = {}) {
+  let all = getAllPosts();
+  if (filters.category) all = all.filter((post) => post.category === filters.category);
+  if (filters.tag) all = all.filter((post) => post.tags.some((tag) => tagSlug(tag) === filters.tag));
   const totalPages = Math.max(1, Math.ceil(all.length / POST_PAGE_SIZE));
   const current = Number.isFinite(page) ? Math.trunc(page) : 1;
   if (current < 1 || current > totalPages) return null;
@@ -177,4 +199,23 @@ export function getPostPage(page: number) {
     totalPages,
     total: all.length,
   };
+}
+
+export function postFacets(filters: { category?: string } = {}) {
+  const all = getAllPosts();
+  const scoped = filters.category ? all.filter((post) => post.category === filters.category) : all;
+  const categories = POST_CATEGORIES.map((category) => ({
+    ...category,
+    count: all.filter((post) => post.category === category.slug).length,
+  })).filter((category) => category.count > 0);
+  const tags = new Map<string, { slug: string; label: string; count: number }>();
+  for (const post of scoped) {
+    for (const label of post.tags) {
+      const slug = tagSlug(label);
+      const current = tags.get(slug);
+      if (current) current.count += 1;
+      else tags.set(slug, { slug, label, count: 1 });
+    }
+  }
+  return { total: all.length, categories, tags: [...tags.values()].filter((tag) => tag.count > 0) };
 }

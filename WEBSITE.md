@@ -75,7 +75,7 @@ Home is a short overview, in this order: hero, services, three featured public w
 
 - `/` — overview
 - `/services` — full service list, how he works, out of scope, tools
-- `/work` — portfolio list, six items per page
+- `/work` — portfolio list, 12 items per page, filterable by category, platform, and tag
 - `/work/[slug]` — one workflow: problem, explanation, screenshot, and a public link only when the URL is a safe n8n or Make address. Zapier templates are case studies on this site, with no outbound share link.
 - `/about` — bio, proof, experience, stack, certificate summary, education, full community gallery, FAQ
 - `/certificates` — credentials
@@ -85,15 +85,19 @@ Home is a short overview, in this order: hero, services, three featured public w
 
 ## Design tokens
 
-Match `brand.md` and `app/globals.css`. Do not reintroduce the beige border `#DDDCD6`, the gray card fill `#F7F7F5`, or a second typeface.
+Match `app/globals.css`. Do not reintroduce the beige border `#DDDCD6`, the gray card fill `#F7F7F5`, or a second typeface. New categories are added only in `app/data/taxonomy.ts`.
 
 | Token | Value |
 |-------|-------|
 | Page | `#FFFFFF` |
 | Text | `#1D1D1F` |
-| Muted | `#6E6E73` |
+| Muted | `#515154` |
+| Subtle | `#6E6E73` |
 | Border | `#E5E5E5` |
-| Link accent | `#0F766E` |
+| Link accent | `#0F766E` on a light background only |
 | Type | Plus Jakarta Sans only |
-| Content width | 1200px |
-| Radius | 18px |
+| Content width | 1120px inside a centered container |
+| Gutter | 24px, 40px from 1100px |
+| Card radius | 16px |
+
+Blog categories: Speaking, Guides. Work categories: Leads & CRM, Meetings & tasks, Reporting & logs, Forms & follow-up. Filters are links (`?category=`, `?tag=`, and on work `?platform=`). Do not add a category in a post or workflow without adding it in `taxonomy.ts`.

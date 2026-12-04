@@ -183,7 +183,7 @@ export default function Landing() {
           <section id="blog" className="lp-section">
             <div className="lp-section-head lp-section-head-row">
               <div>
-                <h2>Notes</h2>
+                <h2>Latest from the blog</h2>
                 <p>Practical notes on n8n, Make, Zapier, CRM automation, and AI agents.</p>
               </div>
               <Link className="lp-view-all" href="/blog">
@@ -219,7 +219,7 @@ export default function Landing() {
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>Speaking & community</h2>
-              <p>BlockDev Bali · Digifest · STIKOM</p>
+              <p>Digifest · STIKOM</p>
             </div>
             <Link className="lp-view-all" href="/about#community">
               View all
