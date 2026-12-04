@@ -6,6 +6,7 @@ import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import JsonLd from "../../components/JsonLd";
 import { getAllWork, getWork, publicHref, workNeighbors } from "../../data/work";
+import { WORK_CATEGORIES, findCategory, tagSlug } from "../../data/taxonomy";
 import { site } from "../../data/site";
 import { SITE_URL, SITE_NAME } from "../../lib/seo";
 
@@ -66,7 +67,7 @@ export default async function WorkDetailPage({ params }: Props) {
     datePublished: item.publishedAt,
     url,
     image: item.cover.src,
-    keywords: [item.platform, ...item.tools].join(", "),
+      keywords: [item.platform, ...item.tags].join(", "),
     creator: {
       "@type": "Person",
       name: site.name,
@@ -92,15 +93,26 @@ export default async function WorkDetailPage({ params }: Props) {
           <p className="blog-crumb">
             <Link href="/work">Work</Link>
             <span aria-hidden> / </span>
-            <span>{item.platform}</span>
+            <Link href={`/work?category=${item.category}`}>
+              {findCategory(WORK_CATEGORIES, item.category)?.label}
+            </Link>
           </p>
           <h1>{item.title}</h1>
-          <p className="work-card-meta work-detail-meta">
-            {item.platform}
-            {item.templateId ? ` · ${item.templateId}` : ""}
-            {" · "}
-            {item.tools.join(" · ")}
+          <p className="work-detail-meta">
+            <Link href={`/work?platform=${item.platform}`} className="chip chip-mini">
+              {item.platform}
+            </Link>
+            {item.templateId ? <span>Template {item.templateId}</span> : null}
           </p>
+          <ul className="tag-list">
+            {item.tags.map((tag) => (
+              <li key={tag}>
+                <Link href={`/work?tag=${tagSlug(tag)}`} className="chip">
+                  {tag}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <p className="work-problem">{item.problem}</p>
           <p className="work-lede">{item.description}</p>
 

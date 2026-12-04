@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import SiteHeader from "../../components/SiteHeader";
 import SiteFooter from "../../components/SiteFooter";
 import JsonLd from "../../components/JsonLd";
-import { getAllPosts, getPost } from "../../data/posts";
+import { getAllPosts, getPost, postsInCategory, readingMinutes } from "../../data/posts";
+import { POST_CATEGORIES, findCategory, tagSlug } from "../../data/taxonomy";
+import CatalogCard, { formatCatalogDate } from "../../components/CatalogCard";
 import { SITE_URL, SITE_NAME } from "../../lib/seo";
 import { links, site } from "../../data/site";
 import { brandAssets } from "../../data/assets";
@@ -93,6 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
     },
     mainEntityOfPage: url,
     keywords: post.tags.join(", "),
+    articleSection: findCategory(POST_CATEGORIES, post.category)?.label,
     image: post.cover,
   };
 
@@ -144,18 +147,30 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="blog-crumb">
                 <Link href="/blog">Blog</Link>
                 <span aria-hidden> / </span>
-                <span>{post.tags[0] ?? "Note"}</span>
+                <Link href={`/blog?category=${post.category}`}>
+                  {findCategory(POST_CATEGORIES, post.category)?.label}
+                </Link>
               </p>
               <h1 id="blog-title">{post.title}</h1>
               <p className="blog-lede">{post.description}</p>
               <div className="blog-meta">
+                <span className="catalog-badge catalog-badge-inline">
+                  {findCategory(POST_CATEGORIES, post.category)?.label}
+                </span>
                 <time dateTime={post.date}>{dateLabel}</time>
-                <ul className="blog-tags">
-                  {post.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
+                <span>
+                  {readingMinutes(post)} min read
+                </span>
               </div>
+              <ul className="tag-list">
+                {post.tags.map((tag) => (
+                  <li key={tag}>
+                    <Link href={`/blog?tag=${tagSlug(tag)}`} className="chip">
+                      {tag}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
             <Image
               src={post.cover}
@@ -241,6 +256,30 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </aside>
         </div>
+        {(() => {
+          const more = postsInCategory(post.category, post.slug).slice(0, 3);
+          const label = findCategory(POST_CATEGORIES, post.category)?.label ?? "this category";
+          if (!more.length) return null;
+          return (
+            <section className="more-in" aria-labelledby="more-in-heading">
+              <h2 id="more-in-heading">More in {label}</h2>
+              <ul className="catalog-grid">
+                {more.map((item) => (
+                  <li key={item.slug}>
+                    <CatalogCard
+                      href={`/blog/${item.slug}`}
+                      title={item.title}
+                      excerpt={item.description}
+                      badge={label}
+                      image={{ src: item.cover, alt: item.title }}
+                      meta={`${formatCatalogDate(item.date)} · ${readingMinutes(item)} min read`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })()}
       </main>
       <SiteFooter />
     </div>

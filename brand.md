@@ -20,8 +20,8 @@ Identity:
 | Wash | `#FAFAF9` | Footer, image wells |
 | Elevated | `#FFFFFF` | Cards |
 | Foreground | `#1D1D1F` | Primary text |
-| Muted | `#6E6E73` | Secondary text |
-| Subtle | `#86868B` | Meta |
+| Muted | `#515154` | Secondary text |
+| Subtle | `#6E6E73` | Meta |
 | Border | `#E5E5E5` | Hairline dividers and cards |
 | Accent | `#0F766E` | Text links only |
 
@@ -30,18 +30,17 @@ Buttons are black (`#1D1D1F`) or a white ghost with a hairline border. Accent is
 ## Typography
 
 - One family: Plus Jakarta Sans (`--font-plus-jakarta`)
-- Display: `clamp(2rem, 4.6vw, 3.5rem)` — about 32px on a phone, up to 56px
-- Body: 17px / 1.5
-- Nav: 14px
+- Display: `clamp(2rem, 4.6vw, 3.25rem)`
+- Body: 17px / 1.5. Article text is `#1D1D1F`
+- Nav: 14px. Nothing smaller than 12px
 
 ## Spacing & cards
 
-- Content width: `--max` (1200px)
-- Gutter: `--gutter` (1.25rem, 1.5rem from 860px)
-- Section vertical: `--section-y` (`clamp(5rem, 8vw, 7rem)`, about 80–112px)
-- Card padding: `--card-pad` (1.5rem)
-- Card gap: `--card-gap` (1.25rem)
-- Radius: `--radius` (18px)
+- Content width: `--max` (1120px), centered with `--gutter` (24px, 40px from 1100px)
+- Section vertical: `--section-y` (`clamp(64px, 8vw, 96px)`)
+- Card padding: 20px, 24px from 1024px
+- Card gap: 16px, 24px from 640px
+- Radius: 16px on cards
 - Cards: white, 1px `#E5E5E5` border, shadow `0 1px 2px rgba(0, 0, 0, 0.04)` at most
 - Lists such as work and FAQ use hairline dividers instead of filled boxes
 

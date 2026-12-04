@@ -199,7 +199,7 @@ export default function AboutPage() {
 
         <section id="community" className="lp-about-block">
           <h2>Speaking & community</h2>
-          <p className="lp-body">BlockDev Bali · Digifest · STIKOM</p>
+          <p className="lp-body">Digifest · STIKOM</p>
           <div className="lp-shots lp-shots-community">
             {communityGallery.map((item) => (
               <figure key={item.id} className="lp-shot lp-shot-community">

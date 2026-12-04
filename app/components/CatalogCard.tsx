@@ -1,7 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { brandAssets } from "../data/assets";
-import { site } from "../data/site";
 
 export function formatCatalogDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {
@@ -16,47 +14,55 @@ export default function CatalogCard({
   title,
   excerpt,
   badge,
-  date,
   image,
+  meta,
+  chips = [],
 }: {
   href: string;
   title: string;
   excerpt: string;
   badge: string;
-  date: string;
   image: { src: string; alt: string };
+  meta?: string;
+  chips?: { label: string; href?: string }[];
 }) {
   return (
     <article className="catalog-card">
-      <Link href={href} className="catalog-card-link">
-        <div className="catalog-media">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={960}
-            height={540}
-            className="catalog-img"
-            sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 360px"
-          />
-          <span className="catalog-badge">{badge}</span>
-        </div>
-        <div className="catalog-body">
-          <h2>{title}</h2>
-          <p>{excerpt}</p>
-          <div className="catalog-meta">
-            <Image
-              src={brandAssets.portraitAvatar}
-              alt=""
-              width={56}
-              height={56}
-              className="catalog-avatar"
-            />
-            <span>By {site.name}</span>
-            <time dateTime={date}>{formatCatalogDate(date)}</time>
-          </div>
-          <span className="catalog-more">Read More &gt;</span>
-        </div>
-      </Link>
+      <div className="catalog-media">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={960}
+          height={540}
+          className="catalog-img"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+        />
+        <span className="catalog-badge">{badge}</span>
+      </div>
+      <div className="catalog-body">
+        <h2>
+          <Link href={href} className="catalog-title">
+            {title}
+          </Link>
+        </h2>
+        <p>{excerpt}</p>
+        {chips.length > 0 ? (
+          <ul className="catalog-chips">
+            {chips.map((chip) => (
+              <li key={chip.label}>
+                {chip.href ? (
+                  <Link href={chip.href} className="chip chip-mini">
+                    {chip.label}
+                  </Link>
+                ) : (
+                  <span className="chip chip-mini">{chip.label}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {meta ? <p className="catalog-meta">{meta}</p> : null}
+      </div>
     </article>
   );
 }

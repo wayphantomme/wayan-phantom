@@ -2,6 +2,7 @@
  * Public portfolio. Zapier templates are on-site case studies only:
  * share URLs with ?secret= are never stored here, and zapier.com/templates/details 404s.
  */
+import { WORK_CATEGORIES, tagSlug } from "./taxonomy";
 
 export type WorkShot = {
   src: string;
@@ -21,6 +22,9 @@ export type WorkItem = {
   problem: string;
   sections: WorkSection[];
   platform: "n8n" | "Make" | "Zapier";
+  category: "leads-crm" | "meetings-tasks" | "reporting-logs" | "forms-follow-up";
+  /** Tool names other than the platform */
+  tags: string[];
   tools: string[];
   /** Safe public template URL. Omit when none exists. */
   href?: string;
@@ -117,9 +121,23 @@ const DRIVE_SHOT = shot(
   "Zapier template: forms to Drive folders"
 );
 
-export const PAGE_SIZE = 9;
+const WORK_CATEGORY_BY_SLUG = {
+  "ai-lead-scoring-and-routing": "leads-crm",
+  "lead-capture-to-airtable-and-slack": "leads-crm",
+  "webhook-lead-store": "leads-crm",
+  "meeting-action-items-to-monday": "meetings-tasks",
+  "gmail-reminder-before-calendar-event": "meetings-tasks",
+  "daily-founder-briefing": "reporting-logs",
+  "calendar-events-to-sheets-log": "reporting-logs",
+  "forms-responses-to-inbox": "forms-follow-up",
+  "forms-to-follow-up-tasks": "forms-follow-up",
+  "automation-requests-to-sheets": "forms-follow-up",
+  "forms-responses-to-drive-folders": "forms-follow-up",
+} as const;
 
-export const works: WorkItem[] = [
+export const PAGE_SIZE = 12;
+
+const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
   {
     slug: "ai-lead-scoring-and-routing",
     title: "AI Lead Scoring and Routing",
@@ -381,6 +399,12 @@ export const works: WorkItem[] = [
   },
 ];
 
+export const works: WorkItem[] = workDrafts.map((item) => ({
+  ...item,
+  category: WORK_CATEGORY_BY_SLUG[item.slug as keyof typeof WORK_CATEGORY_BY_SLUG],
+  tags: item.tools.filter((tool) => tool.toLowerCase() !== item.platform.toLowerCase()),
+}));
+
 export function getAllWork() {
   return [...works].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
 }
@@ -389,8 +413,14 @@ export function getWork(slug: string) {
   return works.find((item) => item.slug === slug);
 }
 
-export function getWorkPage(page: number) {
-  const all = getAllWork();
+export function getWorkPage(
+  page: number,
+  filters: { category?: string; tag?: string; platform?: string } = {}
+) {
+  let all = getAllWork();
+  if (filters.category) all = all.filter((item) => item.category === filters.category);
+  if (filters.platform) all = all.filter((item) => item.platform === filters.platform);
+  if (filters.tag) all = all.filter((item) => item.tags.some((tag) => tagSlug(tag) === filters.tag));
   const totalPages = Math.max(1, Math.ceil(all.length / PAGE_SIZE));
   const current = Number.isFinite(page) ? Math.trunc(page) : 1;
   if (current < 1 || current > totalPages) return null;
@@ -401,6 +431,33 @@ export function getWorkPage(page: number) {
     totalPages,
     total: all.length,
   };
+}
+
+export function workFacets(filters: { category?: string; platform?: string } = {}) {
+  const all = getAllWork();
+  let scoped = all;
+  if (filters.category) scoped = scoped.filter((item) => item.category === filters.category);
+  if (filters.platform) scoped = scoped.filter((item) => item.platform === filters.platform);
+  const categories = WORK_CATEGORIES.map((category) => ({
+    ...category,
+    count: all.filter((item) => item.category === category.slug).length,
+  })).filter((category) => category.count > 0);
+  const platforms = (["n8n", "Make", "Zapier"] as const)
+    .map((platform) => ({
+      platform,
+      count: all.filter((item) => item.platform === platform).length,
+    }))
+    .filter((item) => item.count > 0);
+  const tags = new Map<string, { slug: string; label: string; count: number }>();
+  for (const item of scoped) {
+    for (const label of item.tags) {
+      const slug = tagSlug(label);
+      const current = tags.get(slug);
+      if (current) current.count += 1;
+      else tags.set(slug, { slug, label, count: 1 });
+    }
+  }
+  return { total: all.length, categories, platforms, tags: [...tags.values()].filter((tag) => tag.count > 0) };
 }
 
 export function workNeighbors(slug: string) {

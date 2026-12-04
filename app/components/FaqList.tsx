@@ -11,10 +11,12 @@ export default function FaqList({ items }: { items: { q: string; a: string }[] }
       {items.map((item, index) => {
         const expanded = open === index;
         const panelId = `${baseId}-panel-${index}`;
+        const buttonId = `${baseId}-button-${index}`;
         return (
           <div key={item.q} className="lp-faq-item">
             <h3>
               <button
+                id={buttonId}
                 type="button"
                 aria-expanded={expanded}
                 aria-controls={panelId}
@@ -26,7 +28,13 @@ export default function FaqList({ items }: { items: { q: string; a: string }[] }
                 </svg>
               </button>
             </h3>
-            <div id={panelId} className={`lp-faq-panel${expanded ? " is-open" : ""}`} role="region">
+            <div
+              id={panelId}
+              className={`lp-faq-panel${expanded ? " is-open" : ""}`}
+              role="region"
+              aria-labelledby={buttonId}
+              hidden={!expanded}
+            >
               <div className="lp-faq-panel-inner">
                 <p>{item.a}</p>
               </div>

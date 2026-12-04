@@ -3,30 +3,45 @@ import { notFound } from "next/navigation";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import CatalogCard from "../components/CatalogCard";
+import CatalogCard, { formatCatalogDate } from "../components/CatalogCard";
+import FilterChips from "../components/FilterChips";
 import IndexPager from "../components/IndexPager";
-import { getAllPosts, getPostPage } from "../data/posts";
+import { getAllPosts, getPostPage, postFacets, readingMinutes } from "../data/posts";
+import { POST_CATEGORIES, findCategory, tagSlug } from "../data/taxonomy";
 import { SITE_URL, SITE_NAME } from "../lib/seo";
 
-type Props = { searchParams: Promise<{ page?: string }> };
+type Props = { searchParams: Promise<{ page?: string; category?: string; tag?: string }> };
 
-function pageHref(page: number) {
-  return page <= 1 ? "/blog" : `/blog?page=${page}`;
+function listHref(filters: { category?: string; tag?: string }, page = 1) {
+  const query = new URLSearchParams();
+  if (filters.category) query.set("category", filters.category);
+  if (filters.tag) query.set("tag", filters.tag);
+  if (page > 1) query.set("page", String(page));
+  const value = query.toString();
+  return value ? `/blog?${value}` : "/blog";
 }
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const { page: raw } = await searchParams;
-  const requested = raw ? Number(raw) : 1;
-  const result = getPostPage(requested);
+  const query = await searchParams;
+  const category = findCategory(POST_CATEGORIES, query.category ?? "");
+  if (query.category && !category) return {};
+  const requested = query.page ? Number(query.page) : 1;
+  const result = getPostPage(requested, { category: query.category, tag: query.tag });
   const page = result?.page ?? 1;
-  const title = page > 1 ? `Blog — page ${page}` : "Blog — AI Automation for founders";
-  const description =
-    "Practical notes on n8n, Make, Zapier, CRM automation, and AI agents from Wayan Phantom Megaditha, AI Automation Specialist in Bali.";
-  const url = `${SITE_URL}${pageHref(page)}`;
+  const title = category
+    ? `Blog — ${category.label}`
+    : page > 1
+      ? `Blog — page ${page}`
+      : "Blog — AI Automation for founders";
+  const description = category
+    ? category.description
+    : "Practical notes on n8n, Make, Zapier, CRM automation, and AI agents from Wayan Phantom Megaditha, AI Automation Specialist in Bali.";
+  const url = `${SITE_URL}${listHref({ category: query.category, tag: query.tag }, page)}`;
   return {
     title,
     description,
     alternates: { canonical: url },
+    robots: query.tag ? { index: false, follow: true } : undefined,
     openGraph: {
       title: `${title} — ${SITE_NAME}`,
       description,
@@ -37,12 +52,18 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function BlogIndexPage({ searchParams }: Props) {
-  const { page: raw } = await searchParams;
-  const requested = raw ? Number(raw) : 1;
-  if (raw && !Number.isFinite(requested)) notFound();
-  const result = getPostPage(requested);
+  const query = await searchParams;
+  if (query.category && !findCategory(POST_CATEGORIES, query.category)) notFound();
+  const knownTags = new Set(getAllPosts().flatMap((post) => post.tags.map(tagSlug)));
+  if (query.tag && !knownTags.has(query.tag)) notFound();
+  const requested = query.page ? Number(query.page) : 1;
+  if (query.page && !Number.isFinite(requested)) notFound();
+  const filters = { category: query.category, tag: query.tag };
+  const result = getPostPage(requested, filters);
   if (!result) notFound();
 
+  const facets = postFacets({ category: query.category });
+  const category = query.category ? findCategory(POST_CATEGORIES, query.category) : undefined;
   const posts = getAllPosts();
   const noun = result.total === 1 ? "article" : "articles";
 
@@ -53,13 +74,15 @@ export default async function BlogIndexPage({ searchParams }: Props) {
     url: `${SITE_URL}/blog`,
     description:
       "Practical AI automation writing for founders: n8n, CRM, reporting, and agents.",
-    blogPost: posts.map((p) => ({
+    blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
-      headline: p.title,
-      datePublished: p.date,
-      url: `${SITE_URL}/blog/${p.slug}`,
-      description: p.description,
-      image: p.cover,
+      headline: post.title,
+      datePublished: post.date,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      description: post.description,
+      image: post.cover,
+      articleSection: findCategory(POST_CATEGORIES, post.category)?.label,
+      keywords: post.tags.join(", "),
     })),
   };
 
@@ -71,26 +94,57 @@ export default async function BlogIndexPage({ searchParams }: Props) {
         <header className="catalog-head">
           <h1 className="blog-index-title">Blog</h1>
           <p className="catalog-count">
-            {result.total} {noun} · Page {result.page} of {result.totalPages}
+            {result.total} {noun}
+            {result.totalPages > 1 ? ` · Page ${result.page} of ${result.totalPages}` : ""}
           </p>
+          {category ? <p className="catalog-count">Showing {category.label}</p> : null}
         </header>
 
-        <ul className={`catalog-grid${result.items.length < 3 ? " catalog-grid-center" : ""}`}>
+        <FilterChips
+          label="Filter by category"
+          allHref={listHref({ tag: query.tag })}
+          allCount={facets.total}
+          chips={facets.categories}
+          active={query.category}
+          hrefFor={(slug) => listHref({ category: slug, tag: query.tag })}
+        />
+        {facets.tags.length > 0 ? (
+          <FilterChips
+            label="Filter by tag"
+            allHref={listHref({ category: query.category })}
+            allCount={query.category ? result.total : facets.total}
+            chips={facets.tags}
+            active={query.tag}
+            hrefFor={(slug) => listHref({ category: query.category, tag: slug })}
+          />
+        ) : null}
+
+        <ul className="catalog-grid">
           {result.items.map((post) => (
             <li key={post.slug}>
               <CatalogCard
                 href={`/blog/${post.slug}`}
                 title={post.title}
                 excerpt={post.description}
-                badge={post.tags[0] ?? "Note"}
-                date={post.date}
+                badge={findCategory(POST_CATEGORIES, post.category)?.label ?? post.category}
                 image={{ src: post.cover, alt: post.title }}
+                meta={`${formatCatalogDate(post.date)} · ${readingMinutes(post)} min read`}
+                chips={post.tags.slice(0, 2).map((tag) => ({
+                  label: tag,
+                  href: listHref({ tag: tagSlug(tag) }),
+                }))}
               />
             </li>
           ))}
         </ul>
 
-        <IndexPager page={result.page} totalPages={result.totalPages} hrefFor={pageHref} />
+        {result.totalPages > 1 ? (
+          <IndexPager
+            page={result.page}
+            totalPages={result.totalPages}
+            hrefFor={(page) => listHref(filters, page)}
+          />
+        ) : null}
       </main>
       <SiteFooter />
     </div>
