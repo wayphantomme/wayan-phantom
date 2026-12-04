@@ -8,6 +8,7 @@ import FilterChips from "../components/FilterChips";
 import IndexPager from "../components/IndexPager";
 import { getAllPosts, getPostPage, postFacets, readingMinutes } from "../data/posts";
 import { POST_CATEGORIES, findCategory, tagSlug } from "../data/taxonomy";
+import { postSocialImage } from "../lib/blogCover";
 import { SITE_URL, SITE_NAME } from "../lib/seo";
 
 type Props = { searchParams: Promise<{ page?: string; category?: string; tag?: string }> };
@@ -80,7 +81,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
       datePublished: post.date,
       url: `${SITE_URL}/blog/${post.slug}`,
       description: post.description,
-      image: post.cover,
+      image: postSocialImage(post, SITE_URL),
       articleSection: findCategory(POST_CATEGORIES, post.category)?.label,
       keywords: post.tags.join(", "),
     })),
@@ -127,7 +128,8 @@ export default async function BlogIndexPage({ searchParams }: Props) {
                 title={post.title}
                 excerpt={post.description}
                 badge={findCategory(POST_CATEGORIES, post.category)?.label ?? post.category}
-                image={{ src: post.cover, alt: post.title }}
+                image={post.cover ? { src: post.cover, alt: post.title } : undefined}
+                titleCover={post.cover ? undefined : post}
                 meta={`${formatCatalogDate(post.date)} · ${readingMinutes(post)} min read`}
                 chips={post.tags.slice(0, 2).map((tag) => ({
                   label: tag,

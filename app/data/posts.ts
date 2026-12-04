@@ -8,8 +8,12 @@ export type BlogPost = {
   updated?: string;
   category: "speaking" | "guides";
   tags: string[];
-  /** Cover image for blog index, hero, and social cards */
-  cover: string;
+  /**
+   * Optional photo cover. When omitted, cards, the hero, and the OG image
+   * use a generated title cover. Set a Cloudinary URL (f_auto,q_auto, width-limited)
+   * to replace that text cover later.
+   */
+  cover?: string;
   /** Plain sections for SEO + GEO (clear answers AI can cite) */
   content: { heading?: string; body: string }[];
   /** Set when the post announces an event Wayan is speaking at */
@@ -24,12 +28,6 @@ export type BlogPost = {
   };
 };
 
-const cld = (path: string, transform = "c_limit,w_1200,f_auto,q_auto") =>
-  `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
-
-const portraitCover = (path: string) =>
-  cld(path, "c_fill,g_face,w_1200,h_675,f_auto,q_auto");
-
 export const posts: BlogPost[] = [
   {
     slug: "infinity-2026-stikom-bali-future-in-harmony",
@@ -39,7 +37,6 @@ export const posts: BlogPost[] = [
     date: "2026-12-03",
     category: "speaking",
     tags: ["Event", "Community"],
-    cover: portraitCover("v1782827200/PHANTOM_3_rri0bv.png"),
     event: {
       name: "INFINITY 2026: Future in Harmony",
       startDate: "2026-10-25",
@@ -79,7 +76,6 @@ export const posts: BlogPost[] = [
     date: "2026-12-03",
     category: "speaking",
     tags: ["Event", "n8n", "MCP"],
-    cover: portraitCover("v1782827206/PHANTOM_1_i65isx.png"),
     event: {
       name: "Build Next AI Workflows with MCP",
       startDate: "2026-12-19T11:00:00+08:00",
@@ -132,7 +128,6 @@ export const posts: BlogPost[] = [
     updated: "2026-12-01",
     category: "guides",
     tags: ["n8n", "Make", "Zapier", "Services"],
-    cover: portraitCover("v1782827209/PHANTOM_2_xhg3ef.png"),
     content: [
       {
         body: "An <a href='/#services'>AI automation specialist</a> helps founders remove repetitive weekly work — the kind of work that is predictable, manual, and takes the same steps every time, but still requires a human today because it involves reading, deciding, or writing something. Typical builds include lead capture and scoring into a CRM, meeting transcripts turned into tasks, daily reporting briefs pulled from multiple tools, content publishing pipelines that research and draft posts on a schedule, and ongoing care for those systems so they keep running when APIs change or credentials expire. This is different from a generic chatbot project. The goal is not to build an AI that answers questions; the goal is to automate a specific weekly process end-to-end so a founder or their team never touches it again unless something breaks.",

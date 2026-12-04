@@ -6,6 +6,7 @@ import { badgeImages, brandAssets, communityGallery } from "../data/assets";
 import ServiceIcon from "./ServiceIcon";
 import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
+import TitleCover from "./TitleCover";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 
@@ -192,14 +193,18 @@ export default function Landing() {
             </div>
             <article className="lp-feature">
               <Link href={`/blog/${latest.slug}`} className="lp-feature-media">
-                <Image
-                  src={latest.cover}
-                  alt={latest.title}
-                  width={960}
-                  height={640}
-                  sizes="(max-width: 859px) 100vw, 560px"
-                  className="lp-feature-img"
-                />
+                {latest.cover ? (
+                  <Image
+                    src={latest.cover}
+                    alt={latest.title}
+                    width={960}
+                    height={540}
+                    sizes="(max-width: 859px) 100vw, 560px"
+                    className="lp-feature-img"
+                  />
+                ) : (
+                  <TitleCover post={latest} />
+                )}
               </Link>
               <div className="lp-feature-copy">
                 <time dateTime={latest.date}>{formatDate(latest.date)}</time>

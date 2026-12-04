@@ -2543,6 +2543,58 @@ textarea:focus-visible {
   display: block;
 }
 
+.title-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.3rem;
+  padding: 0.75rem 0.85rem;
+  color: #1d1d1f;
+  background: #f5f5f7;
+}
+
+.title-cover-card {
+  padding-top: 2.15rem;
+}
+
+.title-cover-hero {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.title-cover-kicker,
+.title-cover-title,
+.title-cover-mark {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.title-cover-kicker,
+.title-cover-mark {
+  color: #515154;
+  font-size: clamp(0.65rem, 2.5cqi, 0.8rem);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.title-cover-title {
+  font-size: clamp(0.95rem, 5cqi, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.title-cover-mark {
+  letter-spacing: 0.04em;
+}
+
 .catalog-badge {
   position: absolute;
   top: 0.75rem;
@@ -3056,10 +3108,11 @@ textarea:focus-visible,
 }
 
 .catalog-badge {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--fg);
   font-size: var(--text-xs);
   font-weight: 500;
+  border: 1px solid var(--border);
 }
 
 .catalog-badge-inline {

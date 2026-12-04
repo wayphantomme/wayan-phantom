@@ -8,6 +8,8 @@ import JsonLd from "../../components/JsonLd";
 import { getAllPosts, getPost, postsInCategory, readingMinutes } from "../../data/posts";
 import { POST_CATEGORIES, findCategory, tagSlug } from "../../data/taxonomy";
 import CatalogCard, { formatCatalogDate } from "../../components/CatalogCard";
+import TitleCover from "../../components/TitleCover";
+import { postSocialImage } from "../../lib/blogCover";
 import { SITE_URL, SITE_NAME } from "../../lib/seo";
 import { links, site } from "../../data/site";
 import { brandAssets } from "../../data/assets";
@@ -44,20 +46,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       authors: [SITE_NAME],
-      images: [
-        {
-          url: post.cover,
-          width: 1200,
-          height: 675,
-          alt: post.title,
-        },
-      ],
+      ...(post.cover
+        ? {
+            images: [
+              {
+                url: post.cover,
+                width: 1200,
+                height: 675,
+                alt: post.title,
+              },
+            ],
+          }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.description,
-      images: [post.cover],
+      ...(post.cover ? { images: [post.cover] } : {}),
     },
   };
 }
@@ -96,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
     mainEntityOfPage: url,
     keywords: post.tags.join(", "),
     articleSection: findCategory(POST_CATEGORIES, post.category)?.label,
-    image: post.cover,
+    image: postSocialImage(post, SITE_URL),
   };
 
   const eventLd = post.event
@@ -109,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         eventStatus: "https://schema.org/EventScheduled",
         url: post.event.url,
-        image: post.cover,
+        image: postSocialImage(post, SITE_URL),
         description: post.description,
         location: {
           "@type": "Place",
@@ -172,14 +178,18 @@ export default async function BlogPostPage({ params }: Props) {
                 ))}
               </ul>
             </div>
-            <Image
-              src={post.cover}
-              alt={post.title}
-              width={960}
-              height={540}
-              className="blog-hero-cover"
-              priority
-            />
+            {post.cover ? (
+              <Image
+                src={post.cover}
+                alt={post.title}
+                width={960}
+                height={540}
+                className="blog-hero-cover"
+                priority
+              />
+            ) : (
+              <TitleCover post={post} size="hero" />
+            )}
           </div>
         </section>
 
@@ -271,7 +281,8 @@ export default async function BlogPostPage({ params }: Props) {
                       title={item.title}
                       excerpt={item.description}
                       badge={label}
-                      image={{ src: item.cover, alt: item.title }}
+                      image={item.cover ? { src: item.cover, alt: item.title } : undefined}
+                      titleCover={item.cover ? undefined : item}
                       meta={`${formatCatalogDate(item.date)} · ${readingMinutes(item)} min read`}
                     />
                   </li>
