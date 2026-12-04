@@ -101,3 +101,9 @@ Match `app/globals.css`. Do not reintroduce the beige border `#DDDCD6`, the gray
 | Card radius | 16px |
 
 Blog categories: Speaking, Guides. Work categories: Leads & CRM, Meetings & tasks, Reporting & logs, Forms & follow-up. Filters are links (`?category=`, `?tag=`, and on work `?platform=`). Do not add a category in a post or workflow without adding it in `taxonomy.ts`.
+
+## Blog covers
+
+Until a real event photo exists, blog cards, the post hero, and the Open Graph / Twitter image are a plain title cover: a light background (`#f5f5f7`, or `#f3f0ea` for Speaking), the post title in `#1d1d1f`, and for events a small line with the date and venue already stored on the post. There is no portrait photo on these covers.
+
+To swap in a real photo later, set `cover` on that post in `app/data/posts.ts` to a Cloudinary URL with a width limit and `f_auto,q_auto`. That photo replaces the title cover on the card, the hero, and the social image. Leave `cover` unset to keep the text cover. Do not invent a venue, date, or caption that is not already on the post.

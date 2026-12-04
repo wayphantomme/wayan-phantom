@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { BlogPost } from "../data/posts";
+import TitleCover from "./TitleCover";
 
 export function formatCatalogDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {
@@ -15,6 +17,7 @@ export default function CatalogCard({
   excerpt,
   badge,
   image,
+  titleCover,
   meta,
   chips = [],
 }: {
@@ -22,21 +25,26 @@ export default function CatalogCard({
   title: string;
   excerpt: string;
   badge: string;
-  image: { src: string; alt: string };
+  image?: { src: string; alt: string };
+  titleCover?: BlogPost;
   meta?: string;
   chips?: { label: string; href?: string }[];
 }) {
   return (
     <article className="catalog-card">
       <div className="catalog-media">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={960}
-          height={540}
-          className="catalog-img"
-          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
-        />
+        {image ? (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={960}
+            height={540}
+            className="catalog-img"
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+          />
+        ) : titleCover ? (
+          <TitleCover post={titleCover} />
+        ) : null}
         <span className="catalog-badge">{badge}</span>
       </div>
       <div className="catalog-body">
