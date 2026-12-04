@@ -197,7 +197,7 @@ export const communityGallery = [
     src: communityShot("v1796044642/IMG_6883_ylgywn.jpg"),
   },
   {
-    id: "blockdev-workshop",
+    id: "builders-workshop",
     alt: "Leading a builders workshop",
     src: communityShot("v1796044639/IMG_7022_csnrep.jpg"),
   },
