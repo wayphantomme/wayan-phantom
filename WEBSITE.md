@@ -102,6 +102,10 @@ Match `app/globals.css`. Do not reintroduce the beige border `#DDDCD6`, the gray
 
 Blog categories: Speaking, Guides. Work categories: Leads & CRM, Meetings & tasks, Reporting & logs, Forms & follow-up. Filters are links (`?category=`, `?tag=`, and on work `?platform=`). Do not add a category in a post or workflow without adding it in `taxonomy.ts`.
 
+## Mobile layout
+
+Below 768px the home page is a shorter column: hero, proof marks, services, work, the MCP announcement, community photos, blog, tools, FAQ, then contact. A sticky Book a call bar sits on the bottom safe area. It hides when the contact block or the footer call-to-action is on screen, when the menu is open, and when the chat window is open. At 768px and wider the page is unchanged, and that bar is not shown.
+
 ## Blog covers
 
 Until a real event photo exists, blog cards, the post hero, and the Open Graph / Twitter image are a plain title cover: a light background (`#f5f5f7`, or `#f3f0ea` for Speaking), the post title in `#1d1d1f`, and for events a small line with the date and venue already stored on the post. There is no portrait photo on these covers.

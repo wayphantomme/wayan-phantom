@@ -1,12 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site, services, links } from "../data/site";
+import { site, services, links, faq } from "../data/site";
 import { getAllWork } from "../data/work";
 import { badgeImages, brandAssets, communityGallery } from "../data/assets";
 import ServiceIcon from "./ServiceIcon";
 import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
+import { findCategory, POST_CATEGORIES } from "../data/taxonomy";
 import TitleCover from "./TitleCover";
+import FaqList from "./FaqList";
+import MobileServiceList from "./MobileServiceList";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 
@@ -19,7 +22,8 @@ function formatDate(iso: string) {
 }
 
 export default function Landing() {
-  const latest = getAllPosts()[0];
+  const posts = getAllPosts();
+  const latest = posts[0];
   const photos = communityGallery.slice(0, 3);
   const featuredWork = getAllWork().slice(0, 3);
 
@@ -27,7 +31,7 @@ export default function Landing() {
     <div className="lp">
       <SiteHeader />
 
-      <main id="content">
+      <main id="content" className="lp-main">
         <section className="lp-hero">
           <div className="lp-hero-grid">
             <div className="lp-hero-copy">
@@ -66,7 +70,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="lp-section" aria-label="Platforms">
+        <section className="lp-section lp-section-proof" aria-label="Platforms">
           <ul className="proof-marks">
             <li>
               <a href={links.n8n} target="_blank" rel="noopener noreferrer">
@@ -116,9 +120,12 @@ export default function Landing() {
               </li>
             ) : null}
           </ul>
+          <p className="lp-proof-jump">
+            <a href="#services">Services</a>
+          </p>
         </section>
 
-        <section className="lp-section" aria-label="Tools">
+        <section className="lp-section lp-section-tools" aria-label="Tools">
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>Tools I work with</h2>
@@ -141,6 +148,7 @@ export default function Landing() {
               View all
             </Link>
           </div>
+          <MobileServiceList />
           <div className="lp-services">
             {services.map((s) => (
               <article key={s.id} className="lp-service">
@@ -161,6 +169,22 @@ export default function Landing() {
             <Link className="lp-view-all" href="/work">
               View all
             </Link>
+          </div>
+          <div className="lp-work-carousel">
+            {featuredWork.map((w) => {
+              const tools = w.tools.filter(
+                (tool) => tool.toLowerCase() !== w.platform.toLowerCase()
+              );
+              return (
+                <Link key={w.slug} className="lp-snap-card" href={`/work/${w.slug}`}>
+                  <h3>{w.title}</h3>
+                  <p>{w.problem}</p>
+                  <span className="lp-tools">
+                    {[w.platform, ...tools].join(" · ")}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
           <div className="lp-work-list">
             {featuredWork.map((w) => (
@@ -190,6 +214,17 @@ export default function Landing() {
               <Link className="lp-view-all" href="/blog">
                 View all
               </Link>
+            </div>
+            <div className="lp-blog-carousel">
+              {posts.slice(0, 3).map((post) => (
+                <Link key={post.slug} className="lp-snap-card" href={`/blog/${post.slug}`}>
+                  <span className="lp-snap-kicker">
+                    {findCategory(POST_CATEGORIES, post.category)?.label}
+                  </span>
+                  <h3>{post.title}</h3>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                </Link>
+              ))}
             </div>
             <article className="lp-feature">
               <Link href={`/blog/${latest.slug}`} className="lp-feature-media">
@@ -232,7 +267,10 @@ export default function Landing() {
           </div>
           <div className="lp-shots lp-shots-strip">
             {photos.map((item) => (
-              <figure key={item.id} className="lp-shot lp-shot-community">
+              <figure
+                key={item.id}
+                className={`lp-shot lp-shot-community${item.src.includes(".heic") ? " lp-shot-heic" : ""}`}
+              >
                 <Image
                   src={item.src}
                   alt={item.alt}
@@ -246,7 +284,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="lp-section lp-split" aria-labelledby="speaking-heading">
+        <section className="lp-section lp-split lp-section-speaking" aria-labelledby="speaking-heading">
           <div>
             <p className="lp-eyebrow">Speaking</p>
             <h2 id="speaking-heading">Build Next AI Workflows with MCP</h2>
@@ -259,6 +297,13 @@ export default function Landing() {
               <Link href="/blog/build-next-ai-workflows-with-mcp-sembari-ubud">Read the announcement</Link>
             </p>
           </div>
+        </section>
+
+        <section id="faq" className="lp-section lp-section-faq">
+          <div className="lp-section-head">
+            <h2>FAQ</h2>
+          </div>
+          <FaqList items={faq} initial={null} />
         </section>
 
         <section id="contact" className="lp-section lp-contact">

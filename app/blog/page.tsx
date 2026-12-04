@@ -110,14 +110,29 @@ export default async function BlogIndexPage({ searchParams }: Props) {
           hrefFor={(slug) => listHref({ category: slug, tag: query.tag })}
         />
         {facets.tags.length > 0 ? (
-          <FilterChips
-            label="Filter by tag"
-            allHref={listHref({ category: query.category })}
-            allCount={query.category ? result.total : facets.total}
-            chips={facets.tags}
-            active={query.tag}
-            hrefFor={(slug) => listHref({ category: query.category, tag: slug })}
-          />
+          <>
+            <div className="chip-row-desktop">
+              <FilterChips
+                label="Filter by tag"
+                allHref={listHref({ category: query.category })}
+                allCount={query.category ? result.total : facets.total}
+                chips={facets.tags}
+                active={query.tag}
+                hrefFor={(slug) => listHref({ category: query.category, tag: slug })}
+              />
+            </div>
+            <details className="more-filters">
+              <summary>More filters</summary>
+              <FilterChips
+                label="Filter by tag"
+                allHref={listHref({ category: query.category })}
+                allCount={query.category ? result.total : facets.total}
+                chips={facets.tags}
+                active={query.tag}
+                hrefFor={(slug) => listHref({ category: query.category, tag: slug })}
+              />
+            </details>
+          </>
         ) : null}
 
         <ul className="catalog-grid">

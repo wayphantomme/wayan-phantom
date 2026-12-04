@@ -268,6 +268,11 @@ export default function ChatBot() {
 
   const showSuggestions = messages.length === 0 && !loading;
 
+  useEffect(() => {
+    document.body.classList.toggle("chat-open", open);
+    return () => document.body.classList.remove("chat-open");
+  }, [open]);
+
   return (
     <>
       <div
