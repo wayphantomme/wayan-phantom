@@ -48,6 +48,51 @@ export const certificateImages = [
     src: cld("v1785467733/n8n_gr6o33.jpg", "c_limit,w_1200,f_auto,q_auto"),
   },
   {
+    id: "n8n-qs101",
+    title: "QS101 n8n Quickstart",
+    issuer: "n8n Academy",
+    src: cld(
+      "v1796347388/n8n-academy/n8n-quickstart-certificate-frompdf.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
+  },
+  {
+    id: "n8n-101",
+    title: "N8N101 Essentials",
+    issuer: "n8n Academy",
+    src: cld(
+      "v1796347389/n8n-academy/n8n101-certificate-frompdf.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
+  },
+  {
+    id: "n8n-102",
+    title: "N8N102 Integrations",
+    issuer: "n8n Academy",
+    src: cld(
+      "v1796347389/n8n-academy/n8n102-certificate-frompdf.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
+  },
+  {
+    id: "n8n-103",
+    title: "N8N103 In Practice",
+    issuer: "n8n Academy",
+    src: cld(
+      "v1796347390/n8n-academy/n8n103-certificate-frompdf.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
+  },
+  {
+    id: "n8n-ai201",
+    title: "AI201 Introduction to Agents",
+    issuer: "n8n Academy",
+    src: cld(
+      "v1796347391/n8n-academy/ai201-certificate-frompdf.png",
+      "c_limit,w_1200,f_auto,q_auto"
+    ),
+  },
+  {
     id: "make-ai-agent-cert",
     title: "Make AI Agent Builder",
     issuer: "Make Academy",
