@@ -104,7 +104,7 @@ Blog categories: Speaking, Guides. Work categories: Leads & CRM, Meetings & task
 
 ## Mobile layout
 
-Below 768px the home page is a shorter column: hero, proof marks, services, work, the MCP announcement, community photos, blog, tools, FAQ, then contact. A sticky Book a call bar sits on the bottom safe area. It hides when the hero Book a call button, the contact block, or the footer call-to-action is on screen, when the menu is open, and when the chat window is open. At 768px and wider the page is unchanged, and that bar is not shown.
+Below 768px the home page is a shorter column: hero, services, work, the upcoming talk with community photos, blog, tools, FAQ, then contact. A sticky Book a call bar sits on the bottom safe area. It hides when the hero Book a call button, the contact block, or the footer call-to-action is on screen, when the menu is open, and when the chat window is open. At 768px and wider the page is unchanged, and that bar is not shown.
 
 ## Blog covers
 

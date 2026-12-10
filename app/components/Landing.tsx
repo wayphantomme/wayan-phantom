@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site, services, links, faq } from "../data/site";
 import { getAllWork } from "../data/work";
-import { badgeImages, brandAssets, communityGallery } from "../data/assets";
+import { brandAssets, communityGallery } from "../data/assets";
 import ServiceIcon from "./ServiceIcon";
 import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
@@ -35,10 +35,6 @@ export default function Landing() {
         <section className="lp-hero">
           <div className="lp-hero-grid">
             <div className="lp-hero-copy">
-              <p className="lp-identity">
-                <span className="lp-name">{site.name}</span>
-                <span className="lp-role">{site.role}</span>
-              </p>
               <h1 className="lp-h1">{site.headline}</h1>
               <p className="lp-lead">{site.subhead}</p>
               <div className="lp-cta-row">
@@ -70,70 +66,20 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="lp-section lp-section-proof" aria-label="Platforms">
-          <ul className="proof-marks">
-            <li>
-              <a href={links.n8n} target="_blank" rel="noopener noreferrer">
-                <span
-                  className="proof-mark-icon"
-                  style={{
-                    WebkitMaskImage: "url(/tools/n8n.svg)",
-                    maskImage: "url(/tools/n8n.svg)",
-                  }}
-                  aria-hidden
-                />
-                n8n
-              </a>
-            </li>
-            <li>
-              <a href="/certificates">
-                <span
-                  className="proof-mark-icon"
-                  style={{
-                    WebkitMaskImage: "url(/tools/make.svg)",
-                    maskImage: "url(/tools/make.svg)",
-                  }}
-                  aria-hidden
-                />
-                Make
-              </a>
-            </li>
-            <li>
-              <a href="/certificates">
-                <span
-                  className="proof-mark-icon"
-                  style={{
-                    WebkitMaskImage: "url(/tools/zapier.svg)",
-                    maskImage: "url(/tools/zapier.svg)",
-                  }}
-                  aria-hidden
-                />
-                Zapier
-              </a>
-            </li>
-            {badgeImages[0] ? (
-              <li>
-                <a href={badgeImages[0].href} target="_blank" rel="noopener noreferrer">
-                  <Image src={badgeImages[0].src} alt="" width={36} height={36} />
-                  Credly
-                </a>
-              </li>
-            ) : null}
-          </ul>
-          <p className="lp-proof-jump">
-            <a href="#services">Services</a>
-          </p>
-        </section>
-
         <section className="lp-section lp-section-tools" aria-label="Tools">
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>Tools I work with</h2>
               <p>Automation platforms, AI models, and the apps your team already uses.</p>
             </div>
-            <Link className="lp-view-all" href="/services">
-              View all
-            </Link>
+            <div className="lp-head-actions">
+              <Link className="lp-view-all" href="/certificates">
+                Certificates
+              </Link>
+              <Link className="lp-view-all" href="/services">
+                View all
+              </Link>
+            </div>
           </div>
           <ToolStrip />
         </section>
@@ -255,7 +201,7 @@ export default function Landing() {
           </section>
         ) : null}
 
-        <section id="community" className="lp-section">
+        <section id="community" className="lp-section lp-section-wash">
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>Speaking & community</h2>
@@ -265,37 +211,32 @@ export default function Landing() {
               View all
             </Link>
           </div>
-          <div className="lp-shots lp-shots-strip">
-            {photos.map((item) => (
-              <figure
-                key={item.id}
-                className={`lp-shot lp-shot-community${item.src.includes(".heic") ? " lp-shot-heic" : ""}`}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={900}
-                  height={720}
-                  sizes="(max-width: 640px) 100vw, 360px"
-                  className="lp-shot-img lp-shot-img-community"
-                />
-              </figure>
-            ))}
-          </div>
-        </section>
-
-        <section className="lp-section lp-split lp-section-speaking" aria-labelledby="speaking-heading">
-          <div>
-            <p className="lp-eyebrow">Speaking</p>
-            <h2 id="speaking-heading">Build Next AI Workflows with MCP</h2>
-          </div>
-          <div>
-            <p className="lp-body">
-              Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud. Map It. Build It. Automate It.
-            </p>
-            <p className="lp-more lp-more-tight">
+          <div className="lp-community-layout">
+            <article className="lp-upcoming" aria-labelledby="speaking-heading">
+              <p className="lp-eyebrow">Upcoming talk</p>
+              <h3 id="speaking-heading">Build Next AI Workflows with MCP</h3>
+              <p>
+                Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud.
+              </p>
               <Link href="/blog/build-next-ai-workflows-with-mcp-sembari-ubud">Read the announcement</Link>
-            </p>
+            </article>
+            <div className="lp-shots lp-shots-strip">
+              {photos.map((item) => (
+                <figure
+                  key={item.id}
+                  className={`lp-shot lp-shot-community${item.src.includes(".heic") ? " lp-shot-heic" : ""}`}
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={900}
+                    height={720}
+                    sizes="(max-width: 640px) 100vw, 360px"
+                    className="lp-shot-img lp-shot-img-community"
+                  />
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -340,7 +281,7 @@ export default function Landing() {
         </section>
       </main>
 
-      <SiteFooter />
+      <SiteFooter hideCta />
     </div>
   );
 }
