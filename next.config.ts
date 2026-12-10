@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "hubspot-credentials-na1.s3.amazonaws.com",
+        pathname: "/prod/certificates/**",
+      },
     ],
   },
   async redirects() {

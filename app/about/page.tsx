@@ -17,7 +17,7 @@ import {
   faq,
   proofPoints,
 } from "../data/site";
-import { certificateImages, badgeImages, communityGallery } from "../data/assets";
+import { communityGallery } from "../data/assets";
 import { SITE_URL } from "../lib/seo";
 
 export const metadata: Metadata = {
@@ -136,48 +136,12 @@ export default function AboutPage() {
             <div>
               <h2>Certificates</h2>
               <p className="lp-aside-note">
-                {certifications.length} certificates · {badges.length} badge
-                {badges.length === 1 ? "" : "s"}
+                {certifications.length} certificates · {badges.length} badges, grouped by issuer.
               </p>
             </div>
             <Link className="lp-view-all" href="/certificates">
               View all
             </Link>
-          </div>
-          <ul className="lp-cert-links">
-            {certifications.slice(0, 4).map((c) => (
-              <li key={c.id}>
-                <a href={c.href} target="_blank" rel="noopener noreferrer">
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="lp-cert-imgs lp-cert-imgs-compact">
-            {certificateImages.slice(0, 3).map((c) => (
-              <Image
-                key={c.id}
-                src={c.src}
-                alt={`${c.title} certificate from ${c.issuer} — ${site.name}`}
-                width={320}
-                height={220}
-                sizes="(max-width: 640px) 30vw, 240px"
-                className="lp-cert-img"
-              />
-            ))}
-          </div>
-          <div className="lp-badge-row">
-            {badgeImages.map((b) => (
-              <a
-                key={b.id}
-                href={b.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lp-badge-thumb"
-              >
-                <Image src={b.src} alt={`${b.title} badge`} width={96} height={96} />
-              </a>
-            ))}
           </div>
         </section>
 

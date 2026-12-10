@@ -22,8 +22,8 @@ export const proofPoints = [
   { label: "n8n Verified Creator", detail: "Official creator page" },
   { label: "3 official templates", detail: "n8n template library" },
   {
-    label: "14 Zapier, Make + n8n certificates",
-    detail: "Academy docs — Credly badge listed separately",
+    label: "33 certificates · 6 badges",
+    detail: "Grouped by issuer on the certificates page",
   },
   { label: "Bali GMT+8", detail: "Overlap SG / Perth · async US/EU" },
 ];
@@ -130,117 +130,8 @@ export const toolIcons = [
   { name: "Sheets", src: "/tools/googlesheets.svg", color: "#34A853" },
 ];
 
-/** Named credentials for lists / JSON-LD (images live in assets.ts) */
-export const certifications = [
-  {
-    id: "n8n",
-    name: "n8n Level 1",
-    issuer: "n8n",
-    kind: "certificate" as const,
-    href: "https://n8n.io/creators/wayphantomme/",
-  },
-  {
-    id: "n8n-qs101",
-    name: "QS101 n8n Quickstart",
-    issuer: "n8n Academy",
-    kind: "certificate" as const,
-    href: "https://learn.n8n.io/certificates/00c9fc63867142148281dde4f3a2bfd7",
-  },
-  {
-    id: "n8n-101",
-    name: "N8N101 Essentials",
-    issuer: "n8n Academy",
-    kind: "certificate" as const,
-    href: "https://learn.n8n.io/certificates/a3f82f76db064064830b57d55517f733",
-  },
-  {
-    id: "n8n-102",
-    name: "N8N102 Integrations",
-    issuer: "n8n Academy",
-    kind: "certificate" as const,
-    href: "https://learn.n8n.io/certificates/36b9961d682c4d4ca4e23659da03b16a",
-  },
-  {
-    id: "n8n-103",
-    name: "N8N103 In Practice",
-    issuer: "n8n Academy",
-    kind: "certificate" as const,
-    href: "https://learn.n8n.io/certificates/996f6c1316b44c16b901bea128d6c715",
-  },
-  {
-    id: "n8n-ai201",
-    name: "AI201 Introduction to Agents",
-    issuer: "n8n Academy",
-    kind: "certificate" as const,
-    href: "https://learn.n8n.io/certificates/b9f6e2f2bc15417fac262046d86b2557",
-  },
-  {
-    id: "make-cert",
-    name: "Make AI Agent Builder",
-    issuer: "Make Academy",
-    kind: "certificate" as const,
-    href: "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92/linked_in_profile",
-  },
-  {
-    id: "zapier-jumpstart",
-    name: "Zapier Jumpstart",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-chat",
-    name: "Chat — Turn AI conversations into action",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-delegate",
-    name: "Delegate — Let AI take action for you",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-automate",
-    name: "Automate — Put repetitive work on autopilot",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-engineer",
-    name: "Engineer — Build AI systems",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-admin",
-    name: "Admin Essentials — Govern AI as an admin",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-  {
-    id: "zapier-atl",
-    name: "AI Transformation Leaders",
-    issuer: "Zapier",
-    kind: "certificate" as const,
-    href: "https://www.upwork.com/freelancers/~01b7d131bb4307adce",
-  },
-];
-
-export const badges = [
-  {
-    id: "make-badge",
-    name: "Make AI Agent Builder",
-    issuer: "Make · Credly",
-    kind: "badge" as const,
-    href: "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92/linked_in_profile",
-  },
-];
+export type { Credential } from "./credentials";
+export { credentials, certifications, badges, credentialGroups } from "./credentials";
 
 export const shortBio =
   "Wayan Phantom Megaditha is an AI automation specialist and n8n Verified Creator based in Bali (GMT+8). He helps founders and small teams replace repetitive weekly work — lead intake, meeting follow-up, and reporting — with workflows in n8n, Make and Zapier, connected to the tools they already use.";

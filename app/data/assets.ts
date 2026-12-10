@@ -1,6 +1,6 @@
 /** Cloudinary assets from folder `ai-automation` (dwsapeq3m). */
 
-const cld = (path: string, transform = "c_limit,w_1400,f_auto,q_auto") =>
+export const cld = (path: string, transform = "c_limit,w_1400,f_auto,q_auto") =>
   `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
 
 export const brandAssets = {
@@ -33,7 +33,7 @@ export const brandAssets = {
 };
 
 /** PDF page → JPG preview (Cloudinary) */
-const cldPdf = (path: string) =>
+export const cldPdf = (path: string) =>
   `https://res.cloudinary.com/dwsapeq3m/image/upload/f_jpg,pg_1,q_auto,w_900/${path}`;
 
 /**
