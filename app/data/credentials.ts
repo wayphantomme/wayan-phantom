@@ -42,6 +42,21 @@ const badgeImage = (id: string) => {
 
 const doc = (path: string) => cld(path, "c_limit,w_1200,f_auto,q_auto");
 
+const claudeImage: Record<string, string> = {
+  "claude-101": cldPdf("v1796397224/certificates/claude-academy-badge-claude-101.pdf"),
+  "claude-mcp-intro": cldPdf("v1796397229/certificates/claude-academy-badge-introduction-to-model-context-protocol.pdf"),
+  "claude-mcp-advanced": cldPdf("v1796397235/certificates/claude-academy-badge-model-context-protocol-advanced-topics.pdf"),
+  "claude-code-101": cldPdf("v1796397198/certificates/claude-academy-badge-claude-code-101.pdf"),
+  "claude-ai-fluency": cldPdf("v1796397203/certificates/claude-academy-badge-ai-fluency.pdf"),
+  "claude-platform-101": cldPdf("v1796397209/certificates/claude-academy-badge-claude-platform-101.pdf"),
+  "claude-evals": cldPdf("v1796459088/certificates/claude-introduction-to-evals-certificate.pdf"),
+  "claude-tool-use": cldPdf("v1796459088/certificates/claude-tool-use-with-the-messages-api-certificate.pdf"),
+  "claude-code-action": cldPdf("v1796459088/certificates/claude-claude-code-in-action-certificate.pdf"),
+  "claude-capabilities": cldPdf("v1796545367/certificates/claude-ai-capabilities-and-limitations-certificate.pdf"),
+  "claude-human-agent": cldPdf("v1796545367/certificates/claude-building-effective-human-agent-teams-certificate.pdf"),
+  "claude-fluency-builders": cldPdf("v1796545367/certificates/claude-ai-fluency-for-builders-certificate.pdf"),
+};
+
 const CREDLY_MAKE =
   "https://www.credly.com/badges/99780a15-09db-4891-a121-ee9ff9c06a92/linked_in_profile";
 
@@ -207,6 +222,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy" as const,
     kind: "certificate" as const,
     href,
+    image: claudeImage[id],
   })),
   {
     id: "claude-evals",
@@ -215,6 +231,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/98cc62f23185c341ac8919e603349c81",
+    image: cldPdf("v1796459088/certificates/claude-introduction-to-evals-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/683f50e3-3bb7-404e-a1bd-fadf23389850",
   },
   {
@@ -224,6 +241,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/d7894696cae324334e7fc19819de53e2",
+    image: cldPdf("v1796459088/certificates/claude-tool-use-with-the-messages-api-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/592c282a-f43e-41b6-8ad7-0bbb43968f9a",
   },
   {
@@ -233,6 +251,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/3f1cc8980170a18bdccd31b27112a8fe",
+    image: cldPdf("v1796459088/certificates/claude-claude-code-in-action-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/830ee0f7-25a7-4127-9361-c3af0cb41f57",
   },
   {
@@ -242,6 +261,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/49b014ab696cd0e403fb0e38c4975c0e",
+    image: cldPdf("v1796545367/certificates/claude-ai-capabilities-and-limitations-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/dd6d0cb2-e768-4029-9c61-5936cc8ae8e9",
   },
   {
@@ -251,6 +271,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/a4752381793500912916416f9f4979e7",
+    image: cldPdf("v1796545367/certificates/claude-building-effective-human-agent-teams-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/d3d773b5-f61f-4888-bd1d-ad50b5293ff9",
   },
   {
@@ -260,6 +281,7 @@ export const credentials: Credential[] = [
     group: "Claude Academy",
     kind: "certificate",
     href: "https://academy.claude.com/verify/02cba1ab5457adcc9ad87816a5058171",
+    image: cldPdf("v1796545367/certificates/claude-ai-fluency-for-builders-certificate.pdf"),
     badgeHref: "https://academy.claude.com/badges/67497b8b-5e43-4f36-96b8-ad711cfc16f8",
   },
   {
