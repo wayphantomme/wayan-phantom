@@ -71,10 +71,11 @@ function SocialIcon({ type }: { type: (typeof socials)[number]["icon"] }) {
   }
 }
 
-export default function SiteFooter() {
+export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
+        {hideCta ? null : (
         <div className="site-footer-cta">
           <div>
             <h2>Ready to cut the manual work?</h2>
@@ -89,6 +90,7 @@ export default function SiteFooter() {
             Book a call
           </a>
         </div>
+        )}
 
         <div className="site-footer-main">
           <div className="site-footer-brand">

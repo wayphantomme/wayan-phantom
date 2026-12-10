@@ -6,12 +6,11 @@ import { usePathname } from "next/navigation";
 import { links, site } from "../data/site";
 
 const NAV = [
-  { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
-  { label: "Certificates", href: "/certificates" },
+  { label: "Services", href: "/services" },
+  { label: "Speaking", href: "/blog?category=speaking" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 function MenuIcon() {
@@ -33,6 +32,7 @@ function CloseIcon() {
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [openPath, setOpenPath] = useState(pathname);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -82,6 +82,13 @@ export default function SiteHeader() {
   }, [open]);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 4);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     const mq = window.matchMedia("(min-width: 860px)");
     const onChange = () => {
       if (mq.matches) setOpen(false);
@@ -95,7 +102,7 @@ export default function SiteHeader() {
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <header className="lp-header">
+      <header className={`lp-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="lp-header-bar">
           <Link href="/" className="lp-brand">
             <span className="lp-brand-text">

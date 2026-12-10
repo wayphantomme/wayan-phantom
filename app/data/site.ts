@@ -328,10 +328,9 @@ export const links = {
 };
 
 export const nav = [
-  { label: "Services", href: "/#services" },
   { label: "Work", href: "/work" },
-  { label: "Certificates", href: "/certificates" },
+  { label: "Services", href: "/services" },
+  { label: "Speaking", href: "/blog?category=speaking" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
 ];
