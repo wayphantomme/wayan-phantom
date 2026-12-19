@@ -12,9 +12,12 @@ Compiled for the AI Automation landing / company profile (PWA). Do not invent me
 
 ## Brand / logo
 
-- Local: `/logo-icon.jpg`, `/logo-wordmark.jpg`, `/auto-wayphantomme-logo.png`
+- Navbar: text-only wordmark, **Wayan Phantom** (Plus Jakarta Sans 700, tracking `-0.025em`, `#111111`). No icon beside the name.
+- Badge: `#111111` rounded square (25% corner radius) with a bold white **WP**. Used in the footer, the Open Graph / Twitter image, the favicon, and the PWA icons.
+- Favicon: `/icon.svg`, `/favicon.ico` (16×16 and 32×32)
+- PWA icons: `/icon-192.png` and `/icon-512.png` (`purpose: any`), `/icon-192-maskable.png` and `/icon-512-maskable.png` (`purpose: maskable`, full-bleed `#111111`, **WP** inside the safe zone), `/apple-touch-icon.png` (180×180, solid `#111111`)
+- Legacy files still on disk: `/logo-icon.jpg`, `/logo-wordmark.jpg`, `/auto-wayphantomme-logo.png`
 - Cloudinary: `ai-automation/logo` → `auto-wayphantomme-logo_ualae9`
-- PWA icons: `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`
 
 ## Cloudinary folder `ai-automation`
 
