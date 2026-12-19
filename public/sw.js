@@ -1,5 +1,12 @@
-const CACHE = "wayan-phantom-v3";
-const PRECACHE = ["/icon-192.png", "/icon-512.png", "/logo-icon.jpg"];
+const CACHE = "wayan-phantom-v4";
+const PRECACHE = [
+  "/icon-192.png",
+  "/icon-512.png",
+  "/icon-192-maskable.png",
+  "/icon-512-maskable.png",
+  "/apple-touch-icon.png",
+  "/logo-icon.jpg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

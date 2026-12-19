@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { links, site } from "../data/site";
-import LogoMark from "./LogoMark";
 
 const NAV = [
   { label: "Work", href: "/work" },
@@ -146,11 +145,8 @@ export default function SiteHeader() {
       </a>
       <header className={`lp-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="lp-header-bar">
-          <Link href="/" className="lp-brand">
-            <LogoMark className="lp-brand-mark" />
-            <span className="lp-brand-text">
-              <strong>{site.shortName}</strong>
-            </span>
+          <Link href="/" className="lp-brand" aria-label="Wayan Phantom Megaditha, home">
+            <span className="lp-brand-text">{site.shortName}</span>
           </Link>
           <nav className="lp-nav" aria-label="Primary">
             <Suspense fallback={<StaticLinks />}>

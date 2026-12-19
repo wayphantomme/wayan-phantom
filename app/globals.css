@@ -222,35 +222,19 @@ textarea:focus-visible {
 .lp-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  flex: 0 0 auto;
   min-height: 44px;
   margin-right: auto;
-}
-
-.lp-brand-mark {
-  width: auto;
-  height: 22px;
-  flex: 0 0 auto;
-  color: var(--fg);
+  color: #111111;
+  white-space: nowrap;
 }
 
 .lp-brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-  min-width: 0;
-}
-
-.lp-brand-text strong {
   font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.lp-brand-text span {
-  font-size: var(--text-xs);
-  color: var(--fg-subtle);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: #111111;
   white-space: nowrap;
 }
 
@@ -328,12 +312,6 @@ textarea:focus-visible {
   margin-top: 0.9rem;
   width: 100%;
   border-bottom: 0;
-}
-
-@media (max-width: 859px) {
-  .lp-brand-text span {
-    display: none;
-  }
 }
 
 @media (min-width: 860px) {
@@ -1375,18 +1353,15 @@ textarea:focus-visible {
 .site-footer-mark {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--fg);
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .site-footer-logo-mark {
-  width: 26px;
-  height: 16px;
+  display: block;
+  width: 40px;
+  height: 40px;
 }
 
 .site-footer-id {
