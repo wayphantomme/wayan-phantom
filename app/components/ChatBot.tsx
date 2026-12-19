@@ -36,9 +36,6 @@ function classifyCta(url: string): ChatCta | null {
   if (lower.includes("calendly.com")) {
     return { href, label: "Book a call", kind: "primary" };
   }
-  if (lower.includes("wa.me") || lower.includes("whatsapp.com")) {
-    return { href, label: "WhatsApp", kind: "secondary" };
-  }
   if (lower.startsWith("mailto:")) {
     return { href, label: "Email Wayan", kind: "secondary" };
   }
@@ -54,12 +51,22 @@ function classifyCta(url: string): ChatCta | null {
   return null;
 }
 
+function isHiddenContact(url: string) {
+  try {
+    const host = new URL(url.trim()).hostname.replace(/\.$/, "").toLowerCase();
+    return host === ["wa", "me"].join(".") || host === "whatsapp.com" || host.endsWith(".whatsapp.com");
+  } catch {
+    return false;
+  }
+}
+
 function extractCtas(text: string): { clean: string; ctas: ChatCta[] } {
   const found: ChatCta[] = [];
   const seen = new Set<string>();
 
   const clean = text
     .replace(URL_REGEX, (raw) => {
+      if (isHiddenContact(raw)) return "";
       const cta = classifyCta(raw);
       if (cta && !seen.has(cta.href)) {
         seen.add(cta.href);
@@ -87,6 +94,7 @@ function linkifySegment(text: string, keyPrefix: string) {
     if (URL_REGEX.test(seg)) {
       URL_REGEX.lastIndex = 0;
       const href = seg.replace(/[.,;:!?)\]}]+$/, "");
+      if (isHiddenContact(href)) return <span key={`${keyPrefix}-${i}`} />;
       const isMail = href.startsWith("mailto:");
       const label = isMail
         ? href.replace("mailto:", "")
@@ -147,7 +155,7 @@ function ChatIcon() {
       <path
         d="M6 6.75A2.25 2.25 0 0 1 8.25 4.5h7.5A2.25 2.25 0 0 1 18 6.75v6.5A2.25 2.25 0 0 1 15.75 15.5H9.2L5 18.4V6.75Z"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.5"
         strokeLinejoin="round"
       />
     </svg>
@@ -187,15 +195,7 @@ export default function ChatBot() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [usedModel, setUsedModel] = useState<string | null>(null);
-  const [suggestions] = useState<string[]>(() => {
-    const pool = [...SUGGESTION_POOL];
-    const picked: string[] = [];
-    while (picked.length < 4 && pool.length > 0) {
-      const idx = Math.floor(Math.random() * pool.length);
-      picked.push(pool.splice(idx, 1)[0]);
-    }
-    return picked;
-  });
+  const [suggestions] = useState<string[]>(() => SUGGESTION_POOL.slice(0, 4));
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -295,7 +295,7 @@ export default function ChatBot() {
             aria-label="Close chat"
             type="button"
           >
-            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -372,7 +372,7 @@ export default function ChatBot() {
             className="chatbot-send-btn"
             aria-label="Send message"
           >
-            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
@@ -388,7 +388,7 @@ export default function ChatBot() {
           aria-expanded={open}
         >
           {open ? (
-            <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (

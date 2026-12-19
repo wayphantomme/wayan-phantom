@@ -5,20 +5,14 @@ import JsonLd from "../components/JsonLd";
 import { services, howIWork, outOfScope, site } from "../data/site";
 import ServiceIcon from "../components/ServiceIcon";
 import ToolStrip from "../components/ToolStrip";
-import { SITE_URL } from "../lib/seo";
+import { SERVICES_DESCRIPTION, SERVICES_TITLE, SITE_URL, buildMetadata } from "../lib/seo";
+import { breadcrumbList } from "../lib/jsonld";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Automation Audit, Lead-to-CRM Autopilot, Founder Daily Briefing, Content Engine, AI Assistant on Your Docs, and Automation Care. Quote after a short scoping call.",
-  alternates: { canonical: `${SITE_URL}/services` },
-  openGraph: {
-    title: "Services — Wayan Phantom Megaditha",
-    description:
-      "Outcome packages for founders. Quote after a short scoping call — no public price list.",
-    url: `${SITE_URL}/services`,
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: SERVICES_TITLE,
+  description: SERVICES_DESCRIPTION,
+  path: "/services",
+});
 
 export default function ServicesPage() {
   const jsonLd = {
@@ -35,7 +29,15 @@ export default function ServicesPage() {
 
   return (
     <div className="lp">
-      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main id="content" className="lp-page">
         <header className="lp-page-head lp-split">

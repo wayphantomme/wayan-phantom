@@ -29,8 +29,8 @@ export default function FaqList({
                 onClick={() => setOpen(expanded ? null : index)}
               >
                 <span>{item.q}</span>
-                <svg className="lp-faq-chevron" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                  <path d="M4.5 7l4.5 4.5L13.5 7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <svg className="lp-faq-chevron" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </h3>

@@ -6,26 +6,23 @@ import { brandAssets, communityGallery } from "../data/assets";
 import ServiceIcon from "./ServiceIcon";
 import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
-import { findCategory, POST_CATEGORIES } from "../data/taxonomy";
 import TitleCover from "./TitleCover";
 import FaqList from "./FaqList";
-import MobileServiceList from "./MobileServiceList";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
+import { formatDisplayDate } from "../lib/dates";
 
 function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  return formatDisplayDate(iso, "short");
 }
 
 export default function Landing() {
   const posts = getAllPosts();
   const latest = posts[0];
   const photos = communityGallery.slice(0, 3);
-  const featuredWork = getAllWork().slice(0, 3);
+  const featuredWork = getAllWork()
+    .filter((item) => item.platform === "n8n")
+    .slice(0, 3);
 
   return (
     <div className="lp">
@@ -94,7 +91,6 @@ export default function Landing() {
               View all
             </Link>
           </div>
-          <MobileServiceList />
           <div className="lp-services">
             {services.map((s) => (
               <article key={s.id} className="lp-service">
@@ -110,44 +106,37 @@ export default function Landing() {
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>Work</h2>
-              <p>Public templates first.</p>
+              <p>
+                <Link href="/work?platform=n8n">8 public templates in the official n8n library</Link>
+              </p>
             </div>
             <Link className="lp-view-all" href="/work">
               View all
             </Link>
           </div>
-          <div className="lp-work-carousel">
-            {featuredWork.map((w) => {
-              const tools = w.tools.filter(
-                (tool) => tool.toLowerCase() !== w.platform.toLowerCase()
-              );
-              return (
-                <Link key={w.slug} className="lp-snap-card" href={`/work/${w.slug}`}>
-                  <h3>{w.title}</h3>
-                  <p>{w.problem}</p>
-                  <span className="lp-tools">
-                    {[w.platform, ...tools].join(" · ")}
+          <ul className="lp-work-grid">
+            {featuredWork.map((w) => (
+              <li key={w.slug}>
+                <Link className="lp-work-card" href={`/work/${w.slug}`}>
+                  <span className="lp-work-card-media">
+                    <Image
+                      src={w.cover.src}
+                      alt={w.cover.alt}
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+                      className={w.cover.fit === "contain" ? "is-contain" : undefined}
+                    />
+                  </span>
+                  <span className="lp-work-card-body">
+                    <h3>{w.title}</h3>
+                    <p>{w.problem}</p>
+                    <span className="lp-tools">{w.tools.join(" · ")}</span>
                   </span>
                 </Link>
-              );
-            })}
-          </div>
-          <div className="lp-work-list">
-            {featuredWork.map((w) => (
-              <Link key={w.slug} className="lp-work-row" href={`/work/${w.slug}`}>
-                <div>
-                  <h3>{w.title}</h3>
-                  <p>{w.problem}</p>
-                  <span className="lp-tools">
-                    {w.platform} · {w.tools.join(" · ")}
-                  </span>
-                </div>
-                <span className="lp-open" aria-hidden>
-                  →
-                </span>
-              </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {latest ? (
@@ -160,17 +149,6 @@ export default function Landing() {
               <Link className="lp-view-all" href="/blog">
                 View all
               </Link>
-            </div>
-            <div className="lp-blog-carousel">
-              {posts.slice(0, 3).map((post) => (
-                <Link key={post.slug} className="lp-snap-card" href={`/blog/${post.slug}`}>
-                  <span className="lp-snap-kicker">
-                    {findCategory(POST_CATEGORIES, post.category)?.label}
-                  </span>
-                  <h3>{post.title}</h3>
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                </Link>
-              ))}
             </div>
             <article className="lp-feature">
               <Link href={`/blog/${latest.slug}`} className="lp-feature-media">
@@ -213,7 +191,7 @@ export default function Landing() {
           </div>
           <div className="lp-community-layout">
             <article className="lp-upcoming" aria-labelledby="speaking-heading">
-              <p className="lp-eyebrow">Upcoming talk</p>
+              <p className="lp-eyebrow">Recent talk</p>
               <h3 id="speaking-heading">Build Next AI Workflows with MCP</h3>
               <p>
                 Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking & Coliving, Ubud.
@@ -271,9 +249,6 @@ export default function Landing() {
               n8n
             </a>
             <a href={links.email}>Email</a>
-            <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
             <a href={links.instagram} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>

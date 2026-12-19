@@ -6,25 +6,22 @@ import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
 import { site } from "../data/site";
 import { badges, certifications, credentialGroups, credentials } from "../data/credentials";
-import { SITE_URL, DEFAULT_OG } from "../lib/seo";
+import { CERTIFICATES_DESCRIPTION, CERTIFICATES_TITLE, buildMetadata } from "../lib/seo";
+import { breadcrumbList } from "../lib/jsonld";
 
-export const metadata: Metadata = {
-  title: "Certificates",
-  description: `${certifications.length} certificates and ${badges.length} badges for Wayan Phantom Megaditha, grouped by issuer.`,
-  alternates: { canonical: `${SITE_URL}/certificates` },
-  openGraph: {
-    title: "Certificates — Wayan Phantom",
-    description: `${certifications.length} certificates and ${badges.length} badges, grouped by issuer.`,
-    url: `${SITE_URL}/certificates`,
-    images: [{ url: DEFAULT_OG }],
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: CERTIFICATES_TITLE,
+  description: CERTIFICATES_DESCRIPTION,
+  path: "/certificates",
+});
 
 export default function CertificatesPage() {
+  const firstImageId = credentials.find((item) => item.image)?.id;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Certificates and badges — Wayan Phantom",
+    numberOfItems: credentials.length,
     itemListElement: credentials.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
@@ -33,14 +30,22 @@ export default function CertificatesPage() {
         name: item.name,
         url: item.href,
         credentialCategory: item.kind === "badge" ? "Badge" : "Certificate",
-        recognizedBy: item.issuer,
+        recognizedBy: { "@type": "Organization", name: item.issuer },
       },
     })),
   };
 
   return (
     <div className="lp">
-      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Certificates", path: "/certificates" },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main id="content" className="lp-page">
         <header className="lp-page-head lp-split">
@@ -76,6 +81,7 @@ export default function CertificatesPage() {
                           width={640}
                           height={450}
                           className="lp-cert-img"
+                          priority={item.id === firstImageId}
                         />
                       ) : (
                         <div className="lp-cert-fallback">

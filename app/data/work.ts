@@ -29,7 +29,7 @@ export type WorkItem = {
   /** Safe public template URL. Omit when none exists. */
   href?: string;
   templateId?: string;
-  cover: { src: string; alt: string };
+  cover: { src: string; alt: string; fit?: "cover" | "contain" };
   screenshots: WorkShot[];
   publishedAt: string;
 };
@@ -52,6 +52,28 @@ function shot(
   return {
     cover: { src: cover(path), alt },
     screenshots: [{ src: full(path), alt, caption }],
+  };
+}
+
+/** Wide workflow diagrams: pad on cards, limit on the detail page. */
+function diagram(
+  path: string,
+  alt: string,
+  caption: string
+): { cover: WorkItem["cover"]; screenshots: WorkShot[] } {
+  return {
+    cover: {
+      src: `${CLOUD}/c_pad,b_rgb:fafaf9,w_1200,h_675,f_auto,q_auto/${path}`,
+      alt,
+      fit: "contain",
+    },
+    screenshots: [
+      {
+        src: `${CLOUD}/c_limit,w_1400,f_auto,q_auto/${path}`,
+        alt,
+        caption,
+      },
+    ],
   };
 }
 
@@ -122,6 +144,11 @@ const DRIVE_SHOT = shot(
 );
 
 const WORK_CATEGORY_BY_SLUG = {
+  "whatsapp-sales-sla-monitor": "forms-follow-up",
+  "whatsapp-payment-receipt-verification": "forms-follow-up",
+  "freight-invoice-rate-card-audit": "reporting-logs",
+  "meta-lead-ads-junk-screening": "leads-crm",
+  "device-trade-in-grading": "forms-follow-up",
   "ai-lead-scoring-and-routing": "leads-crm",
   "lead-capture-to-airtable-and-slack": "leads-crm",
   "webhook-lead-store": "leads-crm",
@@ -137,12 +164,177 @@ const WORK_CATEGORY_BY_SLUG = {
 
 export const PAGE_SIZE = 12;
 
+const SLA_SHOT = diagram(
+  "v1797696164/workflow-n8n/whatsapp-sales-sla-monitor/preview.png",
+  "n8n workflow diagram for monitoring WhatsApp sales SLAs with Gemini and Postgres",
+  "Public n8n template 24534"
+);
+
+const RECEIPT_SHOT = diagram(
+  "v1797696167/workflow-n8n/verify-whatsapp-payment-receipts-gemini-sheets/preview.png",
+  "n8n workflow diagram for verifying WhatsApp payment receipts with Gemini and Google Sheets",
+  "Public n8n template 24752"
+);
+
+const FREIGHT_SHOT = diagram(
+  "workflow-n8n/audit-freight-invoices-rate-cards-gemini-sheets/preview",
+  "n8n workflow diagram for auditing freight carrier invoices against rate cards",
+  "Public n8n template 24772"
+);
+
+const JUNK_LEAD_SHOT = diagram(
+  "workflow-n8n/flag-junk-meta-lead-ads-gemini-sheets-whatsapp/preview",
+  "n8n workflow diagram for flagging junk Meta lead ads with Gemini, Sheets, and WhatsApp",
+  "Public n8n template 24773"
+);
+
+const TRADE_IN_SHOT = diagram(
+  "v1797696169/workflow-n8n/grade-device-trade-ins-gemini-postgres/preview.png",
+  "n8n workflow diagram for grading device trade-ins and approving buyback offers",
+  "Public n8n template 24952"
+);
+
 const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
+  {
+    slug: "device-trade-in-grading",
+    title: "Grade Device Trade-ins & Buybacks",
+    description:
+      "A trade-in form screens serials in Postgres, Gemini grades condition, a price grid sets the offer, and Slack approves large or uncertain quotes.",
+    problem: "Trade-in quotes skip the serial check and the price grid.",
+    platform: "n8n",
+    tools: ["n8n", "n8n Form", "Gemini", "Postgres", "Gmail", "Slack"],
+    href: "https://n8n.io/workflows/24952-grade-device-trade-ins-and-approve-buyback-offers-with-gemini-postgres-and-slack/",
+    templateId: "24952",
+    publishedAt: "2026-12-18",
+    ...TRADE_IN_SHOT,
+    sections: [
+      {
+        heading: "What the workflow does",
+        body: "A trade-in desk runs on an n8n form. Postgres screens the serial for blacklists, other sellers, and open quotes. Gemini grades the condition, a pricing grid sets the offer, and a large or uncertain offer waits for Slack approval. The customer receives the quote by email, and a morning schedule expires old offers.",
+      },
+      {
+        heading: "Why it exists",
+        body: "A trade-in quote depends on the serial, the condition, and whether that device is already in play. Doing it in a chat means the blacklist check, the grade, and the offer can drift. The form is the desk: screen the serial, grade the device, price it from the grid, and hold the quote when it is large or uncertain.",
+      },
+      {
+        heading: "How to adapt it",
+        body: "Keep the n8n form as the intake. Point Postgres at your serial checks, the pricing grid at your buyback numbers, Slack at the person who approves a big or uncertain offer, and Gmail at the quote the customer should receive. The morning schedule expires an offer that was not accepted. Change the grid and the approval rule to match the desk.",
+      },
+    ],
+  },
+  {
+    slug: "meta-lead-ads-junk-screening",
+    title: "Flag Junk Meta Lead Ads",
+    description:
+      "Meta lead ads are screened before a call: one verdict, a 0–100 score, a Sheets log, WhatsApp for genuine leads, and a Slack alert when an ad produces junk.",
+    problem: "Lead ad submissions get called before anyone screens them.",
+    platform: "n8n",
+    tools: ["n8n", "Facebook Lead Ads", "Gemini", "Google Sheets", "WhatsApp", "Slack"],
+    href: "https://n8n.io/workflows/24773-flag-junk-meta-lead-ad-submissions-with-gemini-google-sheets-and-whatsapp/",
+    templateId: "24773",
+    publishedAt: "2026-12-11",
+    ...JUNK_LEAD_SHOT,
+    sections: [
+      {
+        heading: "What the workflow does",
+        body: "The workflow screens Facebook and Instagram lead ad submissions before anyone calls. It returns one verdict — genuine, needs a human, junk, or duplicate — plus a 0–100 quality score with reason codes. It logs the result to Google Sheets, messages genuine leads on WhatsApp, and alerts Slack when an ad keeps producing junk.",
+      },
+      {
+        heading: "Why it exists",
+        body: "Calling every lead ad submission spends the call on junk and duplicates. A screen before the call can mark what looks genuine, what needs a person, and which ad is filling the sheet with junk.",
+      },
+      {
+        heading: "How to adapt it",
+        body: "Connect the Facebook Lead Ads source, the Google Sheet log, the WhatsApp sender for genuine leads, and the Slack channel for junk-ad alerts. Keep the four verdicts. Tune what genuine means for the offer, and leave the score and reason codes in the log so a person can see why a lead was held.",
+      },
+    ],
+  },
+  {
+    slug: "freight-invoice-rate-card-audit",
+    title: "Audit Freight Carrier Invoices",
+    description:
+      "Carrier freight invoice PDFs from Gmail are checked against lane rates and approved accessorials in Google Sheets, then paid in full, short-paid, or held.",
+    problem: "Freight invoices get paid without a rate-card check.",
+    platform: "n8n",
+    tools: ["n8n", "Gmail", "Gemini", "Google Sheets", "Slack"],
+    href: "https://n8n.io/workflows/24772-audit-freight-carrier-invoices-against-rate-cards-with-gemini-and-google-sheets/",
+    templateId: "24772",
+    publishedAt: "2026-12-11",
+    ...FREIGHT_SHOT,
+    sections: [
+      {
+        heading: "What the workflow does",
+        body: "Each carrier freight invoice PDF from Gmail is checked against contracted lane rates and approved accessorials in Google Sheets. The workflow then approves full payment, drafts a Gmail short-pay dispute, or holds the invoice for accounts payable in Slack. Gemini reads the invoice. The decision comes from the rate card and the shipment data.",
+      },
+      {
+        heading: "Why it exists",
+        body: "A freight invoice can look fine and still bill a lane or an accessorial that the rate card does not allow. Someone in accounts payable otherwise opens the PDF and the sheet by hand. This template does that comparison and sorts the invoice into pay, dispute, or hold.",
+      },
+      {
+        heading: "How to adapt it",
+        body: "Connect the Gmail inbox that receives carrier PDFs, the Google Sheet with contracted lane rates and approved accessorials, and the Slack channel where accounts payable holds an invoice. Gemini only reads the PDF. The pay, short-pay, or hold decision stays with the rate card and the shipment data.",
+      },
+    ],
+  },
+  {
+    slug: "whatsapp-payment-receipt-verification",
+    title: "Verify WhatsApp Payment Receipts",
+    description:
+      "Receipt screenshots on WhatsApp are read by Gemini and checked against Google Sheets. Only payments that are unclear are handed to a person in Slack.",
+    problem: "Payment screenshots sit in WhatsApp until someone checks them.",
+    platform: "n8n",
+    tools: ["n8n", "WhatsApp", "Gemini", "Google Sheets", "Slack"],
+    href: "https://n8n.io/workflows/24752-verify-whatsapp-payment-receipts-with-gemini-and-google-sheets/",
+    templateId: "24752",
+    publishedAt: "2026-12-11",
+    ...RECEIPT_SHOT,
+    sections: [
+      {
+        heading: "What the workflow does",
+        body: "Small shops that take payment by bank transfer or e-wallet receive receipt screenshots on WhatsApp. The template extracts and verifies those receipts with Gemini against Google Sheets, and only hands unclear cases to a person in Slack.",
+      },
+      {
+        heading: "Why it exists",
+        body: "Checking every screenshot by hand is the whole job when payment is a photo of a transfer. A clear match can be recorded. An unclear one still needs a person. The template draws that line instead of dropping every receipt in the same chat.",
+      },
+      {
+        heading: "How to adapt it",
+        body: "Point it at the WhatsApp number that receives receipts, the Google Sheet that lists expected payments, and the Slack channel for unclear cases. The check stays the same: read the image, compare it to the sheet, and only escalate what does not match.",
+      },
+    ],
+  },
+  {
+    slug: "whatsapp-sales-sla-monitor",
+    title: "Monitor WhatsApp Sales SLAs",
+    description:
+      "WhatsApp sales chats land in Postgres. Gemini classifies each thread, writes a daily briefing, and escalates unanswered messages when an SLA rule is missed.",
+    problem: "Unanswered WhatsApp sales chats miss the reply window.",
+    platform: "n8n",
+    tools: ["n8n", "WhatsApp", "Gemini", "Postgres"],
+    href: "https://n8n.io/workflows/24534-monitor-whatsapp-sales-slas-and-escalate-chats-with-gemini-and-postgres/",
+    templateId: "24534",
+    publishedAt: "2026-12-11",
+    ...SLA_SHOT,
+    sections: [
+      {
+        heading: "What the workflow does",
+        body: "The workflow ingests WhatsApp Cloud API webhooks from Meta, logs conversations in Postgres, and uses Google Gemini to classify chats and create a daily briefing. Unanswered messages are escalated with WhatsApp template alerts based on configurable SLA rules.",
+      },
+      {
+        heading: "Why it exists",
+        body: "Sales chats on WhatsApp go quiet when nobody is watching the clock. A message can sit past the reply window because the thread lives in a phone, not in a queue with a rule. This template gives the conversation a log, a classification, a daily briefing, and an escalation when the SLA says it should.",
+      },
+      {
+        heading: "How to adapt it",
+        body: "The public template uses WhatsApp, Gemini, and Postgres. Swap the database if chats are already logged elsewhere, change the SLA thresholds to match how fast the team replies, and point the template alerts at the number that should chase an unanswered chat. The path stays webhook in, log, classify, brief, escalate.",
+      },
+    ],
+  },
   {
     slug: "ai-lead-scoring-and-routing",
     title: "AI Lead Scoring and Routing",
     description:
-      "Score new GoHighLevel leads with Gemini, then alert Slack and open a Monday.com task when a lead is hot.",
+      "Score every new GoHighLevel lead with Gemini, then alert Slack and open a Monday.com task when that lead is hot enough to call before the rest.",
     problem: "New leads sit unsorted and deals slip.",
     platform: "n8n",
     tools: ["n8n", "Gemini", "GoHighLevel", "Slack", "Monday.com"],
@@ -173,7 +365,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "daily-founder-briefing",
     title: "Daily Founder Briefing",
     description:
-      "A morning Slack summary of pipeline, projects, and contracts, written by Gemini from Monday.com, GoHighLevel, and PandaDoc.",
+      "A morning Slack summary of pipeline, projects, and contracts, written by Gemini from Monday.com, GoHighLevel, and PandaDoc before the first meeting.",
     problem: "Founders open five tools every morning for status.",
     platform: "n8n",
     tools: ["n8n", "Monday.com", "GoHighLevel", "PandaDoc", "Gemini"],
@@ -204,7 +396,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "meeting-action-items-to-monday",
     title: "Meeting Action Items to Monday",
     description:
-      "Fireflies transcripts become Monday.com tasks. Gemini pulls the action items and Slack can get a summary.",
+      "Fireflies transcripts become Monday.com tasks. Gemini pulls the action items, and Slack can get a short summary for people who were not in the room.",
     problem: "Action items from meetings get forgotten.",
     platform: "n8n",
     tools: ["n8n", "Fireflies", "Gemini", "Slack", "Monday.com"],
@@ -231,7 +423,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "lead-capture-to-airtable-and-slack",
     title: "Lead Capture to Airtable and Slack",
     description:
-      "A Make webhook saves each lead in Airtable and posts a Slack message, so form leads land in one place.",
+      "A Make webhook saves each new lead in Airtable and posts a Slack message, so form submissions land in one table instead of scattered inboxes.",
     problem: "Form leads land in different places.",
     platform: "Make",
     tools: ["Make", "Webhooks", "Airtable", "Slack"],
@@ -253,7 +445,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "webhook-lead-store",
     title: "Incoming Webhook Lead Store",
     description:
-      "A Make webhook stores each submission in a Data Store. No Airtable or Slack login is required to start.",
+      "A Make webhook stores each form submission in a Data Store, with name, email, message, and time, before any outside database login is required.",
     problem: "Website leads get lost between tools.",
     platform: "Make",
     tools: ["Make", "Webhooks", "Data Store"],
@@ -275,7 +467,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "gmail-reminder-before-calendar-event",
     title: "Gmail Reminder Before a Calendar Event",
     description:
-      "One day before a Google Calendar event, Gmail sends a reminder so the meeting is not a surprise.",
+      "One day before a Google Calendar event, Gmail sends a reminder so the meeting shows up in the inbox, not only as a notification that is easy to miss.",
     problem: "Calendar events show up with no warning the day before.",
     platform: "Zapier",
     tools: ["Zapier", "Google Calendar", "Gmail"],
@@ -296,7 +488,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "forms-responses-to-inbox",
     title: "Google Forms Responses to the Inbox",
     description:
-      "New Google Forms responses are emailed through Gmail so replies do not depend on opening the form.",
+      "New Google Forms responses are emailed through Gmail, so a reply does not depend on someone remembering to open the form and check for rows.",
     problem: "Form responses sit in the form until someone remembers to check.",
     platform: "Zapier",
     tools: ["Zapier", "Google Forms", "Gmail"],
@@ -317,7 +509,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "forms-to-follow-up-tasks",
     title: "Forms Responses to Follow-up Tasks",
     description:
-      "Each Google Forms submission becomes a Google Task, so follow-up is a task instead of a row nobody opens.",
+      "Each Google Forms submission becomes a Google Task, so follow-up sits in the task list the person already checks instead of a row nobody opens.",
     problem: "Form replies are collected, then forgotten.",
     platform: "Zapier",
     tools: ["Zapier", "Google Forms", "Google Tasks"],
@@ -338,7 +530,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "automation-requests-to-sheets",
     title: "Automation Requests to Google Sheets",
     description:
-      "New business automation requests from Google Forms are appended to a Google Sheet so the queue stays in one log.",
+      "New business automation requests from Google Forms are appended to a Google Sheet, so the queue stays in one log instead of scattering across inboxes.",
     problem: "Requests arrive and then scatter across inboxes.",
     platform: "Zapier",
     tools: ["Zapier", "Google Forms", "Google Sheets"],
@@ -359,7 +551,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "calendar-events-to-sheets-log",
     title: "Calendar Events to a Sheets Log",
     description:
-      "Every new Google Calendar event is written to Google Sheets, so appointments have a log outside the calendar.",
+      "Every new Google Calendar event is written to Google Sheets, so booked appointments have a review log that lives outside the calendar itself.",
     problem: "The calendar is the only record of what was booked.",
     platform: "Zapier",
     tools: ["Zapier", "Google Calendar", "Google Sheets"],
@@ -380,7 +572,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     slug: "forms-responses-to-drive-folders",
     title: "Forms Responses to Drive Folders",
     description:
-      "A new Google Forms response creates a matching company folder in Google Drive so files have a place to land.",
+      "A new Google Forms response creates a matching company folder in Google Drive, so related files have a place to land instead of a shared root.",
     problem: "Form responses and their files have no folder of their own.",
     platform: "Zapier",
     tools: ["Zapier", "Google Forms", "Google Drive"],
@@ -406,7 +598,9 @@ export const works: WorkItem[] = workDrafts.map((item) => ({
 }));
 
 export function getAllWork() {
-  return [...works].sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+  return [...works].sort((a, b) =>
+    a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0
+  );
 }
 
 export function getWork(slug: string) {

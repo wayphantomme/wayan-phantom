@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { Suspense, useEffect, useId, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import { links, site } from "../data/site";
+import LogoMark from "./LogoMark";
 
 const NAV = [
   { label: "Work", href: "/work" },
@@ -15,17 +16,58 @@ const NAV = [
 
 function MenuIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
 
 function CloseIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
+  );
+}
+
+function isCurrent(href: string, pathname: string, category: string | null) {
+  if (href === "/blog?category=speaking") {
+    return pathname === "/blog" && category === "speaking";
+  }
+  if (href === "/blog") {
+    return (pathname === "/blog" || pathname.startsWith("/blog/")) && category !== "speaking";
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname();
+  const category = useSearchParams().get("category");
+  return (
+    <>
+      {NAV.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          aria-current={isCurrent(item.href, pathname, category) ? "page" : undefined}
+          onClick={onNavigate}
+        >
+          {item.label}
+        </Link>
+      ))}
+    </>
+  );
+}
+
+function StaticLinks({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <>
+      {NAV.map((item) => (
+        <Link key={item.href} href={item.href} onClick={onNavigate}>
+          {item.label}
+        </Link>
+      ))}
+    </>
   );
 }
 
@@ -105,17 +147,15 @@ export default function SiteHeader() {
       <header className={`lp-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="lp-header-bar">
           <Link href="/" className="lp-brand">
+            <LogoMark className="lp-brand-mark" />
             <span className="lp-brand-text">
               <strong>{site.shortName}</strong>
-              <span>{site.role}</span>
             </span>
           </Link>
           <nav className="lp-nav" aria-label="Primary">
-            {NAV.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
+            <Suspense fallback={<StaticLinks />}>
+              <NavLinks />
+            </Suspense>
           </nav>
           <a
             className="lp-btn lp-btn-sm lp-header-cta"
@@ -139,17 +179,10 @@ export default function SiteHeader() {
         </div>
         <div id={menuId} ref={panelRef} className="lp-mobile-nav" hidden={!open}>
           <nav aria-label="Mobile">
-            {NAV.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
-              </Link>
-            ))}
-            <a
-              className="lp-btn"
-              href={links.calendly}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Suspense fallback={<StaticLinks onNavigate={() => setOpen(false)} />}>
+              <NavLinks onNavigate={() => setOpen(false)} />
+            </Suspense>
+            <a className="lp-btn" href={links.calendly} target="_blank" rel="noopener noreferrer">
               Book a call
             </a>
           </nav>

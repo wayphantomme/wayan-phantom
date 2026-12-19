@@ -9,7 +9,8 @@ import JsonLd from "../../components/JsonLd";
 import { getAllWork, getWork, publicHref, workNeighbors } from "../../data/work";
 import { WORK_CATEGORIES, findCategory, tagSlug } from "../../data/taxonomy";
 import { site } from "../../data/site";
-import { SITE_URL, SITE_NAME } from "../../lib/seo";
+import { SITE_NAME, SITE_URL, buildMetadata } from "../../lib/seo";
+import { PERSON_ID, breadcrumbList } from "../../lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,33 +22,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const item = getWork(slug);
   if (!item) return {};
-  const url = `${SITE_URL}/work/${item.slug}`;
-  return {
-    title: item.title,
+  return buildMetadata({
+    title: workMetaTitle(item.title),
     description: item.description,
-    alternates: { canonical: url },
-    openGraph: {
-      title: item.title,
-      description: item.description,
-      url,
-      type: "article",
-      publishedTime: item.publishedAt,
-      images: [
-        {
-          url: item.cover.src,
-          width: 1200,
-          height: 675,
-          alt: item.cover.alt,
-        },
-      ],
+    path: `/work/${item.slug}`,
+    openGraphType: "article",
+    publishedTime: item.publishedAt,
+    image: {
+      url: item.cover.src,
+      width: 1200,
+      height: 675,
+      alt: item.cover.alt,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: item.title,
-      description: item.description,
-      images: [item.cover.src],
-    },
+  });
+}
+
+function workMetaTitle(title: string) {
+  const shorts: Record<string, string> = {
+    "Lead Capture to Airtable and Slack": "Lead capture to Airtable",
+    "Gmail Reminder Before a Calendar Event": "Gmail reminder before events",
+    "Google Forms Responses to the Inbox": "Forms responses to inbox",
+    "Automation Requests to Google Sheets": "Automation requests to Sheets",
   };
+  return shorts[title] ?? title;
 }
 
 export default async function WorkDetailPage({ params }: Props) {
@@ -59,34 +56,40 @@ export default async function WorkDetailPage({ params }: Props) {
   const { previous, next } = workNeighbors(item.slug);
   const url = `${SITE_URL}/work/${item.slug}`;
 
+  const n8nTemplate = item.platform === "n8n" && Boolean(href);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": n8nTemplate ? ["CreativeWork", "SoftwareSourceCode"] : "CreativeWork",
     name: item.title,
     headline: item.title,
     description: item.description,
     datePublished: item.publishedAt,
     url,
-    image: item.cover.src,
-      keywords: [item.platform, ...item.tags].join(", "),
-    creator: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.role,
-      url: SITE_URL,
-    },
+    image: item.screenshots[0]?.src ?? item.cover.src,
+    keywords: [item.platform, ...item.tags].join(", "),
+    creator: { "@id": PERSON_ID },
     publisher: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: SITE_NAME,
       url: SITE_URL,
     },
-    ...(href ? { sameAs: href } : {}),
+    ...(n8nTemplate ? { isAccessibleForFree: true, codeRepository: href, sameAs: href } : href ? { sameAs: href } : {}),
     ...(item.templateId ? { identifier: item.templateId } : {}),
   };
 
   return (
     <div className="lp">
-      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={[
+          jsonLd,
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+            { name: item.title, path: `/work/${item.slug}` },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main id="content" className="lp-page">
         <MobileBackBar href={`/work?category=${item.category}`} label="Back to Work" />
@@ -127,7 +130,7 @@ export default async function WorkDetailPage({ params }: Props) {
                     alt={shot.alt}
                     width={1400}
                     height={788}
-                    className="work-shot"
+                    className={item.cover.fit === "contain" ? "work-shot work-shot-contain" : "work-shot"}
                     sizes="(max-width: 860px) 100vw, 820px"
                     priority
                   />

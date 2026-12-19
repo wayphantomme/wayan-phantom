@@ -1,13 +1,28 @@
 import Landing from "./components/Landing";
 import JsonLd from "./components/JsonLd";
-import { site, shortBio, links, services, credentials } from "./data/site";
+import { site, shortBio, links, services, credentials, faq } from "./data/site";
 import { brandAssets } from "./data/assets";
-import { SITE_URL, SITE_DESCRIPTION, DEFAULT_OG } from "./lib/seo";
+import {
+  SITE_URL,
+  SITE_DESCRIPTION,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  buildMetadata,
+} from "./lib/seo";
+import { PERSON_ID, WEBSITE_ID, faqPage } from "./lib/jsonld";
+
+export const metadata = buildMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   const personLd = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     name: site.name,
     alternateName: site.shortName,
     jobTitle: site.role,
@@ -44,7 +59,7 @@ export default function Home() {
       name: item.name,
       url: item.href,
       credentialCategory: item.kind === "badge" ? "Badge" : "Certificate",
-      recognizedBy: item.issuer,
+      recognizedBy: { "@type": "Organization", name: item.issuer },
     })),
     alumniOf: {
       "@type": "EducationalOrganization",
@@ -58,14 +73,11 @@ export default function Home() {
     name: site.name,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    image: DEFAULT_OG,
-    areaServed: ["Worldwide", "Southeast Asia", "Australia", "United States", "Europe"],
+    image: `${SITE_URL}/opengraph-image`,
     provider: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.role,
-      url: SITE_URL,
+      "@id": PERSON_ID,
     },
+    areaServed: ["Worldwide", "Southeast Asia", "Australia", "United States", "Europe"],
     serviceType: services.map((s) => s.title),
     availableLanguage: ["English", "Indonesian"],
   };
@@ -73,20 +85,17 @@ export default function Home() {
   const websiteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: site.name,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    publisher: {
-      "@type": "Person",
-      name: site.name,
-      jobTitle: site.role,
-    },
+    publisher: { "@id": PERSON_ID },
     inLanguage: "en",
   };
 
   return (
     <>
-      <JsonLd data={[websiteLd, personLd, serviceLd]} />
+      <JsonLd data={[websiteLd, personLd, serviceLd, faqPage(faq)]} />
       <Landing />
     </>
   );
