@@ -6,9 +6,15 @@ import JsonLd from "../components/JsonLd";
 import CatalogCard from "../components/CatalogCard";
 import FilterChips from "../components/FilterChips";
 import IndexPager from "../components/IndexPager";
-import { getAllWork, getWorkPage, workFacets } from "../data/work";
+import { PAGE_SIZE, getAllWork, getWorkPage, workFacets } from "../data/work";
 import { WORK_CATEGORIES, findCategory, tagSlug } from "../data/taxonomy";
-import { SITE_URL, SITE_NAME } from "../lib/seo";
+import {
+  SITE_URL,
+  WORK_DESCRIPTION,
+  WORK_PAGE_TWO_DESCRIPTION,
+  WORK_TITLE,
+  buildMetadata,
+} from "../lib/seo";
 
 const PLATFORMS = ["n8n", "Make", "Zapier"] as const;
 
@@ -36,26 +42,35 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const requested = query.page ? Number(query.page) : 1;
   const result = getWorkPage(requested, query);
   const page = result?.page ?? 1;
-  const title = category
-    ? `Work — ${category.label}`
-    : page > 1
-      ? `Work — page ${page}`
-      : "Work — Automation portfolio";
-  const description = category
-    ? category.description
-    : "Public n8n, Make, and Zapier automation by Wayan Phantom Megaditha: lead scoring, meeting follow-up, briefings, and Google Workspace zaps.";
-  const url = `${SITE_URL}${listHref(query, page)}`;
-  return {
+  const title = workListTitle(query, page, category?.slug);
+  const description =
+    !query.category && !query.platform && !query.tag && page > 1
+      ? WORK_PAGE_TWO_DESCRIPTION
+      : WORK_DESCRIPTION;
+  return buildMetadata({
     title,
     description,
-    alternates: { canonical: url },
-    robots: query.tag ? { index: false, follow: true } : undefined,
-    openGraph: {
-      title: `${title} — ${SITE_NAME}`,
-      description,
-      url,
-    },
-  };
+    path: listHref(query, page),
+    index: !query.tag,
+  });
+}
+
+function workListTitle(
+  query: { category?: string; tag?: string; platform?: string },
+  page: number,
+  categorySlug?: string
+) {
+  if (!query.category && !query.platform && !query.tag && page > 1) {
+    return `Work, page ${page}`;
+  }
+  if (categorySlug === "leads-crm") return "Leads and CRM workflows";
+  if (categorySlug === "meetings-tasks") return "Meeting and task workflows";
+  if (categorySlug === "reporting-logs") return "Reporting and log workflows";
+  if (categorySlug === "forms-follow-up") return "Forms and follow-up work";
+  if (query.platform === "n8n") return "Official n8n templates";
+  if (query.platform === "Make") return "Public Make scenarios";
+  if (query.platform === "Zapier") return "Zapier workflow studies";
+  return page > 1 ? `Work, page ${page}` : WORK_TITLE;
 }
 
 export default async function WorkPage({ searchParams }: Props) {
@@ -72,23 +87,19 @@ export default async function WorkPage({ searchParams }: Props) {
 
   const facets = workFacets({ category: query.category, platform: query.platform });
   const category = query.category ? findCategory(WORK_CATEGORIES, query.category) : undefined;
-  const all = getAllWork();
   const noun = result.total === 1 ? "workflow" : "workflows";
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `Automation portfolio — ${SITE_NAME}`,
-    url: `${SITE_URL}/work`,
-    description: "n8n, Make, and Zapier automation templates and case studies for founders.",
-    hasPart: all.map((item) => ({
-      "@type": "CreativeWork",
+    "@type": "ItemList",
+    name: "Automation portfolio",
+    url: `${SITE_URL}${listHref(filters, result.page)}`,
+    numberOfItems: result.total,
+    itemListElement: result.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: (result.page - 1) * PAGE_SIZE + index + 1,
       name: item.title,
-      description: item.description,
       url: `${SITE_URL}/work/${item.slug}`,
-      datePublished: item.publishedAt,
-      image: item.cover.src,
-      keywords: [item.platform, ...item.tags].join(", "),
     })),
   };
 
@@ -157,7 +168,7 @@ export default async function WorkPage({ searchParams }: Props) {
         ) : null}
 
         <ul className="catalog-grid">
-          {result.items.map((item) => {
+          {result.items.map((item, index) => {
             const extra = Math.max(0, item.tags.length - 2);
             const chips = [
               { label: item.platform, href: listHref({ platform: item.platform }) },
@@ -172,6 +183,8 @@ export default async function WorkPage({ searchParams }: Props) {
                   excerpt={item.description}
                   badge={findCategory(WORK_CATEGORIES, item.category)?.label ?? item.category}
                   image={item.cover}
+                  imageFit={item.cover.fit}
+                  priority={index === 0}
                   chips={chips}
                 />
               </li>

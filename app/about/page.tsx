@@ -18,43 +18,30 @@ import {
   proofPoints,
 } from "../data/site";
 import { communityGallery } from "../data/assets";
-import { SITE_URL } from "../lib/seo";
+import { ABOUT_DESCRIPTION, ABOUT_TITLE, SITE_URL, buildMetadata } from "../lib/seo";
+import { PERSON_ID, breadcrumbList, faqPage } from "../lib/jsonld";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: shortBio,
-  alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: {
-    title: "About — Wayan Phantom Megaditha",
-    description: shortBio,
-    url: `${SITE_URL}/about`,
-  },
-};
+export const metadata: Metadata = buildMetadata({
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  path: "/about",
+});
 
 export default function AboutPage() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
+      "@id": `${SITE_URL}/about#profile`,
       name: site.name,
       url: `${SITE_URL}/about`,
-      mainEntity: {
-        "@type": "Person",
-        name: site.name,
-        jobTitle: site.role,
-        url: SITE_URL,
-        description: shortBio,
-      },
+      mainEntity: { "@id": PERSON_ID },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faq.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
+    faqPage(faq),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+    ]),
   ];
 
   return (
@@ -70,11 +57,15 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="lp-short-bio">{shortBio}</p>
-            {longBio.split("\n\n").map((para) => (
-              <p key={para.slice(0, 24)} className="lp-body lp-about-para">
-                {para}
-              </p>
-            ))}
+            {longBio
+              .split(/\n+/)
+              .map((para) => para.trim())
+              .filter(Boolean)
+              .map((para) => (
+                <p key={para.slice(0, 32)} className="lp-body lp-about-para">
+                  {para}
+                </p>
+              ))}
           </div>
         </header>
 

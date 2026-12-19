@@ -9,7 +9,7 @@ import IndexPager from "../components/IndexPager";
 import { getAllPosts, getPostPage, postFacets, readingMinutes } from "../data/posts";
 import { POST_CATEGORIES, findCategory, tagSlug } from "../data/taxonomy";
 import { postSocialImage } from "../lib/blogCover";
-import { SITE_URL, SITE_NAME } from "../lib/seo";
+import { BLOG_DESCRIPTION, BLOG_TITLE, SITE_NAME, SITE_URL, buildMetadata } from "../lib/seo";
 
 type Props = { searchParams: Promise<{ page?: string; category?: string; tag?: string }> };
 
@@ -29,27 +29,26 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const requested = query.page ? Number(query.page) : 1;
   const result = getPostPage(requested, { category: query.category, tag: query.tag });
   const page = result?.page ?? 1;
-  const title = category
-    ? `Blog — ${category.label}`
-    : page > 1
-      ? `Blog — page ${page}`
-      : "Blog — AI Automation for founders";
-  const description = category
-    ? category.description
-    : "Practical notes on n8n, Make, Zapier, CRM automation, and AI agents from Wayan Phantom Megaditha, AI Automation Specialist in Bali.";
-  const url = `${SITE_URL}${listHref({ category: query.category, tag: query.tag }, page)}`;
-  return {
+  const title =
+    category?.slug === "speaking"
+      ? "Talks and community"
+      : category?.slug === "guides"
+        ? "Guides for founders"
+        : page > 1
+          ? `Automation notes, page ${page}`
+          : BLOG_TITLE;
+  const description =
+    category?.slug === "speaking"
+      ? "Talks and community notes from Wayan Phantom Megaditha, including INFINITY 2026 at ITB STIKOM Bali and Build Next AI Workflows with MCP in Ubud."
+      : category?.slug === "guides"
+        ? "Plain guides to AI automation for founders: what the work includes, which tools show up, and how a workflow is mapped, tested, and handed over."
+        : BLOG_DESCRIPTION;
+  return buildMetadata({
     title,
     description,
-    alternates: { canonical: url },
-    robots: query.tag ? { index: false, follow: true } : undefined,
-    openGraph: {
-      title: `${title} — ${SITE_NAME}`,
-      description,
-      url,
-      type: "website",
-    },
-  };
+    path: listHref({ category: query.category, tag: query.tag }, page),
+    index: !query.tag,
+  });
 }
 
 export default async function BlogIndexPage({ searchParams }: Props) {

@@ -1,21 +1,29 @@
 # Wayan Phantom Megaditha
 
 > AI Automation Specialist for founders. Based in Bali, Indonesia (GMT+8).
-> n8n Verified Creator. Builds reliable workflows with n8n, Make, Zapier, and AI agents.
+> n8n Verified Creator. 8 official public templates. Builds reliable workflows with n8n, Make, Zapier, and AI agents.
 
 ## Primary offer
 - Lead-to-CRM automation (forms / webhooks / Lead Ads → AI score → HubSpot or GoHighLevel → Slack)
 - Meeting transcripts → tasks (Fireflies → Gemini → Monday.com)
 - Founder daily briefing from CRM + project tools
+- WhatsApp sales SLA monitoring, payment-receipt checks, and lead-ad screening
+- Freight invoice checks against a rate card
+- Device trade-in grading and buyback quotes
 - Content automation engines
 - RAG assistants on business docs
 - Automation Care retainers (monitoring, fixes, small changes)
 
 ## Public proof
 - n8n creator: https://n8n.io/creators/wayphantomme/
-- Lead scoring template: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/
-- Meeting-to-task template: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
-- Daily briefing template: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
+- Score and route GoHighLevel leads with Gemini, Slack, and Monday.com: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/
+- Create Monday.com tasks from Fireflies transcripts with Gemini and Slack: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
+- Send daily executive briefings from Monday.com, GoHighLevel, PandaDoc with Gemini: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
+- Monitor WhatsApp sales SLAs and escalate chats with Gemini and Postgres: https://n8n.io/workflows/24534-monitor-whatsapp-sales-slas-and-escalate-chats-with-gemini-and-postgres/
+- Verify WhatsApp payment receipts with Gemini and Google Sheets: https://n8n.io/workflows/24752-verify-whatsapp-payment-receipts-with-gemini-and-google-sheets/
+- Audit freight carrier invoices against rate cards with Gemini and Google Sheets: https://n8n.io/workflows/24772-audit-freight-carrier-invoices-against-rate-cards-with-gemini-and-google-sheets/
+- Flag junk Meta lead ad submissions with Gemini, Google Sheets and WhatsApp: https://n8n.io/workflows/24773-flag-junk-meta-lead-ad-submissions-with-gemini-google-sheets-and-whatsapp/
+- Grade device trade-ins and approve buyback offers with Gemini, Postgres and Slack: https://n8n.io/workflows/24952-grade-device-trade-ins-and-approve-buyback-offers-with-gemini-postgres-and-slack/
 - Upwork profile: https://www.upwork.com/freelancers/~01b7d131bb4307adce
 
 ## Site
@@ -35,4 +43,4 @@
 
 ## Contact
 - Email: wayanphantomme@gmail.com
-- WhatsApp: https://wa.me/6289688072039
+- Book a call: https://calendly.com/wayanphantomme

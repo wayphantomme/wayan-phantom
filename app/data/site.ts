@@ -6,7 +6,7 @@ export const site = {
   subhead:
     "I cut manual work with n8n, Make, Zapier and AI agents — lead intake, meeting follow-up, and reporting that runs on its own.",
   proofLine:
-    "n8n Verified Creator. Three workflows in the official n8n template library. Based in Bali (GMT+8).",
+    "n8n Verified Creator. 8 official templates in the n8n template library. Based in Bali (GMT+8).",
   location: "Bali, Indonesia (GMT+8)",
   ctaPrimary: {
     label: "Book a call",
@@ -20,7 +20,7 @@ export const site = {
 
 export const proofPoints = [
   { label: "n8n Verified Creator", detail: "Official creator page" },
-  { label: "3 official templates", detail: "n8n template library" },
+  { label: "8 official templates", detail: "n8n template library" },
   {
     label: "33 certificates · 6 badges",
     detail: "Grouped by issuer on the certificates page",
@@ -140,7 +140,7 @@ export const longBio = `Your team copies leads from forms into a CRM. Someone tu
 
 I'm Wayan, an AI automation consultant in Bali. I work with founders and small teams to find the repetitive tasks that eat their week, then build workflows that handle them, using n8n, Zapier, Make and AI, connected to the tools they already use.
 
-A recent example: a lead scoring workflow that reads every new GoHighLevel lead, uses Gemini to rate it, and pings the sales team in Slack when a hot one comes in. That workflow, plus two others, is published in the official n8n template library. I'm also an n8n Verified Creator, with templates on Zapier and Make.
+A recent example: a lead scoring workflow that reads every new GoHighLevel lead, uses Gemini to rate it, and pings the sales team in Slack when a hot one comes in. That workflow is one of 8 official templates in the n8n template library. I'm also an n8n Verified Creator, with templates on Zapier and Make.
 
 How I work is simple. I start with your process, not the tool. I test with your real data. And every build comes with error alerts, documentation and a Loom walkthrough, so your team can run it without me.`;
 
@@ -151,7 +151,7 @@ export const experience = [
     period: "Oct 2026 – Present",
     place: "Bali · Remote",
     bullets: [
-      "3 workflows in the official n8n template library (lead scoring, meeting-to-task, daily briefing)",
+      "8 official templates in the n8n template library (lead scoring, meeting-to-task, daily briefing, and newer WhatsApp, invoice, and trade-in workflows)",
       "Published Zapier and Make templates for Google Workspace and lead capture",
       "Builds handed over with documentation and Loom walkthroughs",
     ],
@@ -197,7 +197,7 @@ export const faq = [
   },
   {
     q: "Do you have public examples?",
-    a: "Yes. Three workflows are in the official n8n template library. Start here: https://n8n.io/creators/wayphantomme/",
+    a: "Yes. 8 official templates are in the n8n template library. Start here: https://n8n.io/creators/wayphantomme/",
   },
   {
     q: "What is not a fit?",
@@ -215,7 +215,6 @@ export const links = {
   tiktok: "https://tiktok.com/@wayphantomme",
   youtube: "https://www.youtube.com/@wayphantomme",
   email: "mailto:wayanphantomme@gmail.com",
-  whatsapp: "https://wa.me/6289688072039",
 };
 
 export const nav = [

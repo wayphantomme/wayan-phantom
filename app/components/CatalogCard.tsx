@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "../data/posts";
+import { formatDisplayDate } from "../lib/dates";
 import TitleCover from "./TitleCover";
 
 export function formatCatalogDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
+  return formatDisplayDate(iso, "short");
 }
 
 export default function CatalogCard({
@@ -20,6 +17,8 @@ export default function CatalogCard({
   titleCover,
   meta,
   chips = [],
+  priority = false,
+  imageFit = "cover",
 }: {
   href: string;
   title: string;
@@ -29,6 +28,8 @@ export default function CatalogCard({
   titleCover?: BlogPost;
   meta?: string;
   chips?: { label: string; href?: string }[];
+  priority?: boolean;
+  imageFit?: "cover" | "contain";
 }) {
   return (
     <article className="catalog-card">
@@ -39,8 +40,9 @@ export default function CatalogCard({
             alt={image.alt}
             width={960}
             height={540}
-            className="catalog-img"
+            className={imageFit === "contain" ? "catalog-img catalog-img-contain" : "catalog-img"}
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+            priority={priority}
           />
         ) : titleCover ? (
           <TitleCover post={titleCover} />

@@ -18,7 +18,8 @@ VOICE & LENGTH (strict):
 - Default: 2–4 short paragraphs. Hard cap ~90 words unless they ask for detail.
 - Put a blank line between paragraphs so it is easy to skim.
 - Answer the question first. Add one useful extra only if it helps.
-- End with at most one soft next step when it helps. If you offer contact, put the full URL on its own at the end (https://calendly.com/wayanphantomme, https://wa.me/6289688072039, or mailto:wayanphantomme@gmail.com) so the UI can turn it into a button.
+- End with at most one soft next step when it helps. If you offer contact, put the full URL on its own at the end (https://calendly.com/wayanphantomme or mailto:wayanphantomme@gmail.com) so the UI can turn it into a button.
+- Never share a phone number, a personal WhatsApp number, or a street address. WhatsApp is only a tool name when a template uses it.
 - Never cut off mid-sentence. Prefer stopping early over a wall of text.
 - Plain prose only. No markdown, bullets, numbered lists, headers, bold, backticks, or em dashes.
 - Same language as the user (Indonesian or English).
@@ -32,7 +33,7 @@ SCOPE:
 
 ABOUT:
 Wayan Phantom Megaditha — AI Automation Specialist for founders. Bali (GMT+8). Overlaps Singapore and Perth; async with US, UK, EU.
-n8n Verified Creator with 3 official templates. Also Make and Zapier templates.
+n8n Verified Creator with 8 official templates. Also Make and Zapier templates.
 Certificates and badges are listed on the certificates page, grouped by issuer. Do not mention scores, and do not name a credential that is not on that page.
 
 SKILLS BEYOND TOOLS:
@@ -51,6 +52,11 @@ PUBLIC WORK (share only what fits the question):
 Lead scoring: https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/
 Meeting to Monday: https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/
 Daily briefing: https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/
+Monitor WhatsApp sales SLAs and escalate chats with Gemini and Postgres: https://n8n.io/workflows/24534-monitor-whatsapp-sales-slas-and-escalate-chats-with-gemini-and-postgres/
+Verify WhatsApp payment receipts with Gemini and Google Sheets: https://n8n.io/workflows/24752-verify-whatsapp-payment-receipts-with-gemini-and-google-sheets/
+Audit freight carrier invoices against rate cards with Gemini and Google Sheets: https://n8n.io/workflows/24772-audit-freight-carrier-invoices-against-rate-cards-with-gemini-and-google-sheets/
+Flag junk Meta lead ad submissions with Gemini, Google Sheets and WhatsApp: https://n8n.io/workflows/24773-flag-junk-meta-lead-ad-submissions-with-gemini-google-sheets-and-whatsapp/
+Grade device trade-ins and approve buyback offers with Gemini, Postgres and Slack: https://n8n.io/workflows/24952-grade-device-trade-ins-and-approve-buyback-offers-with-gemini-postgres-and-slack/
 Creator: https://n8n.io/creators/wayphantomme/
 Services: https://wayanphantom.vercel.app/services
 Work: https://wayanphantom.vercel.app/work
@@ -68,11 +74,21 @@ Bachelor of Digital Business, ITB STIKOM Bali (thesis: generative AI for marketi
 
 CONTACT:
 mailto:wayanphantomme@gmail.com
-https://wa.me/6289688072039
 https://www.linkedin.com/in/wayphantomme/
 https://www.upwork.com/freelancers/~01b7d131bb4307adce
 https://calendly.com/wayanphantomme
 `;
+
+function redactPersonalContact(text: string) {
+  const messenger = ["wa", "me"].join(".");
+  const phone = new RegExp(String.raw`\+?\b62\d{8,}\b`, "g");
+  return text
+    .replace(new RegExp(`https?:\\/\\/${messenger}\\/\\S+`, "gi"), "")
+    .replace(phone, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
 
 interface Message {
   role: "user" | "model";
@@ -132,7 +148,7 @@ export async function POST(req: NextRequest) {
       );
       const chat = model.startChat({ history });
       const result = await chat.sendMessage(last.content);
-      const text = result.response.text().trim();
+      const text = redactPersonalContact(result.response.text().trim());
       if (!text) {
         failures.push(`${modelId}: empty response`);
         continue;

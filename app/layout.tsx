@@ -8,8 +8,8 @@ import {
   SITE_URL,
   SITE_TITLE,
   SITE_DESCRIPTION,
-  DEFAULT_OG,
   SITE_NAME,
+  OG_ALT,
 } from "./lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -44,9 +44,6 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
   applicationName: "Wayan Phantom Megaditha",
   category: "technology",
-  alternates: {
-    canonical: SITE_URL,
-  },
   robots: {
     index: true,
     follow: true,
@@ -72,10 +69,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: DEFAULT_OG,
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Wayan Phantom Megaditha — AI Automation Specialist",
+        alt: OG_ALT,
       },
     ],
   },
@@ -83,14 +80,15 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG],
+    images: ["/twitter-image"],
   },
   icons: {
     icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

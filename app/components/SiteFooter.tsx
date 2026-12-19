@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, links } from "../data/site";
+import LogoMark from "./LogoMark";
 
 const footerLinks = [
   { label: "Services", href: "/services" },
@@ -95,8 +96,8 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
         <div className="site-footer-main">
           <div className="site-footer-brand">
             <Link href="/" className="site-footer-logo">
-              <span className="site-footer-mark" aria-hidden>
-                WP
+              <span className="site-footer-mark" aria-hidden="true">
+                <LogoMark className="site-footer-logo-mark" />
               </span>
               <span className="site-footer-id">
                 <strong>{site.name}</strong>
@@ -125,11 +126,6 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
               <ul>
                 <li>
                   <a href={links.email}>Email</a>
-                </li>
-                <li>
-                  <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
-                    WhatsApp
-                  </a>
                 </li>
                 <li>
                   <a href={links.calendly} target="_blank" rel="noopener noreferrer">

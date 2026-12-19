@@ -11,7 +11,9 @@ import CatalogCard, { formatCatalogDate } from "../../components/CatalogCard";
 import MobileBackBar from "../../components/MobileBackBar";
 import TitleCover from "../../components/TitleCover";
 import { postSocialImage } from "../../lib/blogCover";
-import { SITE_URL, SITE_NAME } from "../../lib/seo";
+import { SITE_NAME, SITE_URL, buildMetadata } from "../../lib/seo";
+import { PERSON_ID, breadcrumbList } from "../../lib/jsonld";
+import { formatDisplayDate } from "../../lib/dates";
 import { links, site } from "../../data/site";
 import { brandAssets } from "../../data/assets";
 
@@ -33,40 +35,43 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost(slug);
   if (!post) return {};
 
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  return {
-    title: post.title,
-    description: post.description,
-    keywords: post.tags,
-    alternates: { canonical: url },
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      url,
-      type: "article",
-      publishedTime: post.date,
-      modifiedTime: post.updated ?? post.date,
-      authors: [SITE_NAME],
-      ...(post.cover
-        ? {
-            images: [
-              {
-                url: post.cover,
-                width: 1200,
-                height: 675,
-                alt: post.title,
-              },
-            ],
-          }
-        : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      ...(post.cover ? { images: [post.cover] } : {}),
-    },
+  return buildMetadata({
+    title: blogMetaTitle(post.slug, post.title),
+    description: blogMetaDescription(post.slug, post.description),
+    path: `/blog/${post.slug}`,
+    openGraphType: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated ?? post.date,
+    image: post.cover
+      ? { url: post.cover, width: 1200, height: 675, alt: post.title }
+      : {
+          url: `/blog/${post.slug}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+  });
+}
+
+function blogMetaTitle(slug: string, title: string) {
+  const shorts: Record<string, string> = {
+    "infinity-2026-stikom-bali-future-in-harmony": "INFINITY 2026 speaking recap",
+    "build-next-ai-workflows-with-mcp-sembari-ubud": "MCP workflows talk in Ubud",
+    "what-an-ai-automation-specialist-does": "What automation work includes",
   };
+  return shorts[slug] ?? title;
+}
+
+function blogMetaDescription(slug: string, description: string) {
+  const copy: Record<string, string> = {
+    "infinity-2026-stikom-bali-future-in-harmony":
+      "A recap of speaking at INFINITY 2026 on 25 October 2026 in the Aula at ITB STIKOM Bali, Renon, Denpasar, during the Future in Harmony seminar.",
+    "build-next-ai-workflows-with-mcp-sembari-ubud":
+      "Announcement for Build Next AI Workflows with MCP on Saturday 19 December 2026, 11:00–13:00 WITA, at Sembari Coworking and Coliving in Ubud.",
+    "what-an-ai-automation-specialist-does":
+      "What an AI automation specialist builds for founders: process maps, n8n, Make, and Zapier systems, CRM routing, reporting, and care after go-live.",
+  };
+  return copy[slug] ?? description;
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -90,11 +95,7 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    author: {
-      "@type": "Person",
-      name: "Wayan Phantom Megaditha",
-      url: SITE_URL,
-    },
+    author: { "@id": PERSON_ID },
     publisher: {
       "@type": "Person",
       name: SITE_NAME,
@@ -128,24 +129,25 @@ export default async function BlogPostPage({ params }: Props) {
             addressCountry: "ID",
           },
         },
-        performer: {
-          "@type": "Person",
-          name: site.name,
-          jobTitle: site.role,
-          url: SITE_URL,
-        },
+        performer: { "@id": PERSON_ID },
       }
     : null;
 
-  const dateLabel = new Date(post.date).toLocaleDateString("en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const dateLabel = formatDisplayDate(post.date, "long");
 
   return (
     <div className="lp">
-      <JsonLd data={eventLd ? [jsonLd, eventLd] : jsonLd} />
+      <JsonLd
+        data={[
+          jsonLd,
+          ...(eventLd ? [eventLd] : []),
+          breadcrumbList([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <SiteHeader />
       <main id="content" className="blog-post">
         <MobileBackBar
