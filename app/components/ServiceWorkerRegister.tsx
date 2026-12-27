@@ -6,7 +6,7 @@ export default function ServiceWorkerRegister() {
   useEffect(() => {
     if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
 
-    // Never register SW during local Next.js HMR — it caches `/` and fights refresh/scroll.
+    // Never register SW during local Next.js HMR: it caches `/` and fights refresh/scroll.
     if (process.env.NODE_ENV !== "production") {
       navigator.serviceWorker.getRegistrations().then((regs) => {
         regs.forEach((reg) => reg.unregister());

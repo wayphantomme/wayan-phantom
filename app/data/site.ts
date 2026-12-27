@@ -4,9 +4,8 @@ export const site = {
   role: "AI Automation Specialist",
   headline: "AI Automation Specialist for founders.",
   subhead:
-    "I cut manual work with n8n, Make, Zapier and AI agents — lead intake, meeting follow-up, and reporting that runs on its own.",
-  proofLine:
-    "n8n Verified Creator. 8 official templates in the n8n template library. Based in Bali (GMT+8).",
+    "I cut manual work with n8n, Make, Zapier and AI agents: lead intake, meeting follow-up, and reporting that runs on its own.",
+  proofLine: "n8n Verified Creator · 8 official templates",
   location: "Bali, Indonesia (GMT+8)",
   ctaPrimary: {
     label: "Book a call",
@@ -32,6 +31,7 @@ export const services = [
   {
     id: "audit",
     title: "Automation Audit",
+    summary: "Map the busywork eating your week and leave with three clear wins.",
     includes: [
       "60–90 minute call",
       "Process map",
@@ -41,42 +41,47 @@ export const services = [
   {
     id: "lead-crm",
     title: "Lead-to-CRM Autopilot",
+    summary: "New leads scored and routed into your CRM, with a Slack ping for hot ones.",
     includes: [
-      "Form, webhook or Lead Ads → AI score",
-      "HubSpot or GoHighLevel routing",
+      "Forms or ads into your CRM",
+      "AI scores each lead",
       "Slack alert + follow-up task",
     ],
   },
   {
     id: "briefing",
     title: "Founder Daily Briefing",
+    summary: "A morning summary of CRM, projects, and contracts, delivered to Slack or email.",
     includes: [
       "Pull CRM, project and contract data",
       "Morning Slack or email summary",
-      "Optional Sheets dashboard",
+      "Optional spreadsheet dashboard",
     ],
   },
   {
     id: "content",
     title: "Content Engine",
+    summary: "Research, draft, and publish on a schedule, with your approval where it matters.",
     includes: [
-      "Research → write → publish on a schedule",
-      "Connected to CMS or social",
+      "Research, write, and publish on schedule",
+      "Connected to your CMS or socials",
       "Human approval where it matters",
     ],
   },
   {
     id: "rag",
     title: "AI Assistant on Your Docs",
+    summary: "A chatbot that answers from your own documents, on the web or in Slack.",
     includes: [
-      "RAG chatbot on business documents",
+      "Chatbot trained on your business docs",
       "Web or Slack install",
-      "Grounded answers from your data",
+      "Answers grounded in your data",
     ],
   },
   {
     id: "care",
     title: "Automation Care",
+    summary: "Keep live workflows healthy with monitoring, fixes, and a small change budget.",
     includes: [
       "Monitoring and error fixes",
       "Credential updates",
@@ -92,7 +97,7 @@ export const outOfScope = [
 ];
 
 export const howIWork = [
-  "Map the process first — not the tool",
+  "Map the process first, not the tool",
   "Build and test with real or sample data",
   "Human approval step where it matters",
   "Handover with documentation and a Loom walkthrough",
@@ -112,7 +117,7 @@ export const stack = {
   delivery: ["Loom", "Docs", "Error alerts"],
 };
 
-/** Tool logos — self-hosted Simple Icons (CC0) plus the local Monday mark */
+/** Tool logos: self-hosted Simple Icons (CC0) plus the local Monday mark */
 export const toolIcons = [
   { name: "n8n", src: "/tools/n8n.svg", color: "#EA4B71" },
   { name: "Make", src: "/tools/make.svg", color: "#6D00CC" },
@@ -125,16 +130,14 @@ export const toolIcons = [
   { name: "Slack", src: "/tools/slack.svg", color: "#4A154B" },
   { name: "HubSpot", src: "/tools/hubspot.svg", color: "#FF7A59" },
   { name: "Monday.com", src: "/tools/monday.svg", color: "#FF3D57", colored: true },
-  { name: "Google", src: "/tools/google.svg", color: "#4285F4" },
-  { name: "Gmail", src: "/tools/gmail.svg", color: "#EA4335" },
-  { name: "Sheets", src: "/tools/googlesheets.svg", color: "#34A853" },
+  { name: "Google Workspace", src: "/tools/google.svg", color: "#4285F4" },
 ];
 
 export type { Credential } from "./credentials";
 export { credentials, certifications, badges, credentialGroups } from "./credentials";
 
 export const shortBio =
-  "Wayan Phantom Megaditha is an AI automation specialist and n8n Verified Creator based in Bali (GMT+8). He helps founders and small teams replace repetitive weekly work — lead intake, meeting follow-up, and reporting — with workflows in n8n, Make and Zapier, connected to the tools they already use.";
+  "Wayan Phantom Megaditha is an AI automation specialist and n8n Verified Creator based in Bali (GMT+8). He helps founders and small teams replace repetitive weekly work (lead intake, meeting follow-up, and reporting) with workflows in n8n, Make and Zapier, connected to the tools they already use.";
 
 export const longBio = `Your team copies leads from forms into a CRM. Someone turns meeting notes into tasks by hand. Every Monday, someone builds the same report again. That's the work I automate.
 
@@ -189,11 +192,11 @@ export const faq = [
   },
   {
     q: "Do you only build workflows, or do you help with sales and support too?",
-    a: "I start with a scoping call — listen to the pain, map the process, and propose a clear package. After go-live I hand over docs and a Loom, and I offer Automation Care so things stay healthy. The build is technical; the conversation stays founder-friendly.",
+    a: "I start with a scoping call: listen to the pain, map the process, and propose a clear package. After go-live I hand over docs and a Loom, and I offer Automation Care so things stay healthy. The build is technical; the conversation stays founder-friendly.",
   },
   {
     q: "Which tools do you use?",
-    a: "n8n, Make and Zapier, connected to tools you already use — including GoHighLevel, Monday, Slack, Google Workspace, Airtable and custom APIs. AI steps usually run on Gemini or Claude.",
+    a: "n8n, Make and Zapier, connected to tools you already use, including GoHighLevel, Monday, Slack, Google Workspace, Airtable and custom APIs. AI steps usually run on Gemini or Claude.",
   },
   {
     q: "Do you have public examples?",

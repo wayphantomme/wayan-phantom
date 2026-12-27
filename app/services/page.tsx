@@ -18,7 +18,7 @@ export default function ServicesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Services — ${site.name}`,
+    name: `Services: ${site.name}`,
     url: `${SITE_URL}/services`,
     itemListElement: services.map((s, i) => ({
       "@type": "ListItem",
@@ -39,13 +39,11 @@ export default function ServicesPage() {
         ]}
       />
       <SiteHeader />
-      <main id="content" className="lp-page">
-        <header className="lp-page-head lp-split">
-          <div>
-            <p className="lp-role">{site.role}</p>
-            <h1>Services</h1>
-          </div>
-          <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
+      <main id="content" className="lp-page lp-page-services">
+        <header className="lp-page-head lp-page-head-compact">
+          <p className="lp-role">{site.role}</p>
+          <h1>Services</h1>
+          <p>Outcome packages for founders. Quote after a short scoping call. No public price list yet.</p>
         </header>
 
         <div className="lp-services">
@@ -53,6 +51,7 @@ export default function ServicesPage() {
             <article key={s.id} className="lp-service">
               <ServiceIcon id={s.id} />
               <h2>{s.title}</h2>
+              <p>{s.summary}</p>
               <ul>
                 {s.includes.map((line) => (
                   <li key={line}>{line}</li>

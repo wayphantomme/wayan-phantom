@@ -10,6 +10,7 @@ import TitleCover from "./TitleCover";
 import FaqList from "./FaqList";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
+import { ContactIcon } from "./ContactLinkIcons";
 import { formatDisplayDate } from "../lib/dates";
 
 function formatDate(iso: string) {
@@ -47,7 +48,13 @@ export default function Landing() {
                   {site.ctaSecondary.label}
                 </Link>
               </div>
-              <p className="lp-proof-line">{site.proofLine}</p>
+              <p className="lp-proof-line">
+                <span className="lp-proof-badge">n8n Verified Creator</span>
+                <span className="lp-proof-sep" aria-hidden="true">
+                  ·
+                </span>
+                <span>8 official templates</span>
+              </p>
             </div>
             <div className="lp-hero-photo">
               <Image
@@ -64,55 +71,55 @@ export default function Landing() {
         </section>
 
         <section className="lp-section lp-section-tools" aria-label="Tools">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>Tools I work with</h2>
-              <p>Automation platforms, AI models, and the apps your team already uses.</p>
+              <div className="lp-head-actions">
+                <Link className="lp-view-all" href="/certificates">
+                  Certificates
+                </Link>
+                <Link className="lp-view-all" href="/services">
+                  View all
+                </Link>
+              </div>
             </div>
-            <div className="lp-head-actions">
-              <Link className="lp-view-all" href="/certificates">
-                Certificates
-              </Link>
-              <Link className="lp-view-all" href="/services">
-                View all
-              </Link>
-            </div>
+            <p>Automation platforms, AI models, and the apps your team already uses.</p>
           </div>
           <ToolStrip />
         </section>
 
         <section id="services" className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>Services</h2>
-              <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
+              <Link className="lp-view-all" href="/services">
+                View all
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/services">
-              View all
-            </Link>
+            <p>Outcome packages for founders. Quote after a short scoping call. No public price list yet.</p>
           </div>
           <div className="lp-services">
             {services.map((s) => (
               <article key={s.id} className="lp-service">
                 <ServiceIcon id={s.id} />
                 <h3>{s.title}</h3>
-                <p>{s.includes.join(" · ")}</p>
+                <p>{s.summary}</p>
               </article>
             ))}
           </div>
         </section>
 
         <section id="work" className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>Work</h2>
-              <p>
-                <Link href="/work?platform=n8n">8 public templates in the official n8n library</Link>
-              </p>
+              <Link className="lp-view-all" href="/work">
+                View all
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/work">
-              View all
-            </Link>
+            <p>
+              <Link href="/work?platform=n8n">8 public templates in the official n8n library</Link>
+            </p>
           </div>
           <ul className="lp-work-grid">
             {featuredWork.map((w) => (
@@ -141,14 +148,14 @@ export default function Landing() {
 
         {latest ? (
           <section id="blog" className="lp-section">
-            <div className="lp-section-head lp-section-head-row">
-              <div>
+            <div className="lp-section-head">
+              <div className="lp-section-title-row">
                 <h2>Latest from the blog</h2>
-                <p>Practical notes on n8n, Make, Zapier, CRM automation, and AI agents.</p>
+                <Link className="lp-view-all" href="/blog">
+                  View all
+                </Link>
               </div>
-              <Link className="lp-view-all" href="/blog">
-                View all
-              </Link>
+              <p>Practical notes on n8n, Make, Zapier, CRM automation, and AI agents.</p>
             </div>
             <article className="lp-feature">
               <Link href={`/blog/${latest.slug}`} className="lp-feature-media">
@@ -180,14 +187,14 @@ export default function Landing() {
         ) : null}
 
         <section id="community" className="lp-section lp-section-wash">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>Speaking & community</h2>
-              <p>Digifest · STIKOM</p>
+              <Link className="lp-view-all" href="/about#community">
+                View all
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/about#community">
-              View all
-            </Link>
+            <p>Digifest · STIKOM</p>
           </div>
           <div className="lp-community-layout">
             <article className="lp-upcoming" aria-labelledby="speaking-heading">
@@ -240,19 +247,27 @@ export default function Landing() {
           </a>
           <div className="lp-contact-links">
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="linkedin" />
               LinkedIn
             </a>
             <a href={links.upwork} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="upwork" />
               Upwork
             </a>
             <a href={links.n8n} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="n8n" />
               n8n
             </a>
-            <a href={links.email}>Email</a>
+            <a href={links.email}>
+              <ContactIcon type="email" />
+              Email
+            </a>
             <a href={links.instagram} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="instagram" />
               Instagram
             </a>
             <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="maps" />
               Google Maps
             </a>
           </div>

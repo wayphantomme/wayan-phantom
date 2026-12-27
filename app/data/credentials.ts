@@ -156,7 +156,7 @@ export const credentials: Credential[] = [
   },
   {
     id: "zapier-chat",
-    name: "Chat — Turn AI conversations into action",
+    name: "Chat: Turn AI conversations into action",
     issuer: "Zapier",
     group: "Zapier",
     kind: "certificate",
@@ -165,7 +165,7 @@ export const credentials: Credential[] = [
   },
   {
     id: "zapier-delegate",
-    name: "Delegate — Let AI take action for you",
+    name: "Delegate: Let AI take action for you",
     issuer: "Zapier",
     group: "Zapier",
     kind: "certificate",
@@ -174,7 +174,7 @@ export const credentials: Credential[] = [
   },
   {
     id: "zapier-automate",
-    name: "Automate — Put repetitive work on autopilot",
+    name: "Automate: Put repetitive work on autopilot",
     issuer: "Zapier",
     group: "Zapier",
     kind: "certificate",
@@ -183,7 +183,7 @@ export const credentials: Credential[] = [
   },
   {
     id: "zapier-engineer",
-    name: "Engineer — Build AI systems",
+    name: "Engineer: Build AI systems",
     issuer: "Zapier",
     group: "Zapier",
     kind: "certificate",
@@ -192,7 +192,7 @@ export const credentials: Credential[] = [
   },
   {
     id: "zapier-admin",
-    name: "Admin Essentials — Govern AI as an admin",
+    name: "Admin Essentials: Govern AI as an admin",
     issuer: "Zapier",
     group: "Zapier",
     kind: "certificate",

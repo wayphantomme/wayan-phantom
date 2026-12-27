@@ -1,4 +1,4 @@
-# Brand — Wayan Phantom Megaditha
+# Brand: Wayan Phantom Megaditha
 
 _Status: active_
 
@@ -20,8 +20,8 @@ Identity:
 | Wash | `#FAFAF9` | Footer, image wells |
 | Elevated | `#FFFFFF` | Cards |
 | Foreground | `#1D1D1F` | Primary text |
-| Muted | `#515154` | Secondary text |
-| Subtle | `#6E6E73` | Meta |
+| Muted | `#3F3F42` | Secondary text |
+| Subtle | `#5C5C60` | Meta |
 | Border | `#E5E5E5` | Hairline dividers and cards |
 | Accent | `#0F766E` | Text links only |
 
@@ -36,10 +36,18 @@ Buttons are black (`#1D1D1F`) or a white ghost with a hairline border. Accent is
 
 ## Spacing & cards
 
-- Content width: `--max` (1120px), centered with `--gutter` (24px, 40px from 1100px)
-- Section vertical: `--section-y` (`clamp(64px, 8vw, 96px)`)
-- Card padding: 20px, 24px from 1024px
-- Card gap: 16px, 24px from 640px
+Shared tokens in `app/globals.css` (use these everywhere; do not invent one-off paddings):
+
+| Token | Mobile | ≥768px | ≥1100px | Use |
+|-------|--------|--------|---------|-----|
+| `--max` | 1120px | 1120px | 1120px | Content max-width |
+| `--gutter` | 20px | 32px | 40px | Horizontal page inset |
+| `--section-y` / `--section-gap` | 40–48px | 64px | 72px | Vertical section rhythm |
+| `--section-head-gap` | 16–20px | 24px | 24px | Section title → content |
+| `--card-pad` | 18–20px | 24px | 24px | Card inner padding |
+| `--card-gap` | 14–16px | 20px | 20px | Card / grid gaps |
+
+- Containers: `width: min(100% - 2 * gutter, max)`, no extra horizontal padding on the same node
 - Radius: 16px on cards
 - Cards: white, 1px `#E5E5E5` border, shadow `0 1px 2px rgba(0, 0, 0, 0.04)` at most
 - Lists such as work and FAQ use hairline dividers instead of filled boxes

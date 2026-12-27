@@ -5,6 +5,7 @@ import { landingProcess, seoLandings, type SeoLandingContent } from "../data/seo
 import { links, site } from "../data/site";
 import { getWork } from "../data/work";
 import { seoLandingJsonLd } from "../lib/jsonld";
+import { ContactIcon } from "./ContactLinkIcons";
 import FaqList from "./FaqList";
 import JsonLd from "./JsonLd";
 import ServiceIcon from "./ServiceIcon";
@@ -55,14 +56,14 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
         </section>
 
         <section className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>{page.servicesHeading}</h2>
-              <p>{page.servicesIntro}</p>
+              <Link className="lp-view-all" href="/services">
+                All services
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/services">
-              All services
-            </Link>
+            <p>{page.servicesIntro}</p>
           </div>
           <div className="lp-services">
             {page.services.map((service) => (
@@ -76,18 +77,18 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
         </section>
 
         <section className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>{page.workHeading}</h2>
-              <p>
-                <a href={links.n8n} target="_blank" rel="noopener noreferrer">
-                  n8n Verified Creator profile
-                </a>
-              </p>
+              <Link className="lp-view-all" href="/work">
+                View all
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/work">
-              View all
-            </Link>
+            <p>
+              <a href={links.n8n} target="_blank" rel="noopener noreferrer">
+                n8n Verified Creator profile
+              </a>
+            </p>
           </div>
           <ul className="lp-work-grid">
             {work.map((item) => (
@@ -172,11 +173,16 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
           </a>
           <div className="lp-contact-links">
             <Link href="/#contact">Other ways to reach me</Link>
-            <a href={links.email}>Email</a>
+            <a href={links.email}>
+              <ContactIcon type="email" />
+              Email
+            </a>
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="linkedin" />
               LinkedIn
             </a>
             <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="maps" />
               Google Maps
             </a>
           </div>

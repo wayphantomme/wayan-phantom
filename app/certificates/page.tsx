@@ -20,7 +20,7 @@ export default function CertificatesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Certificates and badges — Wayan Phantom",
+    name: "Certificates and badges: Wayan Phantom",
     numberOfItems: credentials.length,
     itemListElement: credentials.map((item, index) => ({
       "@type": "ListItem",
@@ -77,7 +77,7 @@ export default function CertificatesPage() {
                       {item.image ? (
                         <Image
                           src={item.image}
-                          alt={`${item.name} from ${item.issuer} — ${site.name}`}
+                          alt={`${item.name} from ${item.issuer}, ${site.name}`}
                           width={640}
                           height={450}
                           className="lp-cert-img"

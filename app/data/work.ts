@@ -237,7 +237,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     sections: [
       {
         heading: "What the workflow does",
-        body: "The workflow screens Facebook and Instagram lead ad submissions before anyone calls. It returns one verdict — genuine, needs a human, junk, or duplicate — plus a 0–100 quality score with reason codes. It logs the result to Google Sheets, messages genuine leads on WhatsApp, and alerts Slack when an ad keeps producing junk.",
+        body: "The workflow screens Facebook and Instagram lead ad submissions before anyone calls. It returns one verdict (genuine, needs a human, junk, or duplicate), plus a 0–100 quality score with reason codes. It logs the result to Google Sheets, messages genuine leads on WhatsApp, and alerts Slack when an ad keeps producing junk.",
       },
       {
         heading: "Why it exists",
@@ -433,7 +433,7 @@ const workDrafts: Omit<WorkItem, "category" | "tags">[] = [
     sections: [
       {
         heading: "What the scenario does",
-        body: "Any form or app posts JSON to a Make webhook. The scenario writes a record in Airtable — name, email, message, source, status, and the time it arrived — then sends a Slack message so someone sees the lead without checking the form.",
+        body: "Any form or app posts JSON to a Make webhook. The scenario writes a record in Airtable (name, email, message, source, status, and the time it arrived), then sends a Slack message so someone sees the lead without checking the form.",
       },
       {
         heading: "What you set up after copying",
