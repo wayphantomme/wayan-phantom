@@ -200,8 +200,8 @@ textarea:focus-visible {
   box-shadow: none;
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
-  transform: translateZ(0);
-  backface-visibility: hidden;
+  /* No transform here: it would make position:fixed .lp-mobile-nav
+     size against the header box (0 height panel). */
 }
 
 .lp-header.is-scrolled {
@@ -450,10 +450,6 @@ textarea:focus-visible {
     touch-action: none;
   }
 
-  .lp-header-cta {
-    display: none;
-  }
-
   .lp-header.is-nav-open {
     background: #fff;
     backdrop-filter: none;
@@ -553,6 +549,13 @@ textarea:focus-visible {
   min-height: 48px;
   padding: 0.85rem 1.5rem;
   font-size: var(--text-base);
+}
+
+/* After .lp-btn so display:none wins over inline-flex on small screens */
+@media (max-width: 859px) {
+  .lp-header .lp-header-cta {
+    display: none;
+  }
 }
 
 /* ── Hero ───────────────────────────────────────────────────────────────── */

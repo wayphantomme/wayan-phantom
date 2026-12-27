@@ -5,6 +5,7 @@ import { landingProcess, seoLandings, type SeoLandingContent } from "../data/seo
 import { links, site } from "../data/site";
 import { getWork } from "../data/work";
 import { seoLandingJsonLd } from "../lib/jsonld";
+import { ContactIcon } from "./ContactLinkIcons";
 import FaqList from "./FaqList";
 import JsonLd from "./JsonLd";
 import ServiceIcon from "./ServiceIcon";
@@ -172,11 +173,16 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
           </a>
           <div className="lp-contact-links">
             <Link href="/#contact">Other ways to reach me</Link>
-            <a href={links.email}>Email</a>
+            <a href={links.email}>
+              <ContactIcon type="email" />
+              Email
+            </a>
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="linkedin" />
               LinkedIn
             </a>
             <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              <ContactIcon type="maps" />
               Google Maps
             </a>
           </div>
