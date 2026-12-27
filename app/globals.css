@@ -4206,9 +4206,8 @@ textarea:focus-visible,
 
 
 /* ── SEO landing pages ──────────────────────────────────────────────────── */
-.seo-landing > .lp-section-faq,
-.seo-landing > #contact {
-  order: 0;
+.lp-main.seo-landing {
+  display: block;
 }
 
 .seo-landing-side {
