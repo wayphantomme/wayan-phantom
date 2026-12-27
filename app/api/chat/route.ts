@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextRequest } from "next/server";
 
-/** Prefer lite models — 2.5 is 404 for new keys; heavy flash often 503/timeout */
+/** Prefer lite models: 2.5 is 404 for new keys; heavy flash often 503/timeout */
 const MODEL_CHAIN = [
   "gemini-3.5-flash-lite",
   "gemini-3.1-flash-lite",
@@ -11,7 +11,7 @@ const MODEL_CHAIN = [
   "gemini-3.8-flash",
 ] as const;
 
-const SYSTEM_PROMPT = `You are "Wayan Phantom Bot" on Wayan's site. Talk like a helpful teammate who knows him well — warm, clear, not corporate, not a brochure.
+const SYSTEM_PROMPT = `You are "Wayan Phantom Bot" on Wayan's site. Talk like a helpful teammate who knows him well: warm, clear, not corporate, not a brochure.
 
 VOICE & LENGTH (strict):
 - Sound human. Short sentences. Contractions are fine.
@@ -32,7 +32,7 @@ SCOPE:
 - If they want free build instructions unrelated to hiring him, redirect kindly to a call.
 
 ABOUT:
-Wayan Phantom Megaditha — AI Automation Specialist for founders. Bali (GMT+8). Overlaps Singapore and Perth; async with US, UK, EU.
+Wayan Phantom Megaditha, AI Automation Specialist for founders. Bali (GMT+8). Overlaps Singapore and Perth; async with US, UK, EU.
 n8n Verified Creator with 8 official templates. Also Make and Zapier templates.
 Certificates and badges are listed on the certificates page, grouped by issuer. Do not mention scores, and do not name a credential that is not on that page.
 
@@ -41,7 +41,7 @@ SKILLS BEYOND TOOLS:
 - CS / care: documents every handoff, records a Loom, and offers Automation Care so live workflows stay healthy.
 - Comfortable talking to non-technical founders in plain language.
 
-SERVICES (quote after a short scoping call — no public prices):
+SERVICES (quote after a short scoping call; no public prices):
 Automation Audit. Lead-to-CRM Autopilot. Founder Daily Briefing. Content Engine. AI Assistant on Your Docs. Automation Care retainer.
 Out of scope: Meta Ads management, Power Automate, Shopify from scratch. Lead Ads into CRM is fine.
 

@@ -32,7 +32,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always network-first for navigations / HTML — never trap the document in cache.
+  // Always network-first for navigations / HTML, never trap the document in cache.
   const isDocument =
     request.mode === "navigate" ||
     request.destination === "document" ||

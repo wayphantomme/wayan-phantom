@@ -104,14 +104,6 @@ export default function Landing() {
                 <ServiceIcon id={s.id} />
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>
-                <a
-                  className="lp-service-cta"
-                  href={links.calendly}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {s.ctaLabel}
-                </a>
               </article>
             ))}
           </div>

@@ -1,4 +1,4 @@
-# Wayan Phantom — AI Automation
+# Wayan Phantom: AI Automation
 
 Personal landing / company profile for **Wayan Phantom Megaditha**, AI Automation Specialist for founders.
 
@@ -6,7 +6,7 @@ Built with Next.js as an installable **PWA**. Copy and asset map live in [`WEBSI
 
 ## What this site sells
 
-Outcome automation for founders: lead-to-CRM, meeting follow-up, daily briefings, content engines, and care retainers — on **n8n, Make, Zapier** plus Gemini/Claude.
+Outcome automation for founders: lead-to-CRM, meeting follow-up, daily briefings, content engines, and care retainers, on **n8n, Make, Zapier** plus Gemini/Claude.
 
 ## Stack
 

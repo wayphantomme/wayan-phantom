@@ -117,7 +117,7 @@ export default function AboutPage() {
             <div key={e.company} className="lp-exp-item">
               <div className="lp-exp-meta">
                 <strong>
-                  {e.role} — {e.company}
+                  {e.role}, {e.company}
                 </strong>
                 <span>
                   {e.period} · {e.place}
@@ -170,7 +170,7 @@ export default function AboutPage() {
             <div key={ed.school} className="lp-exp-item">
               <div className="lp-exp-meta">
                 <strong>
-                  {ed.degree} — {ed.school}
+                  {ed.degree}, {ed.school}
                 </strong>
                 <span>{ed.period}</span>
               </div>

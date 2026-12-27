@@ -70,14 +70,6 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
                 <ServiceIcon id={service.icon} />
                 <h3>{service.title}</h3>
                 <p>{service.detail}</p>
-                <a
-                  className="lp-service-cta"
-                  href={links.calendly}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Discuss this
-                </a>
               </article>
             ))}
           </div>

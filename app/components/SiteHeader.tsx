@@ -14,21 +14,7 @@ const NAV = [
   { label: "About", href: "/about" },
 ];
 
-function MenuIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
+const MOBILE_NAV_MQ = "(max-width: 859px)";
 
 function isCurrent(href: string, pathname: string, category: string | null) {
   if (href === "/blog?category=speaking") {
@@ -78,6 +64,7 @@ export default function SiteHeader() {
   const [openPath, setOpenPath] = useState(pathname);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const scrollLockY = useRef(0);
   const menuId = useId();
 
   if (openPath !== pathname) {
@@ -87,19 +74,25 @@ export default function SiteHeader() {
 
   useEffect(() => {
     if (!open) return;
+
+    const mq = window.matchMedia(MOBILE_NAV_MQ);
+    if (!mq.matches) return;
+
+    scrollLockY.current = window.scrollY;
+    const { body } = document;
+    body.classList.add("nav-open");
+    body.style.top = `-${scrollLockY.current}px`;
+
     const first = panelRef.current?.querySelector<HTMLElement>("a");
-    first?.focus();
-    const mq = window.matchMedia("(max-width: 767px)");
-    const lock = () => document.body.classList.toggle("nav-open", mq.matches);
-    lock();
-    mq.addEventListener("change", lock);
+    const focusTimer = window.setTimeout(() => first?.focus(), 80);
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
         return;
       }
-      if (event.key !== "Tab" || !mq.matches || !panelRef.current) return;
+      if (event.key !== "Tab" || !panelRef.current) return;
       const items = [
         buttonRef.current,
         ...panelRef.current.querySelectorAll<HTMLElement>("a"),
@@ -115,16 +108,34 @@ export default function SiteHeader() {
         firstItem.focus();
       }
     };
+
+    const onMq = () => {
+      if (!mq.matches) setOpen(false);
+    };
+
     document.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+
     return () => {
-      document.body.classList.remove("nav-open");
-      mq.removeEventListener("change", lock);
+      window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+      body.classList.remove("nav-open");
+      body.style.top = "";
+      window.scrollTo(0, scrollLockY.current);
     };
   }, [open]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking || document.body.classList.contains("nav-open")) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 4);
+        ticking = false;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -139,12 +150,16 @@ export default function SiteHeader() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  const closeMenu = () => setOpen(false);
+
   return (
     <>
       <a className="skip-link" href="#content">
         Skip to content
       </a>
-      <header className={`lp-header${scrolled ? " is-scrolled" : ""}`}>
+      <header
+        className={`lp-header${scrolled ? " is-scrolled" : ""}${open ? " is-nav-open" : ""}`}
+      >
         <div className="lp-header-bar">
           <Link href="/" className="lp-brand" aria-label="Wayan Phantom Megaditha, home">
             <span className="lp-brand-mark" aria-hidden="true">
@@ -168,25 +183,36 @@ export default function SiteHeader() {
           <button
             ref={buttonRef}
             type="button"
-            className="lp-menu-btn"
+            className={`lp-menu-btn${open ? " is-open" : ""}`}
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((value) => !value)}
           >
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            {open ? <CloseIcon /> : <MenuIcon />}
+            <span className="lp-menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
         </div>
-        <div id={menuId} ref={panelRef} className="lp-mobile-nav" hidden={!open}>
+        <div
+          id={menuId}
+          ref={panelRef}
+          className={`lp-mobile-nav${open ? " is-open" : ""}`}
+          aria-hidden={!open}
+          inert={!open ? true : undefined}
+        >
           <nav aria-label="Mobile">
-            <Suspense fallback={<StaticLinks onNavigate={() => setOpen(false)} />}>
-              <NavLinks onNavigate={() => setOpen(false)} />
+            <Suspense fallback={<StaticLinks onNavigate={closeMenu} />}>
+              <NavLinks onNavigate={closeMenu} />
             </Suspense>
             <a
               className="lp-btn lp-mobile-cta"
               href={links.calendly}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={closeMenu}
             >
               Book a call
             </a>

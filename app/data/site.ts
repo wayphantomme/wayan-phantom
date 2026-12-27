@@ -37,7 +37,6 @@ export const services = [
       "Process map",
       "3 quick wins + hours-saved estimate",
     ],
-    ctaLabel: "Book a scoping call",
   },
   {
     id: "lead-crm",
@@ -48,7 +47,6 @@ export const services = [
       "AI scores each lead",
       "Slack alert + follow-up task",
     ],
-    ctaLabel: "Discuss this",
   },
   {
     id: "briefing",
@@ -59,7 +57,6 @@ export const services = [
       "Morning Slack or email summary",
       "Optional spreadsheet dashboard",
     ],
-    ctaLabel: "Discuss this",
   },
   {
     id: "content",
@@ -70,7 +67,6 @@ export const services = [
       "Connected to your CMS or socials",
       "Human approval where it matters",
     ],
-    ctaLabel: "Discuss this",
   },
   {
     id: "rag",
@@ -81,7 +77,6 @@ export const services = [
       "Web or Slack install",
       "Answers grounded in your data",
     ],
-    ctaLabel: "Discuss this",
   },
   {
     id: "care",
@@ -92,7 +87,6 @@ export const services = [
       "Credential updates",
       "Small monthly change budget",
     ],
-    ctaLabel: "Discuss this",
   },
 ];
 

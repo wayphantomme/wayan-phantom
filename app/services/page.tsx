@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import { services, howIWork, outOfScope, site, links } from "../data/site";
+import { services, howIWork, outOfScope, site } from "../data/site";
 import ServiceIcon from "../components/ServiceIcon";
 import ToolStrip from "../components/ToolStrip";
 import { SERVICES_DESCRIPTION, SERVICES_TITLE, SITE_URL, buildMetadata } from "../lib/seo";
@@ -18,7 +18,7 @@ export default function ServicesPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Services — ${site.name}`,
+    name: `Services: ${site.name}`,
     url: `${SITE_URL}/services`,
     itemListElement: services.map((s, i) => ({
       "@type": "ListItem",
@@ -57,14 +57,6 @@ export default function ServicesPage() {
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-              <a
-                className="lp-service-cta"
-                href={links.calendly}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {s.ctaLabel}
-              </a>
             </article>
           ))}
         </div>

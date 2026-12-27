@@ -4,7 +4,7 @@ export const cld = (path: string, transform = "c_limit,w_1400,f_auto,q_auto") =>
   `https://res.cloudinary.com/dwsapeq3m/image/upload/${transform}/${path}`;
 
 export const brandAssets = {
-  /** Local marks — header/PWA only; hero uses portrait */
+  /** Local marks: header/PWA only; hero uses portrait */
   logoIcon: "/logo-icon.jpg",
   logoWordmark: "/logo-wordmark.jpg",
   logoHero: "/logo-wordmark.jpg",
@@ -13,7 +13,7 @@ export const brandAssets = {
     "v1796045131/auto-wayphantomme-logo_ualae9.png",
     "c_limit,w_800,f_auto,q_auto"
   ),
-  /** Cloudinary folder `profile` — primary hero portrait, width-capped */
+  /** Cloudinary folder `profile`: primary hero portrait, width-capped */
   portrait: cld(
     "v1782827206/PHANTOM_1_i65isx.png",
     "c_limit,w_960,f_auto,q_auto"
@@ -38,7 +38,7 @@ export const cldPdf = (path: string) =>
 
 /**
  * Full certificate documents (landscape / letter).
- * Not Credly badges — those live in `badgeImages`.
+ * Not Credly badges; those live in `badgeImages`.
  */
 export const certificateImages = [
   {
@@ -111,7 +111,7 @@ export const certificateImages = [
   },
   {
     id: "zapier-chat",
-    title: "Chat — Turn AI conversations into action",
+    title: "Chat: Turn AI conversations into action",
     issuer: "Zapier",
     src: cldPdf(
       "v1796044021/certificate-Wayan-Phantom-Megaditha-01-Chat--Turn-AI-conversations_fpl7in.pdf"
@@ -119,7 +119,7 @@ export const certificateImages = [
   },
   {
     id: "zapier-delegate",
-    title: "Delegate — Let AI take action for you",
+    title: "Delegate: Let AI take action for you",
     issuer: "Zapier",
     src: cldPdf(
       "v1796044020/certificate-Wayan-Phantom-Megaditha-02-Delegate--Let-AI-take-actio_skibjv.pdf"
@@ -127,7 +127,7 @@ export const certificateImages = [
   },
   {
     id: "zapier-automate",
-    title: "Automate — Put repetitive work on autopilot",
+    title: "Automate: Put repetitive work on autopilot",
     issuer: "Zapier",
     src: cldPdf(
       "v1796044021/certificate-Wayan-Phantom-Megaditha-03-Automate--Put-repetitive-wo_kwu7am.pdf"
@@ -135,7 +135,7 @@ export const certificateImages = [
   },
   {
     id: "zapier-engineer",
-    title: "Engineer — Build AI systems",
+    title: "Engineer: Build AI systems",
     issuer: "Zapier",
     src: cldPdf(
       "v1796044019/certificate-Wayan-Phantom-Megaditha-04-Engineer--Build-AI-systems-_acmi7i.pdf"
@@ -143,7 +143,7 @@ export const certificateImages = [
   },
   {
     id: "zapier-admin",
-    title: "Admin Essentials — Govern AI as an admin",
+    title: "Admin Essentials: Govern AI as an admin",
     issuer: "Zapier",
     src: cldPdf(
       "v1796044019/certificate-Wayan-Phantom-Megaditha-Admin-Essentials--Govern-AI-as_gl3bib.pdf"
@@ -159,7 +159,7 @@ export const certificateImages = [
   },
 ];
 
-/** Square Credly / platform badges — keep separate from certificates */
+/** Square Credly / platform badges: keep separate from certificates */
 export const badgeImages = [
   {
     id: "make-ai-agent-badge",
@@ -173,13 +173,13 @@ export const badgeImages = [
   },
 ];
 
-/** Crop to the visual preview — avoid tiny unreadable page chrome */
+/** Crop to the visual preview: avoid tiny unreadable page chrome */
 const shot = (path: string) =>
   cld(path, "c_fill,g_east,w_960,h_640,f_auto,q_auto");
 
 /**
  * Labeled public-template screenshots (visual crop only).
- * Folder mixes n8n / Make / Zapier — never show unlabeled as “n8n only”.
+ * Folder mixes n8n / Make / Zapier: never show unlabeled as “n8n only”.
  */
 export const scenarioShots = [
   {
