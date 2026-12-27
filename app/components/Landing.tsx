@@ -274,6 +274,9 @@ export default function Landing() {
               <ContactIcon type="instagram" />
               Instagram
             </a>
+            <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
           </div>
         </section>
       </main>

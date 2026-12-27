@@ -43,6 +43,8 @@ export default function Home() {
       links.instagram,
       links.youtube,
       links.tiktok,
+      links.googleMaps,
+      links.googleBusiness,
     ],
     knowsAbout: [
       "AI automation",
@@ -80,6 +82,8 @@ export default function Home() {
     areaServed: ["Worldwide", "Southeast Asia", "Australia", "United States", "Europe"],
     serviceType: services.map((s) => s.title),
     availableLanguage: ["English", "Indonesian"],
+    sameAs: [links.googleMaps, links.googleBusiness],
+    hasMap: links.googleMaps,
   };
 
   const websiteLd = {

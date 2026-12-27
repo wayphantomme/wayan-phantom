@@ -223,6 +223,10 @@ export const links = {
   instagram: "https://instagram.com/wayphantomme",
   tiktok: "https://tiktok.com/@wayphantomme",
   youtube: "https://www.youtube.com/@wayphantomme",
+  googleMaps:
+    "https://www.google.com/maps/place/Wayan+Phantom+Megaditha/data=!4m2!3m1!1s0x0:0x7d26ead2eb6ede4a",
+  googleBusiness:
+    "https://www.google.com/search?kgmid=%2Fg%2F11_2qm6b91&hl=en-ID&q=Wayan%20Phantom%20Megaditha",
   email: "mailto:wayanphantomme@gmail.com",
 };
 
