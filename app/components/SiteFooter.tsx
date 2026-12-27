@@ -139,6 +139,11 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
                   </a>
                 </li>
                 <li>
+                  <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+                    Google Maps
+                  </a>
+                </li>
+                <li>
                   <Link href="/llms.txt">llms.txt</Link>
                 </li>
               </ul>

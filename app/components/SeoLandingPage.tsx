@@ -176,6 +176,9 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
+            <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
           </div>
           <nav className="seo-landing-related" aria-label="Related services">
             <span>Related:</span>

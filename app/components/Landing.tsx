@@ -252,6 +252,9 @@ export default function Landing() {
             <a href={links.instagram} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
+            <a href={links.googleMaps} target="_blank" rel="noopener noreferrer">
+              Google Maps
+            </a>
           </div>
         </section>
       </main>
