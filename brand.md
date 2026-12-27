@@ -20,8 +20,8 @@ Identity:
 | Wash | `#FAFAF9` | Footer, image wells |
 | Elevated | `#FFFFFF` | Cards |
 | Foreground | `#1D1D1F` | Primary text |
-| Muted | `#515154` | Secondary text |
-| Subtle | `#6E6E73` | Meta |
+| Muted | `#3F3F42` | Secondary text |
+| Subtle | `#5C5C60` | Meta |
 | Border | `#E5E5E5` | Hairline dividers and cards |
 | Accent | `#0F766E` | Text links only |
 

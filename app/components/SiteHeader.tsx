@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { links, site } from "../data/site";
+import LogoMark from "./LogoMark";
 
 const NAV = [
   { label: "Work", href: "/work" },
@@ -146,6 +147,9 @@ export default function SiteHeader() {
       <header className={`lp-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="lp-header-bar">
           <Link href="/" className="lp-brand" aria-label="Wayan Phantom Megaditha, home">
+            <span className="lp-brand-mark" aria-hidden="true">
+              <LogoMark className="lp-brand-logo" />
+            </span>
             <span className="lp-brand-text">{site.shortName}</span>
           </Link>
           <nav className="lp-nav" aria-label="Primary">
@@ -178,7 +182,12 @@ export default function SiteHeader() {
             <Suspense fallback={<StaticLinks onNavigate={() => setOpen(false)} />}>
               <NavLinks onNavigate={() => setOpen(false)} />
             </Suspense>
-            <a className="lp-btn" href={links.calendly} target="_blank" rel="noopener noreferrer">
+            <a
+              className="lp-btn lp-mobile-cta"
+              href={links.calendly}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Book a call
             </a>
           </nav>

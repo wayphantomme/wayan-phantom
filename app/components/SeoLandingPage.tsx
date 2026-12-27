@@ -55,14 +55,14 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
         </section>
 
         <section className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>{page.servicesHeading}</h2>
-              <p>{page.servicesIntro}</p>
+              <Link className="lp-view-all" href="/services">
+                All services
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/services">
-              All services
-            </Link>
+            <p>{page.servicesIntro}</p>
           </div>
           <div className="lp-services">
             {page.services.map((service) => (
@@ -70,24 +70,32 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
                 <ServiceIcon id={service.icon} />
                 <h3>{service.title}</h3>
                 <p>{service.detail}</p>
+                <a
+                  className="lp-service-cta"
+                  href={links.calendly}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Discuss this
+                </a>
               </article>
             ))}
           </div>
         </section>
 
         <section className="lp-section">
-          <div className="lp-section-head lp-section-head-row">
-            <div>
+          <div className="lp-section-head">
+            <div className="lp-section-title-row">
               <h2>{page.workHeading}</h2>
-              <p>
-                <a href={links.n8n} target="_blank" rel="noopener noreferrer">
-                  n8n Verified Creator profile
-                </a>
-              </p>
+              <Link className="lp-view-all" href="/work">
+                View all
+              </Link>
             </div>
-            <Link className="lp-view-all" href="/work">
-              View all
-            </Link>
+            <p>
+              <a href={links.n8n} target="_blank" rel="noopener noreferrer">
+                n8n Verified Creator profile
+              </a>
+            </p>
           </div>
           <ul className="lp-work-grid">
             {work.map((item) => (

@@ -12,7 +12,6 @@ export default function ToolStrip() {
             <span
               className="lp-tool-icon"
               style={{
-                backgroundColor: tool.color,
                 WebkitMaskImage: `url(${tool.src})`,
                 maskImage: `url(${tool.src})`,
               }}

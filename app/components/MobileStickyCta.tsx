@@ -19,19 +19,19 @@ export default function MobileStickyCta() {
 
   useEffect(() => {
     const nodes = document.querySelectorAll(
-      "#contact, .lp-contact, .site-footer-cta, .lp-hero .lp-cta-row"
+      "#contact, .lp-contact, .site-footer-cta, .site-footer-bottom, .site-footer-socials, .lp-hero .lp-cta-row"
     );
     if (!nodes.length) return;
     const visible = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) visible.add(entry.target);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.15) visible.add(entry.target);
           else visible.delete(entry.target);
         }
         setBlocked(visible.size > 0);
       },
-      { threshold: [0, 0.2, 0.5, 1] }
+      { threshold: [0, 0.15, 0.35, 0.7, 1], rootMargin: "0px 0px -8% 0px" }
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();

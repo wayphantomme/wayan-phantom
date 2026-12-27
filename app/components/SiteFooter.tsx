@@ -139,7 +139,7 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
                   </a>
                 </li>
                 <li>
-                  <Link href="/llms.txt">llms.txt</Link>
+                  <a href="/llms.txt">llms.txt</a>
                 </li>
               </ul>
             </div>

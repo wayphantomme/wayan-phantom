@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
-import { services, howIWork, outOfScope, site } from "../data/site";
+import { services, howIWork, outOfScope, site, links } from "../data/site";
 import ServiceIcon from "../components/ServiceIcon";
 import ToolStrip from "../components/ToolStrip";
 import { SERVICES_DESCRIPTION, SERVICES_TITLE, SITE_URL, buildMetadata } from "../lib/seo";
@@ -39,13 +39,11 @@ export default function ServicesPage() {
         ]}
       />
       <SiteHeader />
-      <main id="content" className="lp-page">
-        <header className="lp-page-head lp-split">
-          <div>
-            <p className="lp-role">{site.role}</p>
-            <h1>Services</h1>
-          </div>
-          <p>Outcome packages for founders. Quote after a short scoping call — no public price list yet.</p>
+      <main id="content" className="lp-page lp-page-services">
+        <header className="lp-page-head lp-page-head-compact">
+          <p className="lp-role">{site.role}</p>
+          <h1>Services</h1>
+          <p>Outcome packages for founders. Quote after a short scoping call. No public price list yet.</p>
         </header>
 
         <div className="lp-services">
@@ -53,11 +51,20 @@ export default function ServicesPage() {
             <article key={s.id} className="lp-service">
               <ServiceIcon id={s.id} />
               <h2>{s.title}</h2>
+              <p>{s.summary}</p>
               <ul>
                 {s.includes.map((line) => (
                   <li key={line}>{line}</li>
                 ))}
               </ul>
+              <a
+                className="lp-service-cta"
+                href={links.calendly}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {s.ctaLabel}
+              </a>
             </article>
           ))}
         </div>
