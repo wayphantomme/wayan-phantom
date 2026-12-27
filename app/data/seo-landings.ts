@@ -4,6 +4,8 @@ export const landingSameAs = [
   "https://n8n.io/creators/wayphantomme",
   "https://medium.com/@wayphantomme",
   "https://dev.to/wayphantomme",
+  "https://www.google.com/maps/place/Wayan+Phantom+Megaditha/data=!4m2!3m1!1s0x0:0x7d26ead2eb6ede4a",
+  "https://www.google.com/search?kgmid=%2Fg%2F11_2qm6b91&hl=en-ID&q=Wayan%20Phantom%20Megaditha",
 ] as const;
 
 export const landingAreaServed = [

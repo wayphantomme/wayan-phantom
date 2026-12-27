@@ -1,5 +1,5 @@
 import { brandAssets } from "../data/assets";
-import { site } from "../data/site";
+import { links, site } from "../data/site";
 import {
   landingAreaServed,
   landingSameAs,
@@ -77,6 +77,7 @@ export function seoLandingJsonLd(page: SeoLandingContent) {
     serviceType: page.services.map((service) => service.title),
     availableLanguage: ["English", "Indonesian"],
     sameAs: [...landingSameAs],
+    hasMap: links.googleMaps,
   };
 
   return [
