@@ -7,11 +7,14 @@ import {
   buildMetadata,
 } from "../lib/seo";
 
-export const metadata: Metadata = buildMetadata({
-  title: AI_DEVELOPER_BALI_TITLE,
-  description: AI_DEVELOPER_BALI_DESCRIPTION,
-  path: "/ai-developer-bali",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: AI_DEVELOPER_BALI_TITLE,
+    description: AI_DEVELOPER_BALI_DESCRIPTION,
+    path: "/ai-developer-bali",
+  }),
+  keywords: aiDeveloperBali.keywords,
+};
 
 export default function AiDeveloperBaliPage() {
   return <SeoLandingPage page={aiDeveloperBali} />;

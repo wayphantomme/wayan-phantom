@@ -1,98 +1,193 @@
+import Image from "next/image";
 import Link from "next/link";
-import type { SeoLandingContent } from "../data/seo-landings";
+import { brandAssets } from "../data/assets";
+import { landingProcess, seoLandings, type SeoLandingContent } from "../data/seo-landings";
 import { links, site } from "../data/site";
+import { getWork } from "../data/work";
 import { seoLandingJsonLd } from "../lib/jsonld";
 import FaqList from "./FaqList";
 import JsonLd from "./JsonLd";
+import ServiceIcon from "./ServiceIcon";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
 export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
+  const work = page.workSlugs.flatMap((slug) => getWork(slug) ?? []);
+  const related = seoLandings.filter((item) => item.path !== page.path);
+
   return (
     <div className="lp">
       <JsonLd data={seoLandingJsonLd(page)} />
       <SiteHeader />
-      <main id="content" className="lp-page">
-        <header className="lp-page-head lp-split">
-          <div>
-            <p className="lp-role">{page.eyebrow}</p>
-            <h1>{page.h1}</h1>
-            <p>{site.name}</p>
+      <main id="content" className="lp-main seo-landing">
+        <section className="lp-hero">
+          <div className="lp-hero-grid">
+            <div className="lp-hero-copy">
+              <h1 className="lp-h1">{page.h1}</h1>
+              <p className="lp-lead">{page.intro}</p>
+              <div className="lp-cta-row">
+                <a
+                  className="lp-btn"
+                  href={site.ctaPrimary.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {site.ctaPrimary.label}
+                </a>
+                <Link className="lp-btn lp-btn-ghost" href={site.ctaSecondary.href}>
+                  {site.ctaSecondary.label}
+                </Link>
+              </div>
+              <p className="lp-proof-line">{page.proofLine}</p>
+            </div>
+            <div className="lp-hero-photo">
+              <Image
+                src={brandAssets.portrait}
+                alt={site.name}
+                width={800}
+                height={1000}
+                sizes="(max-width: 767px) 64px, (max-width: 859px) 280px, 420px"
+                className="lp-hero-portrait"
+                preload
+              />
+            </div>
           </div>
-          <p>{page.intro}</p>
-        </header>
+        </section>
 
-        <section className="lp-about-block" aria-label="Highlights">
-          <h2>How the work runs</h2>
-          <ul className="lp-proof-grid">
-            {page.highlights.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span>{item.detail}</span>
+        <section id="services" className="lp-section">
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>{page.servicesHeading}</h2>
+              <p>{page.servicesIntro}</p>
+            </div>
+            <Link className="lp-view-all" href="/services">
+              All services
+            </Link>
+          </div>
+          <div className="lp-services">
+            {page.services.map((service) => (
+              <article key={service.title} className="lp-service">
+                <ServiceIcon id={service.icon} />
+                <h3>{service.title}</h3>
+                <p>{service.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="work" className="lp-section">
+          <div className="lp-section-head lp-section-head-row">
+            <div>
+              <h2>{page.workHeading}</h2>
+              <p>
+                <a href={links.n8n} target="_blank" rel="noopener noreferrer">
+                  n8n Verified Creator profile
+                </a>
+              </p>
+            </div>
+            <Link className="lp-view-all" href="/work">
+              View all
+            </Link>
+          </div>
+          <ul className="lp-work-grid">
+            {work.map((item) => (
+              <li key={item.slug}>
+                <Link className="lp-work-card" href={`/work/${item.slug}`}>
+                  <span className="lp-work-card-media">
+                    <Image
+                      src={item.cover.src}
+                      alt={item.cover.alt}
+                      width={1200}
+                      height={675}
+                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+                      className={item.cover.fit === "contain" ? "is-contain" : undefined}
+                    />
+                  </span>
+                  <span className="lp-work-card-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.problem}</p>
+                    <span className="lp-tools">{item.tools.join(" · ")}</span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </section>
 
-        {page.sections.map((section) => (
-          <section key={section.heading} className="lp-about-block">
-            <h2>{section.heading}</h2>
-            <p className="lp-body lp-about-para">{section.body}</p>
-          </section>
-        ))}
-
-        <section className="lp-about-block">
-          <div className="lp-section-head lp-section-head-row">
+        <section className="lp-section">
+          <div className="lp-split">
             <div>
-              <h2>Related</h2>
-              <p className="lp-aside-note">Services, public work, and background.</p>
+              <div className="lp-section-head">
+                <h2>{page.aboutHeading}</h2>
+              </div>
+              {page.about.map((para) => (
+                <p key={para} className="lp-body lp-about-para">
+                  {para}
+                </p>
+              ))}
+              <Link className="lp-view-all" href="/about">
+                More about Wayan
+              </Link>
             </div>
-            <p className="lp-contact-links">
-              <Link href="/services">Services</Link>
-              <Link href="/work">Work</Link>
-              <Link href="/about">About</Link>
-            </p>
+            <div className="seo-landing-side">
+              <div className="lp-how-card">
+                <h3>How I work</h3>
+                <ol>
+                  {landingProcess.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+              <div className="lp-aside">
+                <h3>Stack</h3>
+                {page.stack.map((group) => (
+                  <p key={group.label}>
+                    <strong>{group.label}</strong> {group.items.join(" · ")}
+                  </p>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        <section id="faq" className="lp-about-block">
-          <h2>FAQ</h2>
+        <section id="faq" className="lp-section lp-section-faq">
+          <div className="lp-section-head">
+            <h2>FAQ</h2>
+          </div>
           <FaqList items={page.faq} />
         </section>
 
-        <section id="contact" className="lp-about-block lp-contact">
+        <section id="contact" className="lp-section lp-contact">
           <div className="lp-section-head">
             <h2>{page.ctaHeading}</h2>
             <p>{page.ctaBody}</p>
           </div>
-          <div className="lp-cta-row">
-            <a
-              className="lp-btn lp-btn-lg"
-              href={links.calendly}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Book a call
-            </a>
-            <Link className="lp-btn lp-btn-ghost lp-btn-lg" href="/#contact">
-              Contact on the homepage
-            </Link>
-          </div>
+          <a
+            className="lp-btn lp-btn-lg"
+            href={links.calendly}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book a call on Calendly
+          </a>
           <div className="lp-contact-links">
+            <Link href="/#contact">Other ways to reach me</Link>
             <a href={links.email}>Email</a>
             <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
-            <a href={links.n8n} target="_blank" rel="noopener noreferrer">
-              n8n
-            </a>
-            <a href={links.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
           </div>
+          <nav className="seo-landing-related" aria-label="Related services">
+            <span>Related:</span>
+            {related.map((item) => (
+              <Link key={item.path} className="lp-view-all" href={item.path}>
+                {item.h1}
+              </Link>
+            ))}
+          </nav>
         </section>
       </main>
-      <SiteFooter />
+      <SiteFooter hideCta />
     </div>
   );
 }
