@@ -84,7 +84,7 @@ export const aiAutomationBali: SeoLandingContent = {
     },
   ],
   workHeading: "Public automation examples",
-  workSlugs: ["ai-lead-scoring-and-routing", "meeting-action-items-to-monday", "daily-founder-briefing"],
+  workSlugs: ["ai-lead-scoring-and-routing", "meeting-action-items-to-monday", "lead-capture-to-airtable-and-slack"],
   aboutHeading: "An AI Automation Consultant based in Bali",
   about: [
     "I start with your process. Your team may copy leads from forms into a CRM, turn meeting notes into tasks by hand, or rebuild the same report every Monday. Those are the jobs I automate.",
@@ -170,7 +170,7 @@ export const aiDeveloperBali: SeoLandingContent = {
     },
   ],
   workHeading: "AI in working systems",
-  workSlugs: ["device-trade-in-grading", "freight-invoice-rate-card-audit", "ai-lead-scoring-and-routing"],
+  workSlugs: ["daily-founder-briefing", "ai-lead-scoring-and-routing", "meeting-action-items-to-monday"],
   aboutHeading: "Fullstack AI Developer in Bali",
   about: [
     "I work across the whole path of an AI feature: the interface in Next.js, the data in Neon Postgres, the model calls to Gemini or Claude, and the n8n workflows that connect it to the rest of your business.",
@@ -256,7 +256,7 @@ export const n8nConsultant: SeoLandingContent = {
     },
   ],
   workHeading: "Official n8n templates",
-  workSlugs: ["ai-lead-scoring-and-routing", "freight-invoice-rate-card-audit", "device-trade-in-grading"],
+  workSlugs: ["ai-lead-scoring-and-routing", "meeting-action-items-to-monday", "daily-founder-briefing"],
   aboutHeading: "n8n Developer in Bali and n8n Verified Creator",
   about: [
     "I am an n8n Verified Creator with 8 official templates in the n8n template library. They cover lead scoring, meeting follow-up, daily briefings, invoice checks, and trade-in quotes.",

@@ -54,7 +54,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
           </div>
         </section>
 
-        <section id="services" className="lp-section">
+        <section className="lp-section">
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>{page.servicesHeading}</h2>
@@ -75,7 +75,7 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
           </div>
         </section>
 
-        <section id="work" className="lp-section">
+        <section className="lp-section">
           <div className="lp-section-head lp-section-head-row">
             <div>
               <h2>{page.workHeading}</h2>

@@ -4206,8 +4206,8 @@ textarea:focus-visible,
 
 
 /* ── SEO landing pages ──────────────────────────────────────────────────── */
-.seo-landing > section,
-.seo-landing > section[id] {
+.seo-landing > .lp-section-faq,
+.seo-landing > #contact {
   order: 0;
 }
 
@@ -4237,8 +4237,13 @@ textarea:focus-visible,
   margin-bottom: -1.5rem;
 }
 
+.seo-landing-side .lp-how-card ol {
+  list-style: decimal;
+}
+
 .site-footer-specialties .site-footer-label {
   margin: 0;
+  color: var(--fg-subtle);
 }
 
 .site-footer-specialties ul {
