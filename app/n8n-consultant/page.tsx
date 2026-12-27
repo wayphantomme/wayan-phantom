@@ -7,11 +7,14 @@ import {
   buildMetadata,
 } from "../lib/seo";
 
-export const metadata: Metadata = buildMetadata({
-  title: N8N_CONSULTANT_TITLE,
-  description: N8N_CONSULTANT_DESCRIPTION,
-  path: "/n8n-consultant",
-});
+export const metadata: Metadata = {
+  ...buildMetadata({
+    title: N8N_CONSULTANT_TITLE,
+    description: N8N_CONSULTANT_DESCRIPTION,
+    path: "/n8n-consultant",
+  }),
+  keywords: n8nConsultant.keywords,
+};
 
 export default function N8nConsultantPage() {
   return <SeoLandingPage page={n8nConsultant} />;

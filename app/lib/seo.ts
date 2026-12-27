@@ -42,15 +42,15 @@ export const NOT_FOUND_DESCRIPTION =
 
 export const AI_AUTOMATION_BALI_TITLE = "AI Automation Bali";
 export const AI_AUTOMATION_BALI_DESCRIPTION =
-  "AI Automation Consultant in Bali (GMT+8). Wayan Phantom Megaditha builds n8n, Make, and Zapier workflows for founders. Jasa Automasi AI Bali with Automation Care.";
+  "AI Automation Consultant in Bali. Wayan Phantom Megaditha builds n8n, Make, and Zapier workflows for founders. Jasa Automasi AI Bali, in English or Indonesian.";
 
 export const AI_DEVELOPER_BALI_TITLE = "AI Developer Bali";
 export const AI_DEVELOPER_BALI_DESCRIPTION =
-  "Fullstack AI Developer in Bali. Wayan Phantom Megaditha builds AI automation with n8n, Gemini, Claude, MCP, Next.js, and Vercel. Megatha Tech delivery background.";
+  "Fullstack AI Developer in Bali. Wayan Phantom Megaditha builds AI assistants, agents, and web apps with Gemini, Claude, MCP, Next.js, and Neon Postgres.";
 
 export const N8N_CONSULTANT_TITLE = "n8n Consultant";
 export const N8N_CONSULTANT_DESCRIPTION =
-  "n8n Consultant and n8n Developer in Bali. Wayan Phantom Megaditha is an n8n Verified Creator with 8 official templates, project builds, and Automation Care.";
+  "n8n Consultant and n8n Developer in Bali. Wayan Phantom Megaditha is an n8n Verified Creator with 8 official templates, offering project builds and care.";
 
 export const OG_ALT = "Wayan Phantom Megaditha, AI Automation Specialist";
 

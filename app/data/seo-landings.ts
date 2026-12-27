@@ -7,270 +7,296 @@ export const landingSameAs = [
 ] as const;
 
 export const landingAreaServed = [
-  { "@type": "Place", name: "Bali, Indonesia" },
+  { "@type": "AdministrativeArea", name: "Bali" },
   { "@type": "Country", name: "Indonesia" },
   { "@type": "Place", name: "Remote" },
-  { "@type": "AdministrativeArea", name: "Global" },
+  { "@type": "Place", name: "Global" },
 ] as const;
 
+export const landingProcess = [
+  "Map the process before choosing a tool",
+  "Build and test with real or sample data",
+  "Add a human approval step where it matters",
+  "Hand over with error alerts, documentation, and a Loom walkthrough",
+];
+
 export type SeoLandingContent = {
-  slug: string;
   path: string;
-  eyebrow: string;
   h1: string;
+  keywords: string[];
+  jobTitle: string;
   intro: string;
-  sections: { heading: string; body: string }[];
-  highlights: { title: string; detail: string }[];
+  proofLine: string;
+  servicesHeading: string;
+  servicesIntro: string;
+  services: { icon: string; title: string; detail: string }[];
+  workHeading: string;
+  workSlugs: string[];
+  aboutHeading: string;
+  about: string[];
+  stack: { label: string; items: string[] }[];
   faq: { q: string; a: string }[];
   ctaHeading: string;
   ctaBody: string;
-  serviceTypes: string[];
   knowsAbout: string[];
-  jobTitle: string;
 };
 
 export const aiAutomationBali: SeoLandingContent = {
-  slug: "ai-automation-bali",
   path: "/ai-automation-bali",
-  eyebrow: "AI Automation Consultant · Bali",
   h1: "AI Automation Bali",
+  keywords: ["AI Automation Bali", "AI Automation Consultant Bali", "Jasa Automasi AI Bali"],
   jobTitle: "AI Automation Consultant",
   intro:
-    "Wayan Phantom Megaditha is an AI Automation Consultant in Bali (GMT+8). He helps founders and small teams replace repetitive weekly work with workflows in n8n, Make, and Zapier, connected to the tools they already use.",
-  sections: [
+    "I'm Wayan Phantom Megaditha, an AI Automation Consultant in Bali. I help founders and small teams hand repetitive work to reliable workflows built with n8n, Make, Zapier, and AI.",
+  proofLine: "n8n Verified Creator. 8 official templates in the n8n template library. Based in Bali (UTC+8).",
+  servicesHeading: "AI automation services for founders",
+  servicesIntro: "Project builds and ongoing care, quoted after a short scoping call.",
+  services: [
     {
-      heading: "Jasa Automasi AI Bali for founders",
-      body: "If your team still copies leads into a CRM, turns meeting notes into tasks by hand, or rebuilds the same report every Monday, that is the work to automate. Wayan maps the process first, then builds reliable automations with AI steps on Gemini or Claude when the job needs them.",
+      icon: "audit",
+      title: "Automation Audit",
+      detail: "A 60 to 90 minute call that ends with a process map, three quick wins, and an hours-saved estimate.",
     },
     {
-      heading: "What an AI Automation Consultant in Bali actually delivers",
-      body: "Projects cover lead intake and scoring into HubSpot or GoHighLevel, meeting transcripts to tasks, founder daily briefings, content engines, and RAG assistants on your documents. Ongoing work uses the Automation Care retainer for monitoring, credential updates, and a small monthly change budget.",
+      icon: "lead-crm",
+      title: "Lead-to-CRM Autopilot",
+      detail: "New leads from forms or webhooks get an AI score, land in your CRM, and trigger a Slack alert with a follow-up task.",
     },
     {
-      heading: "Based in Bali, available remote",
-      body: "Wayan works from Bali with full overlap for Singapore and Perth, and async with US, UK, and EU teams. Every build ships with error alerts, documentation, and a Loom walkthrough so your team can run it without him.",
+      icon: "briefing",
+      title: "Founder Daily Briefing",
+      detail: "A morning Slack or email summary pulled from your CRM, project, and contract data.",
+    },
+    {
+      icon: "content",
+      title: "Content Engine",
+      detail: "Research, writing, and publishing on a schedule, connected to your CMS or social channels with human approval.",
+    },
+    {
+      icon: "rag",
+      title: "AI Assistant on Your Docs",
+      detail: "A RAG chatbot for the web or Slack that answers from your own business documents.",
+    },
+    {
+      icon: "care",
+      title: "Automation Care",
+      detail: "A retainer for monitoring, error fixes, credential updates, and a small monthly change budget.",
     },
   ],
-  highlights: [
-    {
-      title: "Process first",
-      detail: "Map the workflow before picking n8n, Make, or Zapier.",
-    },
-    {
-      title: "AI where it helps",
-      detail: "Gemini or Claude for scoring, summaries, and grounded answers.",
-    },
-    {
-      title: "Handover included",
-      detail: "Docs, Loom walkthrough, and optional Automation Care.",
-    },
+  workHeading: "Public automation examples",
+  workSlugs: ["ai-lead-scoring-and-routing", "meeting-action-items-to-monday", "lead-capture-to-airtable-and-slack"],
+  aboutHeading: "An AI Automation Consultant based in Bali",
+  about: [
+    "I start with your process. Your team may copy leads from forms into a CRM, turn meeting notes into tasks by hand, or rebuild the same report every Monday. Those are the jobs I automate.",
+    "Before working independently, I handled automation and delivery at Megatha Tech in Bali, designing n8n workflows for lead scoring, meeting-to-task pipelines, and daily executive briefings.",
+    "If you are searching for Jasa Automasi AI Bali, this is that service. I work with teams in Bali and across Indonesia, and remotely with clients worldwide, in English or Indonesian.",
+  ],
+  stack: [
+    { label: "Automation", items: ["n8n", "Make", "Zapier"] },
+    { label: "AI", items: ["Gemini", "Claude", "MCP"] },
+    { label: "Apps", items: ["GoHighLevel", "Monday.com", "Slack", "Airtable", "Google Workspace"] },
   ],
   faq: [
     {
-      q: "What does AI Automation Bali mean for a founder team?",
-      a: "It means hiring a Bali-based consultant who designs and builds automations that remove weekly manual work: lead capture and scoring, meeting follow-up, reporting, and doc assistants, using n8n, Make, Zapier, Gemini, and Claude.",
+      q: "What does an AI Automation Consultant in Bali do?",
+      a: "I find the repetitive tasks in your week, map how they run today, and build workflows that handle them. Common examples are lead intake and scoring, meeting follow-up, and recurring reports.",
     },
     {
-      q: "Is this the same as hiring an AI Automation Consultant in Bali?",
-      a: "Yes. Wayan Phantom Megaditha works as an AI Automation Consultant and Developer from Bali (GMT+8), with project builds and an Automation Care retainer for monitoring and small changes.",
+      q: "Do you offer Jasa Automasi AI Bali in Indonesian?",
+      a: "Yes. I work in English and Indonesian, and I am based in Bali (UTC+8).",
     },
     {
-      q: "What is jasa automasi AI Bali in practice?",
-      a: "A scoped build: process map, workflow implementation on the stack you already use, testing with real or sample data, then handover with documentation and a Loom. Quotes follow a short scoping call.",
+      q: "Which tools do you use for AI automation?",
+      a: "n8n, Make, and Zapier, connected to the tools you already use, such as GoHighLevel, Monday.com, Slack, Airtable, Google Workspace, and custom APIs. AI steps usually run on Gemini or Claude.",
     },
     {
-      q: "Which tools are in scope?",
-      a: "n8n, Make, and Zapier, connected to apps such as GoHighLevel, HubSpot, Monday.com, Slack, Airtable, and Google Workspace. AI steps usually run on Gemini or Claude. MCP shows up when assistants need to use tools, not only chat.",
+      q: "Can you work with teams outside Bali?",
+      a: "Yes. Bali fully overlaps with Singapore and Perth, and I work async with teams in the US, UK, and EU.",
     },
     {
-      q: "How do we start?",
-      a: "Book a short scoping call on Calendly. Wayan listens to the pain, maps the process, and proposes a clear package. You can also email wayanphantomme@gmail.com.",
+      q: "What happens after the automation goes live?",
+      a: "Every build comes with error alerts, documentation, and a Loom walkthrough. If you want ongoing help, the Automation Care retainer covers monitoring, fixes, credential updates, and small monthly changes.",
+    },
+    {
+      q: "How much does a project cost?",
+      a: "There is no public price list. I quote after a short scoping call, once the process and the scope are clear.",
     },
   ],
-  ctaHeading: "Ready to cut the manual work?",
-  ctaBody:
-    "Book a short scoping call. Map the process, then build what actually saves your week.",
-  serviceTypes: [
-    "AI Automation Consulting",
-    "Automation Audit",
-    "Lead-to-CRM Autopilot",
-    "Founder Daily Briefing",
-    "Content Engine",
-    "AI Assistant on Your Docs",
-    "Automation Care",
-  ],
-  knowsAbout: [
-    "AI automation",
-    "AI Automation Bali",
-    "n8n",
-    "Make",
-    "Zapier",
-    "Gemini",
-    "Claude",
-    "MCP",
-  ],
+  ctaHeading: "Have a task your team repeats every week?",
+  ctaBody: "Book a short scoping call and tell me what it is.",
+  knowsAbout: ["AI automation", "Workflow automation", "n8n", "Make", "Zapier", "Gemini", "Claude", "MCP"],
 };
 
 export const aiDeveloperBali: SeoLandingContent = {
-  slug: "ai-developer-bali",
   path: "/ai-developer-bali",
-  eyebrow: "AI Developer · Bali",
   h1: "AI Developer Bali",
+  keywords: ["AI Developer Bali", "Fullstack AI Developer Bali"],
   jobTitle: "AI Developer",
   intro:
-    "Wayan Phantom Megaditha is an AI Developer and AI Automation Consultant based in Bali (GMT+8). He builds automation systems and AI-assisted product surfaces for founders, with delivery experience from Megatha Tech and public work as an n8n Verified Creator.",
-  sections: [
+    "I'm Wayan Phantom Megaditha, an AI Developer in Bali. I build AI assistants, agents, and the web apps and workflows around them, using Gemini, Claude, MCP, Next.js, and n8n.",
+  proofLine: "n8n Verified Creator. Claude MCP credentials. Based in Bali (UTC+8).",
+  servicesHeading: "What I build as an AI developer",
+  servicesIntro: "Scoped project builds, with ongoing care available after launch.",
+  services: [
     {
-      heading: "Fullstack AI Developer Bali, grounded in real delivery",
-      body: "The work sits at the intersection of workflows and software: n8n, Make, and Zapier for automation, Gemini and Claude for AI steps, and Postgres when a build needs durable data. For the web side of his own product work he ships with Next.js on Vercel.",
+      icon: "rag",
+      title: "AI assistants on your data",
+      detail: "RAG chatbots on your business documents, installed on the web or in Slack, with answers grounded in your own data.",
     },
     {
-      heading: "Megatha Tech and independent builds",
-      body: "At Megatha Tech he handled Automation and Delivery, designing n8n workflows for lead scoring, meeting-to-task pipelines, and daily executive briefings, integrated with GoHighLevel, Monday.com, Gemini, and Slack. As an independent AI Automation Consultant and Developer he continues project builds plus Automation Care retainers.",
+      icon: "lead-crm",
+      title: "AI agents and MCP",
+      detail: "Assistants that can use tools through MCP, such as Claude connected to an n8n instance through n8n's MCP server.",
     },
     {
-      heading: "MCP, agents, and practical AI",
-      body: "Wayan speaks on building AI workflows with MCP and holds Claude MCP credentials. The focus stays practical: assistants that use tools, score leads, summarize meetings, and answer from your documents, not hype demos.",
+      icon: "briefing",
+      title: "Dashboards and internal tools",
+      detail: "Small dashboards and web apps that sit on top of your workflows and data, built with Next.js and deployed on Vercel.",
+    },
+    {
+      icon: "content",
+      title: "Data and API integrations",
+      detail: "Custom API connections and Neon Postgres storage for the records your AI features read and write.",
+    },
+    {
+      icon: "audit",
+      title: "AI inside your workflows",
+      detail: "Gemini or Claude steps that score leads, read documents, and summarize updates, with human approval where it matters.",
+    },
+    {
+      icon: "care",
+      title: "Automation Care",
+      detail: "A retainer for monitoring, error fixes, credential updates, and a small monthly change budget.",
     },
   ],
-  highlights: [
-    {
-      title: "Automation plus AI",
-      detail: "n8n, Make, Zapier with Gemini, Claude, and MCP where tools matter.",
-    },
-    {
-      title: "Data when needed",
-      detail: "Postgres-backed workflows for durable logs and screening paths.",
-    },
-    {
-      title: "Shipped on modern web",
-      detail: "Next.js and Vercel for product surfaces that sit next to the workflows.",
-    },
+  workHeading: "AI in working systems",
+  workSlugs: ["daily-founder-briefing", "ai-lead-scoring-and-routing", "meeting-action-items-to-monday"],
+  aboutHeading: "Fullstack AI Developer in Bali",
+  about: [
+    "I work across the whole path of an AI feature: the interface in Next.js, the data in Neon Postgres, the model calls to Gemini or Claude, and the n8n workflows that connect it to the rest of your business.",
+    "At Megatha Tech in Bali, I worked in automation and delivery, integrating GoHighLevel, Monday.com, Gemini, and Slack for client operations. I now take on projects independently as an AI automation consultant and developer.",
+    "I studied Digital Business at ITB STIKOM Bali, where my thesis looked at how generative AI affects digital marketing content quality.",
+  ],
+  stack: [
+    { label: "AI", items: ["Gemini", "Claude", "MCP"] },
+    { label: "Web", items: ["Next.js", "Vercel", "Neon Postgres"] },
+    { label: "Automation", items: ["n8n", "Make", "Zapier"] },
   ],
   faq: [
     {
-      q: "What does an AI Developer in Bali build with you?",
-      a: "Scoped automation and AI systems: lead routing, meeting-to-task pipelines, briefings, content engines, and document assistants, plus ongoing Automation Care. The stack centers on n8n, Make, Zapier, Gemini, Claude, and the apps your team already uses.",
+      q: "What can an AI Developer in Bali build for my business?",
+      a: "AI assistants that answer from your documents, agents that use your tools, dashboards on top of your data, and AI steps inside existing workflows such as lead scoring or document checks.",
     },
     {
-      q: "Are you a fullstack AI developer?",
-      a: "Yes in the sense that builds cover workflow logic, AI steps, data stores such as Postgres when needed, and web delivery with Next.js on Vercel for product surfaces. The starting point is still your process, not a stack preference.",
+      q: "Do you handle both frontend and backend work?",
+      a: "Yes. As a fullstack AI developer I build the web interface with Next.js, store data in Neon Postgres, deploy on Vercel, and connect the AI models and automations behind it.",
     },
     {
-      q: "What is Megatha Tech experience?",
-      a: "Wayan worked Automation and Delivery at Megatha Tech in Bali, designing n8n workflows for lead scoring, meeting-to-task pipelines, and daily executive briefings with GoHighLevel, Monday.com, Gemini, and Slack.",
+      q: "Which AI models do you use?",
+      a: "Usually Gemini or Claude. I pick the model that fits the task and test it with your real or sample data.",
     },
     {
-      q: "Do you work only in Bali?",
-      a: "He is based in Bali (GMT+8) and serves Indonesia plus remote and global teams. Timezone overlap is strong with Singapore and Perth, with async collaboration for US, UK, and EU clients.",
+      q: "What is MCP and when is it useful?",
+      a: "MCP is the Model Context Protocol. It lets an AI assistant use a tool instead of only answering in a chat window. For example, Claude can connect to n8n through n8n's MCP server.",
     },
     {
-      q: "How do we book?",
-      a: "Use the Calendly link for a scoping call, or email wayanphantomme@gmail.com. There is no public price list; quotes follow that short call.",
+      q: "How do you keep AI output under control?",
+      a: "I ground answers in your own data, keep business decisions in clear rules where possible, and add a human approval step where it matters.",
+    },
+    {
+      q: "How do we get started?",
+      a: "Book a short scoping call. I listen to the problem, map the process, and propose a clear package with a quote.",
     },
   ],
-  ctaHeading: "Need an AI developer in Bali?",
-  ctaBody:
-    "Book a scoping call to map the process and decide what to build first.",
-  serviceTypes: [
-    "AI Development",
-    "AI Automation Consulting",
-    "Workflow Engineering",
-    "Automation Care",
-  ],
-  knowsAbout: [
-    "AI developer",
-    "Fullstack AI",
-    "n8n",
-    "Make",
-    "Zapier",
-    "Gemini",
-    "Claude",
-    "MCP",
-    "Next.js",
-    "Vercel",
-    "Postgres",
-  ],
+  ctaHeading: "Planning an AI feature for your business?",
+  ctaBody: "Book a short scoping call and we can work out what to build first.",
+  knowsAbout: ["AI development", "Fullstack development", "Gemini", "Claude", "MCP", "Next.js", "Vercel", "Neon Postgres", "n8n"],
 };
 
 export const n8nConsultant: SeoLandingContent = {
-  slug: "n8n-consultant",
   path: "/n8n-consultant",
-  eyebrow: "n8n Verified Creator · Bali",
   h1: "n8n Consultant",
+  keywords: ["n8n Consultant", "n8n Developer Bali", "n8n Verified Creator"],
   jobTitle: "n8n Consultant",
   intro:
-    "Wayan Phantom Megaditha is an n8n Consultant and n8n Developer in Bali, and an n8n Verified Creator with 8 official templates in the n8n template library. He builds production workflows for founders and keeps them healthy with Automation Care.",
-  sections: [
+    "I'm Wayan Phantom Megaditha, an n8n Consultant and n8n Verified Creator in Bali. I design, build, and maintain n8n workflows that take weekly manual work off your team.",
+  proofLine: "8 official templates in the n8n template library. Based in Bali (UTC+8).",
+  servicesHeading: "n8n consulting and development",
+  servicesIntro: "From the first process map to a workflow your team can run on its own.",
+  services: [
     {
-      heading: "n8n Developer Bali with public proof",
-      body: "Public templates cover lead scoring into GoHighLevel with Gemini and Slack, meeting transcripts to Monday.com tasks, daily executive briefings, freight invoice checks, and device trade-in grading with Postgres. Start from the creator page, then scope a custom build for your stack.",
+      icon: "audit",
+      title: "n8n workflow planning",
+      detail: "An audit call that maps your process and picks the quick wins worth automating first.",
     },
     {
-      heading: "More than templates",
-      body: "Consulting starts with your process: map the path, build and test with real or sample data, add human approval where it matters, then hand over documentation and a Loom walkthrough. He also works in Make and Zapier when that is the better fit for the team.",
+      icon: "lead-crm",
+      title: "Custom n8n builds",
+      detail: "Workflows for lead routing, meeting follow-up, reporting, and document handling, connected to your existing apps.",
     },
     {
-      heading: "Verified Creator, practical delivery",
-      body: "As an n8n Verified Creator, Wayan publishes official templates and speaks on AI workflows with MCP in Bali. Client work stays founder-facing: clear packages after a short scoping call, then project builds or an Automation Care retainer.",
+      icon: "rag",
+      title: "AI steps in n8n",
+      detail: "Gemini or Claude nodes for scoring, extraction, and summaries, plus MCP connections for AI assistants.",
+    },
+    {
+      icon: "briefing",
+      title: "API and data connections",
+      detail: "Webhooks, custom APIs, and Postgres when a workflow needs to keep records between runs.",
+    },
+    {
+      icon: "content",
+      title: "Human approval flows",
+      detail: "Approval steps in Slack or similar tools so important decisions still go through a person.",
+    },
+    {
+      icon: "care",
+      title: "Automation Care",
+      detail: "A retainer for monitoring, error fixes, credential updates, and a small monthly change budget.",
     },
   ],
-  highlights: [
-    {
-      title: "n8n Verified Creator",
-      detail: "Official creator page and 8 templates in the n8n library.",
-    },
-    {
-      title: "Production habits",
-      detail: "Error alerts, docs, Loom handover, optional retainer care.",
-    },
-    {
-      title: "Bali base, global clients",
-      detail: "GMT+8 overlap with SG and Perth, async for US, UK, and EU.",
-    },
+  workHeading: "Official n8n templates",
+  workSlugs: ["ai-lead-scoring-and-routing", "meeting-action-items-to-monday", "daily-founder-briefing"],
+  aboutHeading: "n8n Developer in Bali and n8n Verified Creator",
+  about: [
+    "I am an n8n Verified Creator with 8 official templates in the n8n template library. They cover lead scoring, meeting follow-up, daily briefings, invoice checks, and trade-in quotes.",
+    "At Megatha Tech in Bali, I designed n8n workflows for lead scoring, meeting-to-task pipelines, and daily executive briefings. I also speak on building AI workflows with n8n and MCP.",
+    "n8n is where most of my public work lives. I also publish templates for Make and Zapier, so I can recommend the platform that fits your team.",
+  ],
+  stack: [
+    { label: "Automation", items: ["n8n", "Make", "Zapier"] },
+    { label: "AI", items: ["Gemini", "Claude", "MCP"] },
+    { label: "Delivery", items: ["Error alerts", "Docs", "Loom"] },
   ],
   faq: [
     {
-      q: "What does an n8n consultant do for a founder team?",
-      a: "Design and build n8n workflows that remove weekly manual work, connect the apps you already use, add AI steps with Gemini or Claude when useful, and hand over a system your team can run. Ongoing monitoring is available through Automation Care.",
+      q: "What does an n8n consultant do?",
+      a: "I help you decide which processes to automate, design the workflow, build and test it in n8n, and hand it over with documentation your team can follow.",
     },
     {
-      q: "Why hire an n8n developer in Bali?",
-      a: "Wayan is based in Bali (GMT+8), is an n8n Verified Creator, and has 8 official public templates. You get timezone overlap with Singapore and Perth plus async delivery for US, UK, and EU teams.",
+      q: "Are you an n8n Verified Creator?",
+      a: "Yes. My official creator profile is at n8n.io/creators/wayphantomme, and 8 of my templates are published in the n8n template library.",
     },
     {
-      q: "What does n8n Verified Creator mean here?",
-      a: "It means an official n8n creator profile with public templates in the n8n template library. That is proof of published workflow quality, not a substitute for scoping your own process.",
+      q: "Can you adapt one of your public templates for my team?",
+      a: "Yes. Each template is a starting point. I swap in your CRM, task tool, or AI model and tune the rules to how your team works.",
     },
     {
-      q: "Do you only use n8n?",
-      a: "n8n is the primary platform, and he also ships Make and Zapier when that matches the team. AI steps usually run on Gemini or Claude. MCP comes in when an assistant needs to use the workflow tool itself.",
+      q: "Do you only work with clients in Bali?",
+      a: "No. I am an n8n developer based in Bali (UTC+8) and work with clients across Indonesia and remotely worldwide.",
     },
     {
-      q: "How do we engage?",
-      a: "Book a call on Calendly for scoping, or email wayanphantomme@gmail.com. Packages are quoted after that conversation. Public examples live at https://n8n.io/creators/wayphantomme/.",
+      q: "What if an n8n workflow breaks after launch?",
+      a: "Every build includes error alerts. With the Automation Care retainer I monitor your workflows, fix errors, update credentials, and handle small monthly changes.",
+    },
+    {
+      q: "How is an n8n project priced?",
+      a: "I quote after a short scoping call. There is no public price list.",
     },
   ],
-  ctaHeading: "Need an n8n consultant?",
-  ctaBody:
-    "Book a short call to review your process and see whether a template path or a custom build fits.",
-  serviceTypes: [
-    "n8n Consulting",
-    "n8n Development",
-    "Workflow Automation",
-    "Automation Care",
-  ],
-  knowsAbout: [
-    "n8n",
-    "n8n consultant",
-    "n8n developer",
-    "n8n Verified Creator",
-    "Make",
-    "Zapier",
-    "Gemini",
-    "Claude",
-    "MCP",
-  ],
+  ctaHeading: "Need help with an n8n workflow?",
+  ctaBody: "Book a short scoping call and walk me through the process.",
+  knowsAbout: ["n8n", "Workflow automation", "MCP", "Gemini", "Claude", "Make", "Zapier"],
 };
 
-export const seoLandings = [aiAutomationBali, aiDeveloperBali, n8nConsultant] as const;
+export const seoLandings = [aiAutomationBali, aiDeveloperBali, n8nConsultant];
