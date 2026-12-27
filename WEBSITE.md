@@ -76,6 +76,7 @@ No blockchain, Solana, Ethereum, Web3, Bulldex, Neko Singa, hackathon grants, Su
 - `app/sitemap.ts`, `app/robots.ts`
 - JSON-LD: Person, ProfessionalService, FAQPage, Blog, BlogPosting
 - `public/llms.txt` for AI crawlers / GEO
+- Keyword landing pages: `/ai-automation-bali`, `/ai-developer-bali`, `/n8n-consultant`. Copy lives in `app/data/seo-landings.ts`, layout in `app/components/SeoLandingPage.tsx`. Linked from the footer only. Keep Meta, WhatsApp, em dashes, and en dashes off these pages.
 - Set `NEXT_PUBLIC_SITE_URL` to the production domain
 
 ## Content hubs

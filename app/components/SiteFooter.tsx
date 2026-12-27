@@ -8,10 +8,13 @@ const footerLinks = [
   { label: "Certificates", href: "/certificates" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const specialtyLinks = [
   { label: "AI Automation Bali", href: "/ai-automation-bali" },
   { label: "AI Developer Bali", href: "/ai-developer-bali" },
   { label: "n8n Consultant", href: "/n8n-consultant" },
-  { label: "Contact", href: "/#contact" },
 ];
 
 const socials = [
@@ -83,7 +86,7 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
         <div className="site-footer-cta">
           <div>
             <h2>Ready to cut the manual work?</h2>
-            <p>Book a short scoping call — map the process, then build what actually saves your week.</p>
+            <p>Book a short scoping call to map the process, then build what actually saves your week.</p>
           </div>
           <a
             className="site-footer-cta-btn"
@@ -108,7 +111,7 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
               </span>
             </Link>
             <p>
-              AI Automation Specialist for founders. n8n, Make, Zapier and AI agents —
+              AI Automation Specialist for founders. n8n, Make, Zapier and AI agents for
               lead intake, meeting follow-up, and reporting that runs on its own.
             </p>
           </div>
@@ -142,6 +145,17 @@ export default function SiteFooter({ hideCta = false }: { hideCta?: boolean }) {
             </div>
           </nav>
         </div>
+
+        <nav className="site-footer-specialties" aria-label="Specialties">
+          <p className="site-footer-label">Specialties</p>
+          <ul>
+            {specialtyLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="site-footer-bottom">
           <p>

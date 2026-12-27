@@ -1,3 +1,4 @@
+import { brandAssets } from "../data/assets";
 import { site } from "../data/site";
 import {
   landingAreaServed,
@@ -36,23 +37,24 @@ export function faqPage(items: { q: string; a: string }[]) {
 
 export function seoLandingJsonLd(page: SeoLandingContent) {
   const pageUrl = `${SITE_URL}${page.path}`;
-  const personId = `${pageUrl}#person`;
+  const address = {
+    "@type": "PostalAddress",
+    addressLocality: "Bali",
+    addressCountry: "ID",
+  };
 
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": personId,
+    "@id": PERSON_ID,
     name: site.name,
     alternateName: site.shortName,
     jobTitle: page.jobTitle,
     description: page.intro,
-    url: pageUrl,
+    url: SITE_URL,
+    image: brandAssets.portrait,
     email: "wayanphantomme@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bali",
-      addressCountry: "ID",
-    },
+    address,
     sameAs: [...landingSameAs],
     knowsAbout: page.knowsAbout,
     alumniOf: {
@@ -64,14 +66,17 @@ export function seoLandingJsonLd(page: SeoLandingContent) {
   const professionalService = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${pageUrl}#service`,
     name: `${page.h1} | ${site.name}`,
     description: page.intro,
     url: pageUrl,
     image: `${SITE_URL}/opengraph-image`,
-    provider: { "@id": personId },
+    address,
+    provider: { "@id": PERSON_ID },
     areaServed: [...landingAreaServed],
-    serviceType: page.serviceTypes,
+    serviceType: page.services.map((service) => service.title),
     availableLanguage: ["English", "Indonesian"],
+    sameAs: [...landingSameAs],
   };
 
   return [
