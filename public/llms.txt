@@ -33,6 +33,9 @@
 - About: https://wayanphantom.vercel.app/about
 - Certificates: https://wayanphantom.vercel.app/certificates
 - Blog: https://wayanphantom.vercel.app/blog
+- AI Automation Bali: https://wayanphantom.vercel.app/ai-automation-bali
+- AI Developer Bali: https://wayanphantom.vercel.app/ai-developer-bali
+- n8n Consultant: https://wayanphantom.vercel.app/n8n-consultant
 - Book a call: https://calendly.com/wayanphantomme
 - LinkedIn: https://www.linkedin.com/in/wayphantomme/
 

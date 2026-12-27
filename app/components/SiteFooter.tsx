@@ -8,6 +8,9 @@ const footerLinks = [
   { label: "Certificates", href: "/certificates" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "AI Automation Bali", href: "/ai-automation-bali" },
+  { label: "AI Developer Bali", href: "/ai-developer-bali" },
+  { label: "n8n Consultant", href: "/n8n-consultant" },
   { label: "Contact", href: "/#contact" },
 ];
 

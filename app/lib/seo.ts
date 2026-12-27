@@ -40,6 +40,18 @@ export const NOT_FOUND_TITLE = "This page was not found";
 export const NOT_FOUND_DESCRIPTION =
   "This address does not match a page on Wayan Phantom Megaditha's site. Browse the automation work, services, and notes, or return to the homepage.";
 
+export const AI_AUTOMATION_BALI_TITLE = "AI Automation Bali";
+export const AI_AUTOMATION_BALI_DESCRIPTION =
+  "AI Automation Consultant in Bali (GMT+8). Wayan Phantom Megaditha builds n8n, Make, and Zapier workflows for founders. Jasa Automasi AI Bali with Automation Care.";
+
+export const AI_DEVELOPER_BALI_TITLE = "AI Developer Bali";
+export const AI_DEVELOPER_BALI_DESCRIPTION =
+  "Fullstack AI Developer in Bali. Wayan Phantom Megaditha builds AI automation with n8n, Gemini, Claude, MCP, Next.js, and Vercel. Megatha Tech delivery background.";
+
+export const N8N_CONSULTANT_TITLE = "n8n Consultant";
+export const N8N_CONSULTANT_DESCRIPTION =
+  "n8n Consultant and n8n Developer in Bali. Wayan Phantom Megaditha is an n8n Verified Creator with 8 official templates, project builds, and Automation Care.";
+
 export const OG_ALT = "Wayan Phantom Megaditha, AI Automation Specialist";
 
 const DEFAULT_IMAGE = {

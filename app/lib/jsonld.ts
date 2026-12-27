@@ -1,3 +1,9 @@
+import { site } from "../data/site";
+import {
+  landingAreaServed,
+  landingSameAs,
+  type SeoLandingContent,
+} from "../data/seo-landings";
 import { SITE_URL } from "./seo";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -26,4 +32,55 @@ export function faqPage(items: { q: string; a: string }[]) {
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
+}
+
+export function seoLandingJsonLd(page: SeoLandingContent) {
+  const pageUrl = `${SITE_URL}${page.path}`;
+  const personId = `${pageUrl}#person`;
+
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": personId,
+    name: site.name,
+    alternateName: site.shortName,
+    jobTitle: page.jobTitle,
+    description: page.intro,
+    url: pageUrl,
+    email: "wayanphantomme@gmail.com",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Bali",
+      addressCountry: "ID",
+    },
+    sameAs: [...landingSameAs],
+    knowsAbout: page.knowsAbout,
+    alumniOf: {
+      "@type": "EducationalOrganization",
+      name: "ITB STIKOM Bali",
+    },
+  };
+
+  const professionalService = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `${page.h1} | ${site.name}`,
+    description: page.intro,
+    url: pageUrl,
+    image: `${SITE_URL}/opengraph-image`,
+    provider: { "@id": personId },
+    areaServed: [...landingAreaServed],
+    serviceType: page.serviceTypes,
+    availableLanguage: ["English", "Indonesian"],
+  };
+
+  return [
+    person,
+    professionalService,
+    faqPage(page.faq),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: page.h1, path: page.path },
+    ]),
+  ];
 }
