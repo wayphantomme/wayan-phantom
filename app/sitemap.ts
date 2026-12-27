@@ -46,6 +46,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/ai-automation-bali`,
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/ai-developer-bali`,
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/n8n-consultant`,
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 
   const workPageRoutes: MetadataRoute.Sitemap =
