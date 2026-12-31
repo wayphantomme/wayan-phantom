@@ -3,7 +3,7 @@ import { WP_BADGE } from "./wpBadge";
 
 export const brandImageSize = { width: 1200, height: 630 };
 export const brandImageContentType = "image/png";
-export const brandImageAlt = "Wayan Phantom Megaditha, AI Automation Specialist";
+export const brandImageAlt = "Wayan Phantom Megaditha, AI Automation Developer in Bali";
 
 export function BrandImage() {
   return new ImageResponse(
@@ -46,7 +46,7 @@ export function BrandImage() {
             color: "#515154",
           }}
         >
-          AI Automation Specialist
+          AI Automation Developer in Bali
         </div>
         <div
           style={{

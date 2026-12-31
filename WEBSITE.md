@@ -5,7 +5,7 @@ Compiled for the AI Automation landing / company profile (PWA). Do not invent me
 ## Positioning
 
 - **Role:** AI Automation Specialist for founders
-- **Headline:** AI Automation Specialist for founders.
+- **Headline:** AI Automation Developer in Bali
 - **Subhead:** I cut manual work with n8n, Make, Zapier and AI agents: lead intake, meeting follow-up, and reporting that runs on its own.
 - **Proof:** n8n Verified Creator · 8 official templates · Bali (GMT+8)
 - **CTA:** Book a call → https://calendly.com/wayanphantomme
@@ -76,7 +76,7 @@ No blockchain, Solana, Ethereum, Web3, Bulldex, Neko Singa, hackathon grants, Su
 - `app/sitemap.ts`, `app/robots.ts`
 - JSON-LD: Person, ProfessionalService, FAQPage, Blog, BlogPosting
 - `public/llms.txt` for AI crawlers / GEO
-- Keyword landing pages: `/ai-automation-bali`, `/ai-developer-bali`, `/n8n-consultant`. Copy lives in `app/data/seo-landings.ts`, layout in `app/components/SeoLandingPage.tsx`. Linked from the footer only. Keep Meta, WhatsApp, em dashes, and en dashes off these pages.
+- Keyword landing pages: `/ai-automation-bali`, `/ai-developer-bali`, `/n8n-consultant`, `/ai-automation-developer-bali`. Copy lives in `app/data/seo-landings.ts`, layout in `app/components/SeoLandingPage.tsx`. Linked from the footer, and the developer page is also linked from About and Services. Keep Meta, WhatsApp, em dashes, and en dashes off these pages.
 - Set `NEXT_PUBLIC_SITE_URL` to the production domain
 
 ## Content hubs

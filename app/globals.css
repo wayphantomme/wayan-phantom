@@ -4428,6 +4428,46 @@ textarea:focus-visible,
   list-style: decimal;
 }
 
+.seo-landing-templates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.seo-landing-templates li {
+  display: grid;
+  gap: 0.35rem;
+  padding: var(--card-pad);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.seo-landing-templates a {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.seo-landing-templates span {
+  color: var(--fg-subtle);
+  font-size: var(--text-sm);
+}
+
+.seo-landing-areas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.seo-landing-areas li {
+  color: var(--fg-muted);
+}
+
 .site-footer-specialties .site-footer-label {
   margin: 0;
   color: var(--fg-subtle);

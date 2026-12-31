@@ -1,20 +1,3 @@
-export const landingSameAs = [
-  "https://www.linkedin.com/in/wayphantomme",
-  "https://github.com/wayphantomme",
-  "https://n8n.io/creators/wayphantomme",
-  "https://medium.com/@wayphantomme",
-  "https://dev.to/wayphantomme",
-  "https://www.google.com/maps/place/Wayan+Phantom+Megaditha/data=!4m2!3m1!1s0x0:0x7d26ead2eb6ede4a",
-  "https://www.google.com/search?kgmid=%2Fg%2F11_2qm6b91&hl=en-ID&q=Wayan%20Phantom%20Megaditha",
-] as const;
-
-export const landingAreaServed = [
-  { "@type": "AdministrativeArea", name: "Bali" },
-  { "@type": "Country", name: "Indonesia" },
-  { "@type": "Place", name: "Remote" },
-  { "@type": "Place", name: "Global" },
-] as const;
-
 export const landingProcess = [
   "Map the process before choosing a tool",
   "Build and test with real or sample data",
@@ -41,6 +24,9 @@ export type SeoLandingContent = {
   ctaHeading: string;
   ctaBody: string;
   knowsAbout: string[];
+  areasHeading?: string;
+  areas?: string[];
+  templateProof?: { id: string; title: string; href: string; slug: string }[];
 };
 
 export const aiAutomationBali: SeoLandingContent = {
@@ -301,4 +287,167 @@ export const n8nConsultant: SeoLandingContent = {
   knowsAbout: ["n8n", "Workflow automation", "MCP", "Gemini", "Claude", "Make", "Zapier"],
 };
 
-export const seoLandings = [aiAutomationBali, aiDeveloperBali, n8nConsultant];
+export const officialN8nTemplates = [
+  {
+    id: "20797",
+    title: "Create Monday.com tasks from Fireflies transcripts with Gemini and Slack",
+    href: "https://n8n.io/workflows/20797-create-mondaycom-tasks-from-fireflies-transcripts-with-gemini-and-slack/",
+    slug: "meeting-action-items-to-monday",
+  },
+  {
+    id: "20866",
+    title: "Score and route GoHighLevel leads with Gemini, Slack, and Monday.com",
+    href: "https://n8n.io/workflows/20866-score-and-route-gohighlevel-leads-with-gemini-slack-and-mondaycom/",
+    slug: "ai-lead-scoring-and-routing",
+  },
+  {
+    id: "21040",
+    title: "Send daily executive briefings from Monday.com, GoHighLevel, PandaDoc with Gemini",
+    href: "https://n8n.io/workflows/21040-send-daily-executive-briefings-from-mondaycom-gohighlevel-pandadoc-with-gemini/",
+    slug: "daily-founder-briefing",
+  },
+  {
+    id: "24534",
+    title: "Monitor sales chat SLAs and escalate unanswered threads with Gemini and Postgres",
+    href: "https://n8n.io/workflows/24534-monitor-whatsapp-sales-slas-and-escalate-chats-with-gemini-and-postgres/",
+    slug: "whatsapp-sales-sla-monitor",
+  },
+  {
+    id: "24752",
+    title: "Verify payment receipts with Gemini and Google Sheets",
+    href: "https://n8n.io/workflows/24752-verify-whatsapp-payment-receipts-with-gemini-and-google-sheets/",
+    slug: "whatsapp-payment-receipt-verification",
+  },
+  {
+    id: "24772",
+    title: "Audit freight carrier invoices against rate cards with Gemini and Google Sheets",
+    href: "https://n8n.io/workflows/24772-audit-freight-carrier-invoices-against-rate-cards-with-gemini-and-google-sheets/",
+    slug: "freight-invoice-rate-card-audit",
+  },
+  {
+    id: "24773",
+    title: "Flag junk lead ad submissions with Gemini and Google Sheets",
+    href: "https://n8n.io/workflows/24773-flag-junk-meta-lead-ad-submissions-with-gemini-google-sheets-and-whatsapp/",
+    slug: "meta-lead-ads-junk-screening",
+  },
+  {
+    id: "24952",
+    title: "Grade device trade-ins and approve buyback offers with Gemini, Postgres and Slack",
+    href: "https://n8n.io/workflows/24952-grade-device-trade-ins-and-approve-buyback-offers-with-gemini-postgres-and-slack/",
+    slug: "device-trade-in-grading",
+  },
+] as const;
+
+export const aiAutomationDeveloperBali: SeoLandingContent = {
+  path: "/ai-automation-developer-bali",
+  h1: "AI Automation Developer in Bali",
+  keywords: [
+    "AI automation developer Bali",
+    "n8n developer Bali",
+    "n8n expert Bali",
+    "AI automation specialist Bali",
+    "automation freelancer Bali",
+  ],
+  jobTitle: "AI Automation Developer",
+  intro:
+    "I'm Wayan Phantom Megaditha, an AI automation developer in Bali. I build the workflows that take weekly manual work off founders and small teams, using n8n, Make, Zapier, MCP, custom APIs, Gemini, and Claude. I also work remotely with teams worldwide.",
+  proofLine:
+    "n8n Verified Creator. 8 official templates in the n8n template library. Based in Bali (UTC+8).",
+  servicesHeading: "What I build",
+  servicesIntro:
+    "Project work for founders, quoted after a short scoping call. Ongoing care is available after launch.",
+  services: [
+    {
+      icon: "lead-crm",
+      title: "Lead to CRM automation",
+      detail:
+        "New leads from forms or ads get an AI score, land in your CRM, and trigger a Slack alert with a follow-up task.",
+    },
+    {
+      icon: "content",
+      title: "Meeting transcripts to tasks",
+      detail:
+        "A finished meeting transcript becomes owned tasks, with a short summary for people who were not in the room.",
+    },
+    {
+      icon: "briefing",
+      title: "Founder daily briefings",
+      detail:
+        "A morning Slack or email summary pulled from your CRM, project, and contract data.",
+    },
+    {
+      icon: "rag",
+      title: "Document RAG assistants",
+      detail:
+        "A chatbot on the web or in Slack that answers from your own business documents.",
+    },
+    {
+      icon: "care",
+      title: "Ongoing Automation Care",
+      detail:
+        "Monitoring, error fixes, credential updates, and a small monthly change budget after go-live.",
+    },
+  ],
+  workHeading: "Public n8n templates",
+  workSlugs: officialN8nTemplates.map((item) => item.slug),
+  aboutHeading: "Who I am",
+  about: [
+    "I am Wayan Phantom Megaditha, based in Bali. I work as an AI automation specialist and automation freelancer for founders who want the repetitive work in their week to run without someone copying data by hand.",
+    "If you are looking for an n8n developer in Bali, or an n8n expert who can also work in Make and Zapier, I start with the process your team already runs. Then I build the workflow, test it with real or sample data, and hand it over with documentation and a Loom walkthrough.",
+    "Before working independently, I handled automation and delivery at Megatha Tech in Bali, designing n8n workflows for lead scoring, meeting-to-task pipelines, and daily executive briefings.",
+  ],
+  stack: [
+    { label: "Automation", items: ["n8n", "Make", "Zapier"] },
+    { label: "AI and APIs", items: ["Gemini", "Claude", "MCP", "custom APIs"] },
+  ],
+  areasHeading: "Areas I serve",
+  areas: ["Denpasar", "Badung", "Ubud", "Canggu", "Seminyak", "Remote worldwide"],
+  templateProof: [...officialN8nTemplates],
+  faq: [
+    {
+      q: "Who is the AI automation developer behind this site?",
+      a: "Wayan Phantom Megaditha. I am based in Bali, I am an n8n Verified Creator, and I build automation for founders and small teams in Bali and remotely worldwide.",
+    },
+    {
+      q: "Are you an n8n developer and n8n expert in Bali?",
+      a: "Yes. Most of my public work is in n8n, including 8 official templates in the n8n template library. I also build in Make and Zapier when that is the better fit for the team.",
+    },
+    {
+      q: "What does an automation freelancer in Bali usually build for a founder?",
+      a: "Lead to CRM automation, meeting transcripts turned into tasks, founder daily briefings, document RAG assistants, and ongoing Automation Care after the workflow is live.",
+    },
+    {
+      q: "Which tools do you use?",
+      a: "n8n, Make, Zapier, MCP, custom APIs, Gemini, and Claude, connected to the apps the team already uses.",
+    },
+    {
+      q: "Where do you work?",
+      a: "I work with teams in Denpasar, Badung, Ubud, Canggu, and Seminyak, and remotely worldwide. Bali overlaps with Singapore and Perth, and I work async with teams in the US, UK, and EU.",
+    },
+    {
+      q: "How do we get started?",
+      a: "Book a short scoping call. I listen to the weekly task, map the process, and propose a clear package with a quote. There is no public price list.",
+    },
+  ],
+  ctaHeading: "Have a weekly task you want off your plate?",
+  ctaBody: "Book a short scoping call and tell me what the team still does by hand.",
+  knowsAbout: [
+    "AI automation",
+    "n8n",
+    "Make",
+    "Zapier",
+    "MCP",
+    "custom APIs",
+    "Gemini",
+    "Claude",
+    "CRM automation",
+    "RAG",
+  ],
+};
+
+export const seoLandings = [
+  aiAutomationBali,
+  aiDeveloperBali,
+  n8nConsultant,
+  aiAutomationDeveloperBali,
+];
