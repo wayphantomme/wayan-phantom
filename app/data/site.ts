@@ -2,9 +2,9 @@ export const site = {
   name: "Wayan Phantom Megaditha",
   shortName: "Wayan Phantom",
   role: "AI Automation Specialist",
-  headline: "AI Automation Specialist for founders.",
+  headline: "AI Automation Developer in Bali",
   subhead:
-    "I cut manual work with n8n, Make, Zapier and AI agents: lead intake, meeting follow-up, and reporting that runs on its own.",
+    "I cut manual work with n8n, Make, Zapier and AI agents: lead intake, meeting follow-up, and reporting that runs on its own. Based in Bali, working remotely worldwide.",
   proofLine: "n8n Verified Creator · 8 official templates",
   location: "Bali, Indonesia (GMT+8)",
   ctaPrimary: {
@@ -217,10 +217,8 @@ export const links = {
   instagram: "https://instagram.com/wayphantomme",
   tiktok: "https://tiktok.com/@wayphantomme",
   youtube: "https://www.youtube.com/@wayphantomme",
-  googleMaps:
-    "https://www.google.com/maps/place/Wayan+Phantom+Megaditha/data=!4m2!3m1!1s0x0:0x7d26ead2eb6ede4a",
-  googleBusiness:
-    "https://www.google.com/search?kgmid=%2Fg%2F11_2qm6b91&hl=en-ID&q=Wayan%20Phantom%20Megaditha",
+  googleMaps: "https://maps.google.com/maps?cid=9018153495469940298",
+  googleBusiness: "https://www.google.com/search?kgmid=/g/11_2qm6b91",
   email: "mailto:wayanphantomme@gmail.com",
 };
 

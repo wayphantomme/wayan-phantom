@@ -1,7 +1,7 @@
 # Wayan Phantom Megaditha
 
-> AI Automation Specialist for founders. Based in Bali, Indonesia (GMT+8).
-> n8n Verified Creator. 8 official public templates. Builds reliable workflows with n8n, Make, Zapier, and AI agents.
+> AI Automation Developer in Bali, Indonesia (GMT+8). Also an AI Automation Specialist for founders.
+> n8n Verified Creator. 8 official public templates. Builds reliable workflows with n8n, Make, Zapier, MCP, custom APIs, and AI agents. Works in Bali and remotely worldwide.
 
 ## Primary offer
 - Lead-to-CRM automation (forms / webhooks / Lead Ads → AI score → HubSpot or GoHighLevel → Slack)
@@ -36,6 +36,7 @@
 - AI Automation Bali: https://wayanphantom.vercel.app/ai-automation-bali
 - AI Developer Bali: https://wayanphantom.vercel.app/ai-developer-bali
 - n8n Consultant: https://wayanphantom.vercel.app/n8n-consultant
+- AI Automation Developer in Bali: https://wayanphantom.vercel.app/ai-automation-developer-bali
 - Book a call: https://calendly.com/wayanphantomme
 - LinkedIn: https://www.linkedin.com/in/wayphantomme/
 
@@ -47,5 +48,5 @@
 ## Contact
 - Email: wayanphantomme@gmail.com
 - Book a call: https://calendly.com/wayanphantomme
-- Google Maps: https://www.google.com/maps/place/Wayan+Phantom+Megaditha/data=!4m2!3m1!1s0x0:0x7d26ead2eb6ede4a
-- Google Business Profile: https://www.google.com/search?kgmid=%2Fg%2F11_2qm6b91&hl=en-ID&q=Wayan%20Phantom%20Megaditha
+- Google Maps: https://maps.google.com/maps?cid=9018153495469940298
+- Google Business Profile: https://www.google.com/search?kgmid=/g/11_2qm6b91

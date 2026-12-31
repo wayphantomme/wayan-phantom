@@ -16,11 +16,10 @@ import {
   badges,
   faq,
   proofPoints,
-  links,
 } from "../data/site";
-import { brandAssets, communityGallery } from "../data/assets";
+import { communityGallery } from "../data/assets";
 import { ABOUT_DESCRIPTION, ABOUT_TITLE, SITE_URL, buildMetadata } from "../lib/seo";
-import { PERSON_ID, breadcrumbList, faqPage } from "../lib/jsonld";
+import { PERSON_ID, breadcrumbList, faqPage, personJsonLd } from "../lib/jsonld";
 
 export const metadata: Metadata = buildMetadata({
   title: ABOUT_TITLE,
@@ -30,33 +29,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function AboutPage() {
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": PERSON_ID,
-      name: site.name,
-      alternateName: site.shortName,
-      jobTitle: site.role,
-      description: shortBio,
-      url: SITE_URL,
-      image: brandAssets.portrait,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Bali",
-        addressCountry: "ID",
-      },
-      sameAs: [
-        links.linkedin,
-        links.upwork,
-        links.n8n,
-        links.github,
-        links.instagram,
-        links.youtube,
-        links.tiktok,
-        links.googleMaps,
-        links.googleBusiness,
-      ],
-    },
+    personJsonLd(),
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
@@ -94,6 +67,11 @@ export default function AboutPage() {
                   {para}
                 </p>
               ))}
+            <p className="lp-body lp-about-para">
+              I work as an{" "}
+              <Link href="/ai-automation-developer-bali">AI automation developer in Bali</Link>
+              , with founders in Bali and remotely worldwide.
+            </p>
           </div>
         </header>
 

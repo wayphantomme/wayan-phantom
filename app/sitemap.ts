@@ -64,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${SITE_URL}/ai-automation-developer-bali`,
+      lastModified: siteUpdated,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
   ];
 
   const workPageRoutes: MetadataRoute.Sitemap =

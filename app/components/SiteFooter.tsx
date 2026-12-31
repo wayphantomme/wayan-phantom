@@ -15,6 +15,7 @@ const specialtyLinks = [
   { label: "AI Automation Bali", href: "/ai-automation-bali" },
   { label: "AI Developer Bali", href: "/ai-developer-bali" },
   { label: "n8n Consultant", href: "/n8n-consultant" },
+  { label: "AI Automation Developer Bali", href: "/ai-automation-developer-bali" },
 ];
 
 const socials = [

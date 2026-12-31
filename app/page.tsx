@@ -1,7 +1,6 @@
 import Landing from "./components/Landing";
 import JsonLd from "./components/JsonLd";
-import { site, shortBio, links, services, credentials, faq } from "./data/site";
-import { brandAssets } from "./data/assets";
+import { site, services, credentials, faq } from "./data/site";
 import {
   SITE_URL,
   SITE_DESCRIPTION,
@@ -9,7 +8,13 @@ import {
   HOME_TITLE,
   buildMetadata,
 } from "./lib/seo";
-import { PERSON_ID, WEBSITE_ID, faqPage } from "./lib/jsonld";
+import {
+  PERSON_ID,
+  WEBSITE_ID,
+  faqPage,
+  personJsonLd,
+  professionalServiceJsonLd,
+} from "./lib/jsonld";
 
 export const metadata = buildMetadata({
   title: HOME_TITLE,
@@ -19,72 +24,24 @@ export const metadata = buildMetadata({
 });
 
 export default function Home() {
-  const personLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": PERSON_ID,
-    name: site.name,
-    alternateName: site.shortName,
-    jobTitle: site.role,
-    description: shortBio,
-    url: SITE_URL,
-    image: brandAssets.portrait,
-    email: "wayanphantomme@gmail.com",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bali",
-      addressCountry: "ID",
+  const personLd = personJsonLd({
+    extra: {
+      hasCredential: credentials.map((item) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: item.name,
+        url: item.href,
+        credentialCategory: item.kind === "badge" ? "Badge" : "Certificate",
+        recognizedBy: { "@type": "Organization", name: item.issuer },
+      })),
     },
-    sameAs: [
-      links.linkedin,
-      links.upwork,
-      links.n8n,
-      links.github,
-      links.instagram,
-      links.youtube,
-      links.tiktok,
-      links.googleMaps,
-      links.googleBusiness,
-    ],
-    knowsAbout: [
-      "AI automation",
-      "n8n",
-      "Make",
-      "Zapier",
-      "GoHighLevel",
-      "CRM automation",
-      "Gemini",
-      "Claude",
-    ],
-    hasCredential: credentials.map((item) => ({
-      "@type": "EducationalOccupationalCredential",
-      name: item.name,
-      url: item.href,
-      credentialCategory: item.kind === "badge" ? "Badge" : "Certificate",
-      recognizedBy: { "@type": "Organization", name: item.issuer },
-    })),
-    alumniOf: {
-      "@type": "EducationalOrganization",
-      name: "ITB STIKOM Bali",
-    },
-  };
+  });
 
-  const serviceLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+  const serviceLd = professionalServiceJsonLd({
     name: site.name,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    image: `${SITE_URL}/opengraph-image`,
-    provider: {
-      "@id": PERSON_ID,
-    },
-    areaServed: ["Worldwide", "Southeast Asia", "Australia", "United States", "Europe"],
     serviceType: services.map((s) => s.title),
-    availableLanguage: ["English", "Indonesian"],
-    sameAs: [links.googleMaps, links.googleBusiness],
-    hasMap: links.googleMaps,
-  };
+  });
 
   const websiteLd = {
     "@context": "https://schema.org",

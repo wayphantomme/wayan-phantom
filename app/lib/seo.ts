@@ -7,10 +7,10 @@ export const SITE_URL =
 export const SITE_NAME = "Wayan Phantom Megaditha";
 export const TITLE_SUFFIX = ` | ${SITE_NAME}`;
 
-export const HOME_TITLE = "Wayan Phantom Megaditha | AI Automation Specialist";
+export const HOME_TITLE = "Wayan Phantom Megaditha | AI Automation Developer in Bali";
 export const SITE_TITLE = HOME_TITLE;
 export const HOME_DESCRIPTION =
-  "AI Automation Specialist in Bali (GMT+8). n8n Verified Creator with 8 official public templates for leads, follow-up, invoices, and reporting.";
+  "AI Automation Developer in Bali and n8n Verified Creator. Wayan Phantom Megaditha builds n8n workflows for founders in Bali and remotely worldwide.";
 export const SITE_DESCRIPTION = HOME_DESCRIPTION;
 
 export const ABOUT_TITLE = "About Wayan Phantom";
@@ -52,7 +52,11 @@ export const N8N_CONSULTANT_TITLE = "n8n Consultant";
 export const N8N_CONSULTANT_DESCRIPTION =
   "n8n Consultant and n8n Developer in Bali. Wayan Phantom Megaditha is an n8n Verified Creator with 8 official templates, offering project builds and care.";
 
-export const OG_ALT = "Wayan Phantom Megaditha, AI Automation Specialist";
+export const AI_AUTOMATION_DEVELOPER_BALI_TITLE = "AI Automation Developer in Bali";
+export const AI_AUTOMATION_DEVELOPER_BALI_DESCRIPTION =
+  "Wayan Phantom Megaditha is an AI automation developer in Bali and n8n Verified Creator. Lead to CRM, meeting tasks, daily briefings, RAG assistants, and Automation Care, in Bali or remotely worldwide.";
+
+export const OG_ALT = "Wayan Phantom Megaditha, AI Automation Developer in Bali";
 
 const DEFAULT_IMAGE = {
   url: "/opengraph-image",

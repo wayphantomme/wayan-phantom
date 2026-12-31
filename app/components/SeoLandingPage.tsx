@@ -13,7 +13,9 @@ import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
 export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
-  const work = page.workSlugs.flatMap((slug) => getWork(slug) ?? []);
+  const work = page.templateProof
+    ? []
+    : page.workSlugs.flatMap((slug) => getWork(slug) ?? []);
   const related = seoLandings.filter((item) => item.path !== page.path);
 
   return (
@@ -90,30 +92,61 @@ export default function SeoLandingPage({ page }: { page: SeoLandingContent }) {
               </a>
             </p>
           </div>
-          <ul className="lp-work-grid">
-            {work.map((item) => (
-              <li key={item.slug}>
-                <Link className="lp-work-card" href={`/work/${item.slug}`}>
-                  <span className="lp-work-card-media">
-                    <Image
-                      src={item.cover.src}
-                      alt={item.cover.alt}
-                      width={1200}
-                      height={675}
-                      sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
-                      className={item.cover.fit === "contain" ? "is-contain" : undefined}
-                    />
-                  </span>
-                  <span className="lp-work-card-body">
-                    <h3>{item.title}</h3>
-                    <p>{item.problem}</p>
-                    <span className="lp-tools">{item.tools.join(" · ")}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {page.templateProof ? (
+            <ol className="seo-landing-templates">
+              {page.templateProof.map((item) => (
+                <li key={item.id}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer">
+                    {item.title}
+                  </a>
+                  <span>n8n template {item.id}</span>
+                  <Link href={`/work/${item.slug}`}>Read the write-up</Link>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <ul className="lp-work-grid">
+              {work.map((item) => (
+                <li key={item.slug}>
+                  <Link className="lp-work-card" href={`/work/${item.slug}`}>
+                    <span className="lp-work-card-media">
+                      <Image
+                        src={item.cover.src}
+                        alt={item.cover.alt}
+                        width={1200}
+                        height={675}
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+                        className={item.cover.fit === "contain" ? "is-contain" : undefined}
+                      />
+                    </span>
+                    <span className="lp-work-card-body">
+                      <h3>{item.title}</h3>
+                      <p>{item.problem}</p>
+                      <span className="lp-tools">{item.tools.join(" · ")}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
+
+        {page.areas?.length ? (
+          <section className="lp-section">
+            <div className="lp-section-head">
+              <h2>{page.areasHeading ?? "Areas I serve"}</h2>
+              <p>
+                I work with teams in Denpasar, Badung, Ubud, Canggu, and Seminyak, and remotely
+                worldwide.
+              </p>
+            </div>
+            <ul className="seo-landing-areas">
+              {page.areas.map((area) => (
+                <li key={area}>{area}</li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="lp-section">
           <div className="lp-split">

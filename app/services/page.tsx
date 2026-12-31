@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import JsonLd from "../components/JsonLd";
@@ -44,6 +45,11 @@ export default function ServicesPage() {
           <p className="lp-role">{site.role}</p>
           <h1>Services</h1>
           <p>Outcome packages for founders. Quote after a short scoping call. No public price list yet.</p>
+          <p>
+            Hire me as an{" "}
+            <Link href="/ai-automation-developer-bali">AI automation developer in Bali</Link>
+            , or remotely worldwide.
+          </p>
         </header>
 
         <div className="lp-services">
