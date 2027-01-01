@@ -1,4 +1,4 @@
-import { googleReviews } from "../data/site";
+import { getGoogleReviews } from "../lib/reviews";
 
 function Stars({ count }: { count: number }) {
   return (
@@ -12,34 +12,34 @@ function Stars({ count }: { count: number }) {
   );
 }
 
-export default function GoogleReviews() {
+export default async function GoogleReviews() {
+  const reviews = await getGoogleReviews();
+
   return (
     <section id="reviews" className="lp-section lp-section-reviews">
       <div className="lp-section-head">
         <h2>Google reviews</h2>
         <p className="lp-review-summary">
-          <strong>{googleReviews.rating}</strong>
+          <strong>{reviews.rating}</strong>
           <Stars count={5} />
-          <span>{googleReviews.summary}</span>
+          <span>{reviews.summary}</span>
         </p>
       </div>
       <ul className="lp-review-list">
-        {googleReviews.items.map((review) => (
-          <li key={review.name} className="lp-review-card">
+        {reviews.items.map((review) => (
+          <li key={`${review.name}-${review.text.slice(0, 24)}`} className="lp-review-card">
             <div className="lp-review-meta">
               <strong>{review.name}</strong>
               <Stars count={review.stars} />
             </div>
-            {"note" in review && review.note ? (
-              <p className="lp-review-note">{review.note}</p>
-            ) : null}
+            {review.note ? <p className="lp-review-note">{review.note}</p> : null}
             <p>{review.text}</p>
           </li>
         ))}
       </ul>
       <a
         className="lp-btn lp-btn-ghost"
-        href={googleReviews.href}
+        href={reviews.href}
         target="_blank"
         rel="noopener noreferrer"
       >

@@ -16,6 +16,8 @@ import {
   professionalServiceJsonLd,
 } from "./lib/jsonld";
 
+export const revalidate = 21600;
+
 export const metadata = buildMetadata({
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
