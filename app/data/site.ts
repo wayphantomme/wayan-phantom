@@ -181,6 +181,25 @@ export const education = [
   },
 ];
 
+export const googleReviews = {
+  rating: "5.0",
+  summary: "from 6 reviews on Google",
+  href: "https://maps.google.com/maps?cid=9018153495469940298",
+  items: [
+    {
+      name: "Ryan C.",
+      stars: 5,
+      text: "The AI teaching sessions are highly practical and directly relevant to today's needs. Instead of just focusing on theory, the material dives into prompt engineering, workflow efficiency, and real-world case studies. It's a great fit for creators, freelancers, and teams looking to level up.",
+    },
+    {
+      name: "Anggun P.",
+      stars: 5,
+      note: "Translated from Indonesian by Google",
+      text: "Phantom's content on AI and automation is quite interesting and provided me with many new insights. Especially the discussion on how AI can be used to help manage social media platforms like Instagram, TikTok, and YouTube. So, it's not just theory, but also provides insights into how this technology can be used to simplify daily tasks. There's a lot to learn and experiment with. Overall, the content is useful and worth following, especially for those looking to leverage AI to develop social media.",
+    },
+  ],
+};
+
 export const faq = [
   {
     q: "Where are you based, and can you work with US or UK teams?",

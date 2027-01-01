@@ -8,6 +8,7 @@ import ToolStrip from "./ToolStrip";
 import { getAllPosts } from "../data/posts";
 import TitleCover from "./TitleCover";
 import FaqList from "./FaqList";
+import GoogleReviews from "./GoogleReviews";
 import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import { ContactIcon } from "./ContactLinkIcons";
@@ -224,6 +225,8 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <GoogleReviews />
 
         <section id="faq" className="lp-section lp-section-faq">
           <div className="lp-section-head">

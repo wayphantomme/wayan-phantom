@@ -114,7 +114,7 @@ Blog categories: Speaking, Guides. Work categories: Leads & CRM, Meetings & task
 
 ## Mobile layout
 
-Below 768px the home page is a shorter column: hero, services, work, the recent talk with community photos, blog, tools, FAQ, then contact. Book a call stays in the navbar menu, hero, and contact / footer close. At 768px and wider the page layout is unchanged.
+Below 768px the home page is a shorter column: hero, services, work, the recent talk with community photos, blog, tools, Google reviews, FAQ, then contact. Book a call stays in the navbar menu, hero, and contact / footer close. At 768px and wider the page layout is unchanged.
 
 ## Blog covers
 
